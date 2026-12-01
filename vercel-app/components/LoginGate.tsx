@@ -7,6 +7,7 @@ import {
   BarChart3,
   Box,
   ChevronDown,
+  ClipboardCheck,
   Compass,
   Eye,
   EyeOff,
@@ -26,7 +27,7 @@ import {
   signInWithPassword,
 } from "../lib/auth";
 import { useAppPreferences } from "../lib/i18n";
-import { BITACORA_APP_URL, HAS_SUPABASE_CONFIG } from "../lib/projects";
+import { ACTAS_APP_URL, BITACORA_APP_URL, HAS_SUPABASE_CONFIG } from "../lib/projects";
 
 interface LoginGateProps {
   onAuthenticated: (session: AuthSession) => void;
@@ -444,20 +445,31 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
             </div>
           )}
 
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+          <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
             <span className="inline-flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               {tr.login.footerNote}
             </span>
-            <a
-              href={BITACORA_APP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-bold text-[#0B1F3A] hover:text-emerald-700 transition-colors shrink-0 ml-2"
-            >
-              <Smartphone className="w-3.5 h-3.5" />
-              <span>{isEn ? "Field App" : "Bitácora"}</span>
-            </a>
+            <div className="inline-flex items-center gap-3 shrink-0">
+              <a
+                href={BITACORA_APP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-bold text-[#0B1F3A] hover:text-amber-700 transition-colors"
+              >
+                <Smartphone className="w-3.5 h-3.5 text-amber-600" />
+                <span>{isEn ? "Field Log" : "Bitácora"}</span>
+              </a>
+              <a
+                href={ACTAS_APP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-bold text-[#0B1F3A] hover:text-blue-700 transition-colors"
+              >
+                <ClipboardCheck className="w-3.5 h-3.5 text-blue-600" />
+                <span>{isEn ? "Site Acts" : "Actas"}</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

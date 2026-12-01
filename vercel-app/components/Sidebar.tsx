@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   ChevronDown,
   ChevronUp,
+  ClipboardCheck,
   Cpu,
   Download,
   FolderKanban,
@@ -19,7 +20,7 @@ import {
 } from "lucide-react";
 import { useAppPreferences } from "../lib/i18n";
 import { TAB_GROUPS, TAB_ICONS } from "../lib/navigation";
-import { BITACORA_APP_URL } from "../lib/projects";
+import { ACTAS_APP_URL, BITACORA_APP_URL } from "../lib/projects";
 import { LiquidationParams, ProjectConfig, TabKey } from "../lib/types";
 
 interface SidebarProps {
@@ -313,19 +314,36 @@ export default function Sidebar({
           </div>
         )}
 
-        {/* Quick Link & Engine Footer */}
-        <a
-          href={BITACORA_APP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-700 text-xs font-semibold transition-colors"
-        >
-          <span className="flex items-center gap-2 min-w-0">
-            <Smartphone className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span className="truncate">{tr.sidebar.openFieldApp}</span>
-          </span>
-          <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-        </a>
+        {/* Quick Links & Engine Footer */}
+        <div className="space-y-1.5">
+          <a
+            href={BITACORA_APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-amber-50/70 border border-slate-200/80 text-slate-700 text-xs font-semibold transition-colors"
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <Smartphone className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+              <span className="truncate">{tr.sidebar.openFieldApp}</span>
+            </span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          </a>
+
+          <a
+            href={ACTAS_APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 text-slate-700 text-xs font-semibold transition-colors"
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <ClipboardCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+              <span className="truncate">
+                {lang === "en" ? "Actas Inspection App" : "Actas de Vecindad"}
+              </span>
+            </span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          </a>
+        </div>
 
         <div className="flex items-center justify-between px-1 text-[10px] font-medium text-slate-400">
           <span className="inline-flex items-center gap-1">

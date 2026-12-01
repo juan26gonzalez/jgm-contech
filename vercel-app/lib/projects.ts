@@ -6,6 +6,9 @@ export const HAS_SUPABASE_CONFIG = Boolean(SUPABASE_URL && SUPABASE_KEY);
 export const BITACORA_APP_URL =
   process.env.NEXT_PUBLIC_BITACORA_APP_URL ||
   "https://jagm2000-jgmcontech-bitacora.vercel.app";
+export const ACTAS_APP_URL =
+  process.env.NEXT_PUBLIC_ACTAS_APP_URL ||
+  "https://jagm2000-jgmcontech-actas-vecindad.vercel.app";
 export const CUSTOM_PROJECTS_STORAGE_KEY = "jgm_contech_custom_projects_v1";
 
 export const DEFAULT_HONORARIOS: HonorariosConfig = {
