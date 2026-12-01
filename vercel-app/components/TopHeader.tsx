@@ -231,40 +231,47 @@ export default function TopHeader({
         </div>
       </div>
 
-      {/* Slim Matte Project Summary Banner */}
-      <div className="steel-panel-dark rounded-2xl text-white px-5 py-3.5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
-              <span>{proyecto.badge}</span>
-              <span className="text-slate-500">•</span>
-              <span className="text-slate-400 truncate">{proyecto.modelo_bim}</span>
+      {/* Executive Blueprint Project Summary Banner */}
+      <div className="steel-panel-dark rounded-2xl text-white px-5 py-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <img
+              src="/logo-mark.png"
+              alt="JGM ConTech BIM 5D"
+              className="hidden sm:block w-11 h-11 rounded-xl shadow-md shrink-0"
+            />
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                <span>{proyecto.badge}</span>
+                <span className="text-slate-500">•</span>
+                <span className="text-blue-200/80 truncate">{proyecto.modelo_bim}</span>
+              </div>
+              <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-white truncate mt-0.5">
+                {proyecto.nombre}
+              </h1>
+              <p className="text-xs text-blue-100/75 truncate">
+                {tr.clientLabel}: <span className="text-white font-semibold">{proyecto.contratante}</span>
+                <span className="mx-2 text-slate-500">·</span>
+                {tr.directorLabel}: <span className="text-white font-semibold">{proyecto.contratista}</span>
+              </p>
             </div>
-            <h1 className="text-lg sm:text-xl font-bold tracking-tight text-white truncate mt-0.5">
-              {proyecto.nombre}
-            </h1>
-            <p className="text-xs text-slate-400 truncate">
-              {tr.clientLabel}: <span className="text-slate-200 font-medium">{proyecto.contratante}</span>
-              <span className="mx-2 text-slate-600">·</span>
-              {tr.directorLabel}: <span className="text-slate-200 font-medium">{proyecto.contratista}</span>
-            </p>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-2 min-w-[128px]">
-              <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+            <div className="bg-white/[0.06] border border-white/15 rounded-xl px-4 py-2.5 min-w-[130px] backdrop-blur-xs">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-blue-200/80">
                 {tr.weightedProgress}
               </div>
-              <div className="text-lg sm:text-xl font-bold font-mono tabular-nums text-white mt-0.5">
+              <div className="text-lg sm:text-xl font-extrabold font-mono tabular-nums text-white mt-0.5">
                 {totals.avance_fisico_ponderado.toFixed(1)}%
               </div>
             </div>
 
-            <div className="bg-emerald-500/10 border border-emerald-400/25 rounded-xl px-4 py-2 min-w-[152px]">
-              <div className="text-[10px] font-medium uppercase tracking-wider text-emerald-300/90">
+            <div className="bg-emerald-500/15 border border-emerald-400/35 rounded-xl px-4 py-2.5 min-w-[156px]">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                 {tr.earnedCostDirect}
               </div>
-              <div className="text-lg sm:text-xl font-bold font-mono tabular-nums text-emerald-400 mt-0.5">
+              <div className="text-lg sm:text-xl font-extrabold font-mono tabular-nums text-emerald-300 mt-0.5">
                 {formatMoney(totals.total_costo_ejecutado)}
               </div>
             </div>

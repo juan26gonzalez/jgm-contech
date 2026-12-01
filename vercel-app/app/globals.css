@@ -21,48 +21,50 @@
   }
 }
 
-/* Minimalist ConTech Surface Tokens */
+/* Corporate ConTech Blueprint Surface Tokens */
 .bento-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  border-radius: 16px;
   padding: 18px 20px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 2px 8px -2px rgba(11, 31, 58, 0.06), 0 1px 2px rgba(11, 31, 58, 0.04);
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .bento-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.07);
+  border-color: #94a3b8;
+  box-shadow: 0 6px 16px -4px rgba(11, 31, 58, 0.09);
 }
 
 .steel-panel-dark {
-  background: linear-gradient(145deg, #0f172a 0%, #162033 100%);
-  border: 1px solid #1e293b;
-  box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.18);
+  background: linear-gradient(135deg, #0b1f3a 0%, #0f294d 58%, #0b2e38 100%);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  box-shadow: 0 10px 24px -8px rgba(11, 31, 58, 0.35);
 }
 
 .steel-subcard {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
+  border-radius: 12px;
 }
 
 .steel-btn-primary {
-  background: #0f172a;
-  border: 1px solid #0f172a;
+  background: #0b1f3a;
+  border: 1px solid #0b1f3a;
   color: #f8fafc;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 2px 6px rgba(11, 31, 58, 0.16);
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .steel-btn-primary:hover {
-  background: #1e293b;
-  border-color: #1e293b;
+  background: #047857;
+  border-color: #047857;
 }
 
 .sidebar-nav-active {
-  background-color: #0f172a;
+  background-color: #0b1f3a;
   color: #ffffff;
+  box-shadow: 0 2px 6px rgba(11, 31, 58, 0.15);
 }
 
 .sidebar-nav-idle {

@@ -89,20 +89,20 @@ export default function Sidebar({
   const content = (
     <div className="sidebar-shell flex flex-col h-full bg-white border-r border-slate-200 px-3.5 py-3.5 select-none">
       {/* Compact Brand Bar */}
-      <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-200/80">
+      <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200/80">
         <div className="flex items-center gap-2.5 min-w-0">
           <img
             src="/logo-mark.png"
             alt="JGM ConTech"
-            className="w-8 h-8 rounded-lg border border-slate-200 shrink-0 object-cover"
+            className="w-9 h-9 rounded-xl shadow-sm shrink-0 object-cover"
           />
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-sm font-bold tracking-tight text-slate-900 truncate">
+              <span className="text-sm font-extrabold tracking-tight text-slate-900 truncate">
                 JGM ConTech
               </span>
-              <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
-                5D
+              <span className="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+                BIM 5D
               </span>
             </div>
             <div className="text-[10px] font-medium text-slate-500 truncate">
