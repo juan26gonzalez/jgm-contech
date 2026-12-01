@@ -3,28 +3,29 @@ import { AppPreferencesProvider } from "../lib/i18n";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#0f172a",
+  themeColor: "#0B1F3A",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  title: "JGM ConTech | Dirección técnica y financiera de obra civil en tiempo real",
+  title: "JGM ConTech | Gerencia BIM 5D",
   description:
     "JGM ConTech — Dirección técnica y financiera de obra civil en tiempo real. Plataforma ejecutiva BIM 3D/4D/5D (ISO 19650, OpenBIM IFC, MS Project 4D, Earned Value Management & Supabase Cloud).",
   manifest: "/manifest.json",
   icons: {
     icon: [
-      { url: "/favicon.png", sizes: "64x64", type: "image/png" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.svg?v=3", type: "image/svg+xml" },
+      { url: "/favicon.png?v=3", sizes: "64x64", type: "image/png" },
+      { url: "/icon-192.png?v=3", sizes: "192x192", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: [{ url: "/favicon.png?v=3", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" }],
   },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "JGM Gerencia",
+    title: "JGM BIM 5D",
   },
 };
 

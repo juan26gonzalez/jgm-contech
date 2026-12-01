@@ -1,12 +1,12 @@
 {
-  "name": "JGM ConTech - Gerencia BIM 5D",
-  "short_name": "JGM Gerencia",
+  "name": "JGM ConTech | Gerencia BIM 5D",
+  "short_name": "JGM BIM 5D",
   "description": "Centro de Mando Gerencial BIM 3D/4D/5D, Presupuestos APU, Curva S y Control de Obra • JGM ConTech.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#cbd5e1",
-  "theme_color": "#0f172a",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
   "icons": [
     {
       "src": "/icon-192.png",
