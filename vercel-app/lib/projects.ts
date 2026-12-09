@@ -68,7 +68,7 @@ export const PROYECTOS_BASE: Record<string, ProjectConfig> = {
     cedula_cliente: "1043023252",
     contratista: "Ing. Juan González Mendoza",
     cedula_contratista: "C.C. 1001867834 • M.P. 021037-0828864 ATL",
-    cargo_contratista: "Ingeniero Civil — Presupuestos y Costos",
+    cargo_contratista: "Ingeniero Civil — Costos & Presupuestos",
     ubicacion: "Barranquilla, Atlántico",
     badge: "SOLO PRESUPUESTO • MATERIALES",
     a_def: 0.0,
