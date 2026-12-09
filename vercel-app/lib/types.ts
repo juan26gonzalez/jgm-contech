@@ -84,6 +84,7 @@ export interface HonorariosConfig {
   incluir_iva_hon: boolean;
   incluir_visita: boolean;
   valor_visita: number;
+  descuento_pct?: number;
   ocultar_condicion_comercial?: boolean;
 }
 

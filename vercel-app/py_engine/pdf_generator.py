@@ -181,7 +181,7 @@ def _obtener_firma_contratista_flowable(width=185, height=52, is_demo=False, fir
 
 
 def _calcular_honorarios_consultoria(total_costo_directo, cfg_hon, ctx):
-    """Calcula el desglose financiero de honorarios en la moneda seleccionada."""
+    """Calcula el desglose financiero de honorarios en la moneda seleccionada (con descuento comercial opcional)."""
     cfg = cfg_hon or {}
     is_en = ctx["is_en"]
     fx = ctx["fx_rate"] if not cfg.get("_fx_applied") else 1.0
@@ -190,20 +190,28 @@ def _calcular_honorarios_consultoria(total_costo_directo, cfg_hon, ctx):
     val_fijo = float(cfg.get("valor_fijo", 200000.0) or 0.0) / fx
     base_dir = float(total_costo_directo or 0.0)
     if modo == "porcentaje":
-        val_hon = base_dir * (pct_hon / 100.0)
+        val_hon_bruto = base_dir * (pct_hon / 100.0)
         base_desc = (
             f"{pct_hon:.2f}% of Direct Cost"
             if is_en
             else f"{pct_hon:.2f}% s/ Costo Directo"
         )
     else:
-        val_hon = val_fijo
-        pct_eq = (val_hon / base_dir * 100.0) if base_dir > 0 else 0.0
+        val_hon_bruto = val_fijo
+        pct_eq = (val_hon_bruto / base_dir * 100.0) if base_dir > 0 else 0.0
         base_desc = f"Fixed Fee (~{pct_eq:.1f}%)" if is_en else f"Tarifa Fija (~{pct_eq:.1f}%)"
+
+    desc_pct = max(0.0, min(100.0, float(cfg.get("descuento_pct", 0.0) or 0.0)))
+    val_desc = val_hon_bruto * (desc_pct / 100.0)
+    val_hon = max(0.0, val_hon_bruto - val_desc)
+
     incluir_iva = bool(cfg.get("incluir_iva_hon", False))
     iva_hon = (val_hon * 0.19) if incluir_iva else 0.0
     val_vis = float(cfg.get("valor_visita", 70000.0) or 0.0) / fx
     return {
+        "val_hon_bruto": val_hon_bruto,
+        "desc_pct": desc_pct,
+        "val_desc": val_desc,
         "val_hon": val_hon,
         "iva_hon": iva_hon,
         "total_hon": val_hon + iva_hon,
@@ -264,8 +272,28 @@ def _construir_bloque_honorarios_pdf(
             c_txt,
         ),
         Paragraph(_esc_xml(hon_calc["base_desc"]), c_right),
-        Paragraph(_fmt_money(hon_calc["val_hon"], curr), c_right),
+        Paragraph(_fmt_money(hon_calc["val_hon_bruto"], curr), c_right),
     ])
+    desc_row_idx = None
+    if hon_calc["desc_pct"] > 0:
+        desc_row_idx = len(rows)
+        desc_pct_str = (
+            f"{int(hon_calc['desc_pct'])}%"
+            if abs(hon_calc["desc_pct"] - round(hon_calc["desc_pct"])) < 1e-6
+            else f"{hon_calc['desc_pct']:.1f}%"
+        )
+        c_desc_l = ParagraphStyle("HDescL", parent=c_bold, textColor=colors.HexColor("#047857"))
+        c_desc_r = ParagraphStyle("HDescR", parent=c_rbold, textColor=colors.HexColor("#047857"))
+        rows.append([
+            Paragraph(
+                f"<b>(-) Preferred Client Discount Applied ({desc_pct_str})</b>"
+                if is_en
+                else f"<b>(-) Descuento Preferencial Aplicado ({desc_pct_str})</b>",
+                c_desc_l,
+            ),
+            Paragraph(f"<b>-{desc_pct_str}</b>", c_desc_r),
+            Paragraph(f"<b>-{_fmt_money(hon_calc['val_desc'], curr)}</b>", c_desc_r),
+        ])
     if hon_calc["incluir_iva"]:
         rows.append([
             Paragraph(
@@ -320,6 +348,8 @@ def _construir_bloque_honorarios_pdf(
     ]
     if solo_consultoria:
         t_style.append(("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#f8fafc")))
+    if desc_row_idx is not None:
+        t_style.append(("BACKGROUND", (0, desc_row_idx), (-1, desc_row_idx), colors.HexColor("#ecfdf5")))
     t_hon.setStyle(TableStyle(t_style))
 
     if cfg_hon.get("ocultar_condicion_comercial", False):

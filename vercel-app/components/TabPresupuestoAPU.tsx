@@ -161,10 +161,13 @@ export default function TabPresupuestoAPU({
   }, [proyecto.id, proyecto.ppto_base, effectiveDemo]);
 
   const totalDirecto = data.totals.total_ppto_contratado;
-  const valHon =
+  const valHonBruto =
     hon.modo_calculo === "porcentaje"
       ? totalDirecto * (hon.porcentaje / 100)
       : hon.valor_fijo;
+  const descPctHon = Math.max(0, Math.min(100, Number(hon.descuento_pct) || 0));
+  const valDescHon = valHonBruto * (descPctHon / 100);
+  const valHon = Math.max(0, valHonBruto - valDescHon);
   const ivaHon = hon.incluir_iva_hon ? valHon * 0.19 : 0;
   const totalHon = valHon + ivaHon;
 
@@ -1003,6 +1006,26 @@ export default function TabPresupuestoAPU({
                 </div>
               )}
 
+              <div>
+                <label className="block font-bold text-slate-700 mb-1">
+                  {isEn ? "Preferred Client Discount (%)" : "Descuento Comercial (%)"}
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="5"
+                  value={hon.descuento_pct ?? 0}
+                  onChange={(e) =>
+                    handleSaveHon({
+                      ...hon,
+                      descuento_pct: Math.max(0, Math.min(100, Number(e.target.value) || 0)),
+                    })
+                  }
+                  className="w-full rounded-lg border border-slate-300 px-3 py-1.5 font-mono font-bold bg-white"
+                />
+              </div>
+
               <div className="pt-1 space-y-1.5">
                 <label className="flex items-center gap-2 font-semibold text-slate-700">
                   <input
@@ -1080,11 +1103,19 @@ export default function TabPresupuestoAPU({
                 <span className="font-mono font-bold">{formatMoney(totalDirecto)}</span>
               </div>
               <div className="flex justify-between">
-                <span>{isEn ? "Consulting Fee:" : "Honorarios Consultoría:"}</span>
+                <span>{isEn ? "Base Consulting Fee:" : "Honorarios Tarifa Base:"}</span>
                 <span className="font-mono font-bold text-slate-900">
-                  {formatMoney(valHon)}
+                  {formatMoney(valHonBruto)}
                 </span>
               </div>
+              {descPctHon > 0 && (
+                <div className="flex justify-between text-emerald-700 font-bold">
+                  <span>
+                    {isEn ? `(-) Discount (${descPctHon}%):` : `(-) Descuento (${descPctHon}%):`}
+                  </span>
+                  <span className="font-mono">-{formatMoney(valDescHon)}</span>
+                </div>
+              )}
               {hon.incluir_iva_hon && (
                 <div className="flex justify-between">
                   <span>{isEn ? "19% VAT on Fee:" : "IVA 19% Consultoría:"}</span>
