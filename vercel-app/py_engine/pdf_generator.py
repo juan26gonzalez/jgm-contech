@@ -162,6 +162,22 @@ def _resolver_actores_proyecto(proyecto_actual, ctx):
     }
 
 
+def _obtener_logo_jgm_flowable(size=38):
+    """Carga el logo oficial verde de JGM ConTech (public/logo-mark.png) para el membrete minimalista."""
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    candidates = [
+        os.path.join(base_dir, "public", "logo-mark.png"),
+        os.path.join(os.getcwd(), "public", "logo-mark.png"),
+    ]
+    for path in candidates:
+        if os.path.exists(path):
+            try:
+                return RLImage(path, width=size, height=size, kind="proportional")
+            except Exception:
+                pass
+    return Spacer(size, size)
+
+
 def _obtener_firma_contratista_flowable(width=185, height=52, is_demo=False, firma_b64=None):
     """Retorna la firma digitalizada privada del ingeniero (nunca en modo Demo ni embebida en git)."""
     if is_demo:
@@ -326,30 +342,32 @@ def _construir_bloque_honorarios_pdf(
         else ("TOTAL HONORARIOS A PAGAR POR CONSULTORÍA TÉCNICA" if solo_consultoria else "TOTAL HONORARIOS DE CONSULTORÍA (Si la obra la ejecuta un tercero)")
     )
     rows.append([
-        Paragraph(f"<b>{tot_label}</b>", ParagraphStyle("HTotL", parent=c_bold, textColor=colors.HexColor("#1e3a8a"))),
+        Paragraph(f"<b>{tot_label}</b>", ParagraphStyle("HTotL", parent=c_bold, textColor=colors.HexColor("#047857"))),
         Paragraph("", c_txt),
         Paragraph(
             f"<b>{_fmt_money(hon_calc['total_hon'], curr, include_code=True)}</b>",
-            ParagraphStyle("HTotR", parent=c_rbold, textColor=colors.HexColor("#1e3a8a")),
+            ParagraphStyle("HTotR", parent=c_rbold, textColor=colors.HexColor("#047857")),
         ),
     ])
 
     t_hon = Table(rows, colWidths=[280, 100, 160])
     t_style = [
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f1f5f9")),
-        ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#cbd5e1")),
-        ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#e2e8f0")),
-        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#dbeafe")),
-        ("TOPPADDING", (0, 0), (-1, -1), 3),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f8fafc")),
+        ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor("#0f172a")),
+        ("LINEBELOW", (0, 1), (-1, -2), 0.45, colors.HexColor("#e2e8f0")),
+        ("LINEABOVE", (0, -1), (-1, -1), 0.8, colors.HexColor("#10b981")),
+        ("LINEBELOW", (0, -1), (-1, -1), 0.8, colors.HexColor("#10b981")),
+        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#ecfdf5")),
+        ("TOPPADDING", (0, 0), (-1, -1), 4),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
         ("LEFTPADDING", (0, 0), (-1, -1), 6),
         ("RIGHTPADDING", (0, 0), (-1, -1), 6),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
     ]
     if solo_consultoria:
-        t_style.append(("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#f8fafc")))
+        t_style.append(("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#ffffff")))
     if desc_row_idx is not None:
-        t_style.append(("BACKGROUND", (0, desc_row_idx), (-1, desc_row_idx), colors.HexColor("#ecfdf5")))
+        t_style.append(("BACKGROUND", (0, desc_row_idx), (-1, desc_row_idx), colors.HexColor("#f0fdf4")))
     t_hon.setStyle(TableStyle(t_style))
 
     if cfg_hon.get("ocultar_condicion_comercial", False):
@@ -436,14 +454,14 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
     )
     styles = getSampleStyleSheet()
 
-    title_style = ParagraphStyle("DocTitle", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=13.0 if is_en else 13.5, leading=16.5, textColor=colors.HexColor("#0f172a"))
-    subtitle_style = ParagraphStyle("DocSub", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=9, leading=12, textColor=colors.HexColor("#2563eb"))
-    sec_heading = ParagraphStyle("SecHead", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=9, leading=12, textColor=colors.HexColor("#1e3a8a"))
-    cell_text = ParagraphStyle("CellText", parent=styles["Normal"], fontName="Helvetica", fontSize=7.2, leading=9, textColor=colors.HexColor("#1e293b"))
-    cell_text_bold = ParagraphStyle("CellTextBold", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.2, leading=9, textColor=colors.HexColor("#0f172a"))
-    cell_chap = ParagraphStyle("CellChap", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.8, leading=9.5, textColor=colors.HexColor("#1e3a8a"))
-    cell_right = ParagraphStyle("CellRight", parent=styles["Normal"], fontName="Helvetica", fontSize=7.2, leading=9, alignment=2, textColor=colors.HexColor("#0f172a"))
-    cell_right_bold = ParagraphStyle("CellRightBold", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.2, leading=9, alignment=2, textColor=colors.HexColor("#0f172a"))
+    title_style = ParagraphStyle("DocTitle", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=12.5 if is_en else 13.0, leading=15.5, textColor=colors.HexColor("#0f172a"))
+    subtitle_style = ParagraphStyle("DocSub", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.5, leading=10.5, textColor=colors.HexColor("#047857"))
+    sec_heading = ParagraphStyle("SecHead", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.4, leading=11, textColor=colors.HexColor("#047857"))
+    cell_text = ParagraphStyle("CellText", parent=styles["Normal"], fontName="Helvetica", fontSize=7.3, leading=9.5, textColor=colors.HexColor("#334155"))
+    cell_text_bold = ParagraphStyle("CellTextBold", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.3, leading=9.5, textColor=colors.HexColor("#0f172a"))
+    cell_chap = ParagraphStyle("CellChap", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.5, leading=9.5, textColor=colors.HexColor("#047857"))
+    cell_right = ParagraphStyle("CellRight", parent=styles["Normal"], fontName="Helvetica", fontSize=7.3, leading=9.5, alignment=2, textColor=colors.HexColor("#0f172a"))
+    cell_right_bold = ParagraphStyle("CellRightBold", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.3, leading=9.5, alignment=2, textColor=colors.HexColor("#0f172a"))
 
     story = []
     fecha_actual_str = datetime.now().strftime("%Y-%m-%d" if is_en else "%d/%m/%Y")
@@ -453,53 +471,70 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
 
     if is_en:
         modalidad_str = "APU CONSULTING" if solo_consultoria else ("ESTIMATE" if es_ppto else "BIM 5D")
-        titulo_doc = "BASE COST ESTIMATE, APU & TECHNICAL CONSULTING" if solo_consultoria else "OFFICIAL CONSTRUCTION BUDGET & UNIT PRICE SCHEDULE (APU)"
+        titulo_doc = "BASE COST ESTIMATE & CONSULTING" if solo_consultoria else "OFFICIAL CONSTRUCTION BUDGET (APU)"
         unit_badge = "Imperial (ft², yd³, ft, lb)" if unit_sys == "imperial" else "Metric SI (m², m³, ml, kg)"
     else:
         modalidad_str = "CONSULTORÍA APU" if solo_consultoria else ("PRESUPUESTO" if es_ppto else "BIM 5D")
-        titulo_doc = "PRESUPUESTO BASE, APU Y CONSULTORÍA TÉCNICA" if solo_consultoria else "PRESUPUESTO GENERAL DE OBRA Y APU"
+        titulo_doc = "PRESUPUESTO BASE Y CONSULTORÍA TÉCNICA" if solo_consultoria else "PRESUPUESTO GENERAL DE OBRA"
         unit_badge = "Imperial (ft², yd³, ft, lb)" if unit_sys == "imperial" else "Métrico SI (m², m³, ml, kg)"
 
-    header_data = [
+    logo_flow = _obtener_logo_jgm_flowable(38)
+    left_brand = Table(
         [
-            Paragraph("<b>JGM ConTech</b>", subtitle_style),
-            Paragraph(
-                f"<b>{'ISSUE DATE' if is_en else 'FECHA DE EMISIÓN'}:</b> {fecha_actual_str} • {curr}",
-                ParagraphStyle("HeadR", parent=cell_right, fontSize=7),
-            ),
+            [
+                logo_flow,
+                [
+                    Paragraph("JGM ConTech", subtitle_style),
+                    Paragraph(titulo_doc, title_style),
+                    Paragraph(f"<font color='#64748b'>{_esc_xml(proy_nombre)} • {_esc_xml(ubicacion_actual)}</font>", cell_text),
+                ],
+            ]
         ],
-        [
-            Paragraph(titulo_doc, title_style),
-            Paragraph(
-                f"<b>{'CODE' if is_en else 'CÓDIGO'}:</b> BOQ-{_esc_xml(str((proyecto_actual or {}).get('id', 'PROY')).upper()[:12])}",
-                ParagraphStyle("HeadR2", parent=cell_right, fontSize=8, textColor=colors.HexColor("#1e3a8a")),
-            ),
-        ],
-        [
-            Paragraph(f"<b>{'Project' if is_en else 'Proyecto'}:</b> {_esc_xml(proy_nombre)} • {_esc_xml(ubicacion_actual)}", cell_text),
-            Paragraph(f"<b>{'Mode / Units' if is_en else 'Modalidad / Sist.'}:</b> {modalidad_str} • {unit_badge}", cell_right),
-        ],
+        colWidths=[46, 304],
+    )
+    left_brand.setStyle(TableStyle([
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 0),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+        ("TOPPADDING", (0, 0), (-1, -1), 0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+    ]))
+
+    right_meta = [
+        Paragraph(
+            f"<b>{'CODE' if is_en else 'CÓDIGO'}:</b> BOQ-{_esc_xml(str((proyecto_actual or {}).get('id', 'PROY')).upper()[:12])}",
+            ParagraphStyle("HeadR2", parent=cell_right_bold, fontSize=8, textColor=colors.HexColor("#047857")),
+        ),
+        Paragraph(
+            f"<b>{'DATE' if is_en else 'FECHA'}:</b> {fecha_actual_str} • {curr}",
+            ParagraphStyle("HeadR", parent=cell_right, fontSize=7.2, textColor=colors.HexColor("#475569")),
+        ),
+        Paragraph(
+            f"{modalidad_str} • {unit_badge}",
+            ParagraphStyle("HeadR3", parent=cell_right, fontSize=6.8, textColor=colors.HexColor("#64748b")),
+        ),
     ]
-    header_table = Table(header_data, colWidths=[350, 190])
+
+    header_table = Table([[left_brand, right_meta]], colWidths=[354, 186])
     header_table.setStyle(TableStyle([
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
-        ("TOPPADDING", (0, 0), (-1, -1), 1),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+        ("TOPPADDING", (0, 0), (-1, -1), 0),
         ("LEFTPADDING", (0, 0), (-1, -1), 0),
         ("RIGHTPADDING", (0, 0), (-1, -1), 0),
     ]))
-    story.extend([header_table, Spacer(1, 4), HRFlowable(width="100%", thickness=1.5, color=colors.HexColor("#2563eb"), spaceAfter=8, spaceBefore=4)])
+    story.extend([header_table, Spacer(1, 3), HRFlowable(width="100%", thickness=1.2, color=colors.HexColor("#059669"), spaceAfter=8, spaceBefore=3)])
 
     actores = _resolver_actores_proyecto(proyecto_actual, ctx)
     txt_cliente = f"<b>{_esc_xml(actores['contratante_nom'])}</b>"
     if actores["cedula_cliente"]:
-        txt_cliente += f"<br/><font color='#64748b'>ID / NIT: {_esc_xml(actores['cedula_cliente'])}</font>"
+        txt_cliente += f"<br/><font color='#64748b'>C.C. / NIT: {_esc_xml(actores['cedula_cliente'])}</font>"
 
     txt_contratista = f"<b>{_esc_xml(actores['contratista_nom'])}</b>"
     if actores["cedula_contratista"]:
         txt_contratista += f"<br/><font color='#64748b'>{_esc_xml(actores['cedula_contratista'])}</font>"
     if actores["cargo_contratista"]:
-        txt_contratista += f"<br/><font color='#2563eb'><b>{_esc_xml(actores['cargo_contratista'])}</b></font>"
+        txt_contratista += f"<br/><font color='#047857'><b>{_esc_xml(actores['cargo_contratista'])}</b></font>"
 
     rol_der = (
         ("TECHNICAL LEAD / CONSULTANT:" if solo_consultoria else "TECHNICAL LEAD / CONTRACTOR:")
@@ -508,41 +543,42 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
     )
     meta_data = [
         [
-            Paragraph(f"<b>{'CLIENT / PROJECT OWNER:' if is_en else 'ENTIDAD CONTRATANTE / CLIENTE:'}</b>", cell_text_bold),
+            Paragraph(f"<font color='#64748b'><b>{'CLIENT / OWNER' if is_en else 'CLIENTE'}</b></font>", cell_text),
             Paragraph(txt_cliente, cell_text),
-            Paragraph(f"<b>{rol_der}</b>", cell_text_bold),
+            Paragraph(f"<font color='#64748b'><b>{rol_der.rstrip(':')}</b></font>", cell_text),
             Paragraph(txt_contratista, cell_text),
         ],
         [
-            Paragraph(f"<b>{'PROJECT LOCATION:' if is_en else 'UBICACIÓN DE LA OBRA:'}</b>", cell_text_bold),
+            Paragraph(f"<font color='#64748b'><b>{'LOCATION' if is_en else 'UBICACIÓN'}</b></font>", cell_text),
             Paragraph(_esc_xml(ubicacion_actual), cell_text),
-            Paragraph(f"<b>{'BIM MODEL / STANDARD:' if is_en else 'MODELO / ESPECIFICACIÓN:'}</b>", cell_text_bold),
+            Paragraph(f"<font color='#64748b'><b>{'SPECIFICATION' if is_en else 'ESPECIFICACIÓN'}</b></font>", cell_text),
             Paragraph(
-                f"{_esc_xml((proyecto_actual or {}).get('modelo_bim', 'Base BOQ'))} ({curr} • {unit_badge})",
+                f"{_esc_xml((proyecto_actual or {}).get('modelo_bim', 'Base BOQ'))}",
                 cell_text,
             ),
         ],
     ]
-    meta_table = Table(meta_data, colWidths=[120, 150, 130, 140])
+    meta_table = Table(meta_data, colWidths=[82, 182, 106, 170])
     meta_table.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f8fafc")),
-        ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#cbd5e1")),
-        ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#e2e8f0")),
-        ("TOPPADDING", (0, 0), (-1, -1), 4),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-        ("LEFTPADDING", (0, 0), (-1, -1), 6),
+        ("LINEBEFORE", (0, 0), (0, -1), 2.2, colors.HexColor("#059669")),
+        ("LINEBELOW", (0, 0), (-1, 0), 0.45, colors.HexColor("#e2e8f0")),
+        ("BOX", (0, 0), (-1, -1), 0.45, colors.HexColor("#e2e8f0")),
+        ("TOPPADDING", (0, 0), (-1, -1), 4.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4.5),
+        ("LEFTPADDING", (0, 0), (-1, -1), 7),
         ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
     ]))
-    story.extend([meta_table, Spacer(1, 8)])
+    story.extend([meta_table, Spacer(1, 9)])
 
     # 1. RESUMEN EJECUTIVO POR CAPÍTULOS
     story.extend([
         Paragraph(
-            "1. EXECUTIVE SUMMARY BY WBS CHAPTER" if is_en else "1. RESUMEN EJECUTIVO POR CAPÍTULOS",
+            "1. EXECUTIVE SUMMARY BY CHAPTER" if is_en else "1. RESUMEN EJECUTIVO POR CAPÍTULOS",
             sec_heading,
         ),
-        Spacer(1, 4),
+        Spacer(1, 3),
     ])
     total_costo_directo = float(df_5d["Presupuesto_Total"].sum()) if not df_5d.empty else 0.0
     resumen_caps = (
@@ -553,9 +589,9 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
     resumen_caps["Pct"] = (resumen_caps["Presupuesto_Total"] / total_costo_directo * 100) if total_costo_directo > 0 else 0
 
     tabla_caps_data = [[
-        Paragraph(f"<b>{'WBS Chapter / Trade' if is_en else 'Capítulo de Obra'}</b>", ParagraphStyle("ThC", parent=cell_text_bold, textColor=colors.white)),
-        Paragraph(f"<b>{'Direct Cost Subtotal' if is_en else 'Subtotal Costo Directo'} ({curr})</b>", ParagraphStyle("ThR", parent=cell_right_bold, textColor=colors.white)),
-        Paragraph(f"<b>{'Weight (%)' if is_en else 'Participación (%)'}</b>", ParagraphStyle("ThR2", parent=cell_right_bold, textColor=colors.white)),
+        Paragraph(f"<b>{'Chapter / Activity' if is_en else 'Capítulo / Actividad'}</b>", cell_text_bold),
+        Paragraph(f"<b>{'Direct Cost Subtotal' if is_en else 'Subtotal'} ({curr})</b>", cell_right_bold),
+        Paragraph(f"<b>{'Share (%)' if is_en else 'Participación'}</b>", cell_right_bold),
     ]]
     for _, r in resumen_caps.iterrows():
         tabla_caps_data.append([
@@ -564,51 +600,53 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
             Paragraph(f"{r['Pct']:.1f}%", cell_right),
         ])
     tabla_caps_data.append([
-        Paragraph(f"<b>{'TOTAL DIRECT CONSTRUCTION COST' if is_en else 'TOTAL COSTO DIRECTO DE OBRA'}</b>", cell_text_bold),
-        Paragraph(f"<b>{_fmt_money(total_costo_directo, curr)}</b>", cell_right_bold),
+        Paragraph(f"<b>{'TOTAL DIRECT COST' if is_en else 'TOTAL COSTO DIRECTO'}</b>", ParagraphStyle("CapTotL", parent=cell_text_bold, textColor=colors.HexColor("#047857"))),
+        Paragraph(f"<b>{_fmt_money(total_costo_directo, curr)}</b>", ParagraphStyle("CapTotR", parent=cell_right_bold, textColor=colors.HexColor("#047857"))),
         Paragraph("<b>100.0%</b>", cell_right_bold),
     ])
 
-    t_caps = Table(tabla_caps_data, colWidths=[280, 160, 100])
+    t_caps = Table(tabla_caps_data, colWidths=[290, 155, 95])
     t_caps.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1e3a8a")),
-        ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#cbd5e1")),
-        ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#e2e8f0")),
-        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#eff6ff")),
-        ("TOPPADDING", (0, 0), (-1, -1), 3),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f8fafc")),
+        ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor("#0f172a")),
+        ("LINEBELOW", (0, 1), (-1, -2), 0.45, colors.HexColor("#e2e8f0")),
+        ("LINEABOVE", (0, -1), (-1, -1), 0.8, colors.HexColor("#10b981")),
+        ("LINEBELOW", (0, -1), (-1, -1), 0.8, colors.HexColor("#10b981")),
+        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#ecfdf5")),
+        ("TOPPADDING", (0, 0), (-1, -1), 3.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.5),
         ("LEFTPADDING", (0, 0), (-1, -1), 6),
         ("RIGHTPADDING", (0, 0), (-1, -1), 6),
     ]))
-    story.extend([t_caps, Spacer(1, 10)])
+    story.extend([t_caps, Spacer(1, 9)])
 
     # 2. MATRIZ DETALLADA DE ÍTEMS Y ACTIVIDADES APU
     story.extend([
         Paragraph(
-            "2. DETAILED BILL OF QUANTITIES & UNIT PRICE SCHEDULE (BOQ / APU)"
+            "2. DETAILED BILL OF QUANTITIES & UNIT RATES"
             if is_en
-            else "2. MATRIZ DETALLADA DE CANTIDADES Y PRECIOS UNITARIOS (APU)",
+            else "2. DETALLE DE CANTIDADES Y PRECIOS UNITARIOS",
             sec_heading,
         ),
-        Spacer(1, 4),
+        Spacer(1, 3),
     ])
     matriz_headers = [
-        Paragraph(f"<b>{'Item' if is_en else 'Ítem'}</b>", ParagraphStyle("MTh1", parent=cell_text_bold, textColor=colors.white, alignment=1)),
-        Paragraph(f"<b>{'Work Activity Description (APU)' if is_en else 'Descripción de la Actividad Constructiva (APU)'}</b>", ParagraphStyle("MTh2", parent=cell_text_bold, textColor=colors.white)),
-        Paragraph(f"<b>{'Unit' if is_en else 'Und'}</b>", ParagraphStyle("MTh3", parent=cell_text_bold, textColor=colors.white, alignment=1)),
-        Paragraph(f"<b>{'Quantity' if is_en else 'Cantidad'}</b>", ParagraphStyle("MTh4", parent=cell_right_bold, textColor=colors.white)),
-        Paragraph(f"<b>{'Unit Rate' if is_en else 'Precio Unit.'} ({curr})</b>", ParagraphStyle("MTh5", parent=cell_right_bold, textColor=colors.white)),
-        Paragraph(f"<b>{'Subtotal'} ({curr})</b>", ParagraphStyle("MTh6", parent=cell_right_bold, textColor=colors.white)),
+        Paragraph(f"<b>{'Item' if is_en else 'Ítem'}</b>", ParagraphStyle("MTh1", parent=cell_text_bold, alignment=1)),
+        Paragraph(f"<b>{'Description' if is_en else 'Descripción de la Actividad / Material'}</b>", cell_text_bold),
+        Paragraph(f"<b>{'Unit' if is_en else 'Und'}</b>", ParagraphStyle("MTh3", parent=cell_text_bold, alignment=1)),
+        Paragraph(f"<b>{'Qty' if is_en else 'Cant.'}</b>", cell_right_bold),
+        Paragraph(f"<b>{'Unit Rate' if is_en else 'P. Unit.'} ({curr})</b>", cell_right_bold),
+        Paragraph(f"<b>{'Subtotal'} ({curr})</b>", cell_right_bold),
     ]
     matriz_rows = [matriz_headers]
     cap_actual = None
     table_styles = [
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1e3a8a")),
-        ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#cbd5e1")),
-        ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#f1f5f9")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f8fafc")),
+        ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor("#0f172a")),
+        ("LINEBELOW", (0, 1), (-1, -1), 0.4, colors.HexColor("#e2e8f0")),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 2.5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
+        ("TOPPADDING", (0, 0), (-1, -1), 3),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
         ("LEFTPADDING", (0, 0), (-1, -1), 4),
         ("RIGHTPADDING", (0, 0), (-1, -1), 4),
     ]
@@ -620,15 +658,15 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
             cap_actual = cap_fila
             subtotal_cap = float(df_5d[df_5d["Capitulo"] == cap_actual]["Presupuesto_Total"].sum())
             matriz_rows.append([
-                Paragraph("<b>WBS</b>" if is_en else "<b>CAP.</b>", cell_chap),
+                Paragraph("<b>CAP.</b>", cell_chap),
                 Paragraph(f"<b>{_esc_xml(str(cap_actual).upper())}</b>", cell_chap),
                 Paragraph("", cell_text),
                 Paragraph("", cell_text),
-                Paragraph("<b>Subtotal:</b>", cell_right_bold),
-                Paragraph(f"<b>{_fmt_money(subtotal_cap, curr)}</b>", cell_right_bold),
+                Paragraph("<b>Subtotal:</b>", ParagraphStyle("SubLbl", parent=cell_right_bold, textColor=colors.HexColor("#047857"))),
+                Paragraph(f"<b>{_fmt_money(subtotal_cap, curr)}</b>", ParagraphStyle("SubVal", parent=cell_right_bold, textColor=colors.HexColor("#047857"))),
             ])
-            table_styles.append(("BACKGROUND", (0, row_idx), (-1, row_idx), colors.HexColor("#f1f5f9")))
-            table_styles.append(("LINEBELOW", (0, row_idx), (-1, row_idx), 1, colors.HexColor("#93c5fd")))
+            table_styles.append(("BACKGROUND", (0, row_idx), (-1, row_idx), colors.HexColor("#f0fdf4")))
+            table_styles.append(("LINEBELOW", (0, row_idx), (-1, row_idx), 0.75, colors.HexColor("#6ee7b7")))
             row_idx += 1
 
         matriz_rows.append([
@@ -639,8 +677,6 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
             Paragraph(_fmt_money(r["Precio_Unitario"], curr), cell_right),
             Paragraph(_fmt_money(r["Presupuesto_Total"], curr), cell_right),
         ])
-        if row_idx % 2 == 1:
-            table_styles.append(("BACKGROUND", (0, row_idx), (-1, row_idx), colors.HexColor("#fafafa")))
         row_idx += 1
 
     t_matriz = Table(matriz_rows, colWidths=[36, 234, 34, 60, 81, 95], repeatRows=1)
