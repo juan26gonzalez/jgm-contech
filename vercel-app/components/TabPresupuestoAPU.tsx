@@ -34,6 +34,8 @@ import {
   sanitizeDemoProject,
 } from "../lib/units";
 
+const CONTRACTOR_SIGNATURE_STORAGE_KEY = "jgm_contech_contractor_signature_b64_v1";
+
 interface TabPresupuestoAPUProps {
   proyecto: ProjectConfig;
   data: ConsolidationResult;
@@ -112,6 +114,32 @@ export default function TabPresupuestoAPU({
   const [filterEstado, setFilterEstado] = useState<string>("ALL");
   const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [pdfStatus, setPdfStatus] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+  const [contractorSigB64, setContractorSigB64] = useState<string>("");
+
+  React.useEffect(() => {
+    if (typeof window === "undefined" || effectiveDemo) return;
+    try {
+      const saved = window.localStorage.getItem(CONTRACTOR_SIGNATURE_STORAGE_KEY) || "";
+      setContractorSigB64(saved);
+    } catch {
+      // ignore
+    }
+  }, [effectiveDemo]);
+
+  const handleUploadSignatureFile = (file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === "string" ? reader.result : "";
+      if (!dataUrl) return;
+      setContractorSigB64(dataUrl);
+      try {
+        window.localStorage.setItem(CONTRACTOR_SIGNATURE_STORAGE_KEY, dataUrl);
+      } catch {
+        // ignore quota error
+      }
+    };
+    reader.readAsDataURL(file);
+  };
 
   React.useEffect(() => {
     setHon(proyecto.honorarios_consultoria || DEFAULT_HONORARIOS);
@@ -217,6 +245,7 @@ export default function TabPresupuestoAPU({
           doc_opts: {
             ...docOpts,
             is_demo: effectiveDemo,
+            ...(effectiveDemo || !contractorSigB64 ? {} : { firma_contratista_b64: contractorSigB64 }),
           },
         },
         filename
@@ -444,6 +473,63 @@ export default function TabPresupuestoAPU({
                 className="w-full rounded-lg border border-slate-300 px-3 py-1.5 bg-white"
               />
             </div>
+
+            {!effectiveDemo && (
+              <div className="sm:col-span-2 lg:col-span-3 pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  {contractorSigB64 ? (
+                    <img
+                      src={contractorSigB64}
+                      alt="Firma Dirección Técnica"
+                      className="h-10 max-w-[160px] object-contain rounded border border-slate-200 bg-white px-2 py-0.5"
+                    />
+                  ) : (
+                    <span className="text-[11px] text-slate-500">
+                      {isEn
+                        ? "No private signature loaded in this browser yet."
+                        : "Sin firma PNG cargada en este navegador (se guarda solo localmente)."}
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-center gap-2">
+                  <label className="cursor-pointer px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-bold text-[11px]">
+                    {contractorSigB64
+                      ? isEn
+                        ? "Change Signature PNG"
+                        : "Cambiar Firma PNG"
+                      : isEn
+                      ? "Upload Signature PNG"
+                      : "Cargar Firma PNG"}
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg"
+                      className="hidden"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) handleUploadSignatureFile(f);
+                        e.target.value = "";
+                      }}
+                    />
+                  </label>
+                  {contractorSigB64 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setContractorSigB64("");
+                        try {
+                          window.localStorage.removeItem(CONTRACTOR_SIGNATURE_STORAGE_KEY);
+                        } catch {
+                          // ignore
+                        }
+                      }}
+                      className="px-2.5 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 font-bold text-[11px]"
+                    >
+                      {isEn ? "Remove" : "Quitar"}
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
           <div className="flex justify-end gap-2">
             <button
@@ -918,6 +1004,19 @@ export default function TabPresupuestoAPU({
               )}
 
               <div className="pt-1 space-y-1.5">
+                <label className="flex items-center gap-2 font-semibold text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(hon.ocultar_condicion_comercial)}
+                    onChange={(e) =>
+                      handleSaveHon({ ...hon, ocultar_condicion_comercial: e.target.checked })
+                    }
+                    className="accent-slate-800"
+                  />
+                  {isEn
+                    ? "Hide Commercial Condition / Liability note in PDF"
+                    : "Ocultar texto de Condición Comercial en el PDF"}
+                </label>
                 <label className="flex items-center gap-2 font-semibold text-slate-700">
                   <input
                     type="checkbox"

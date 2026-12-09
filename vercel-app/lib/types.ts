@@ -84,6 +84,7 @@ export interface HonorariosConfig {
   incluir_iva_hon: boolean;
   incluir_visita: boolean;
   valor_visita: number;
+  ocultar_condicion_comercial?: boolean;
 }
 
 export interface LiquidationParams {

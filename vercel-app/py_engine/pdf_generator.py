@@ -1,3 +1,4 @@
+import base64
 import io
 import os
 from datetime import datetime
@@ -161,8 +162,21 @@ def _resolver_actores_proyecto(proyecto_actual, ctx):
     }
 
 
-def _obtener_firma_contratista_flowable(width=160, height=48, is_demo=False):
-    """Retorna un espacio limpio para firma manuscrita (sin exponer firmas digitalizadas en el repositorio)."""
+def _obtener_firma_contratista_flowable(width=185, height=52, is_demo=False, firma_b64=None):
+    """Retorna la firma digitalizada privada del ingeniero (nunca en modo Demo ni embebida en git)."""
+    if is_demo:
+        return Spacer(1, height)
+
+    raw_b64 = (firma_b64 or os.environ.get("CONTRACTOR_SIGNATURE_BASE64") or "").strip()
+    if raw_b64:
+        try:
+            if "," in raw_b64 and raw_b64.startswith("data:"):
+                raw_b64 = raw_b64.split(",", 1)[1]
+            img_bytes = base64.b64decode(raw_b64)
+            return RLImage(io.BytesIO(img_bytes), width=width, height=height, kind="proportional")
+        except Exception:
+            pass
+
     return Spacer(1, height)
 
 
@@ -308,6 +322,9 @@ def _construir_bloque_honorarios_pdf(
         t_style.append(("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#f8fafc")))
     t_hon.setStyle(TableStyle(t_style))
 
+    if cfg_hon.get("ocultar_condicion_comercial", False):
+        return [t_hon]
+
     note_style = ParagraphStyle("HonNote", parent=c_txt, fontSize=7.4, leading=10.2, alignment=4, textColor=colors.HexColor("#1e293b"))
     notas_html = []
     if cfg_hon.get("bonificable", True):
@@ -379,7 +396,14 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
     solo_consultoria = incluir_hon and (cfg_hon.get("escenario", "anexo_aiu") == "solo_consultoria")
 
     buffer = io.BytesIO()
-    doc = SimpleDocTemplate(buffer, pagesize=letter, leftMargin=36, rightMargin=36, topMargin=40, bottomMargin=45)
+    doc = SimpleDocTemplate(
+        buffer,
+        pagesize=letter,
+        leftMargin=36,
+        rightMargin=36,
+        topMargin=32 if solo_consultoria else 40,
+        bottomMargin=38 if solo_consultoria else 45,
+    )
     styles = getSampleStyleSheet()
 
     title_style = ParagraphStyle("DocTitle", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=13.0 if is_en else 13.5, leading=16.5, textColor=colors.HexColor("#0f172a"))
@@ -591,9 +615,12 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
 
     t_matriz = Table(matriz_rows, colWidths=[36, 234, 34, 60, 81, 95], repeatRows=1)
     t_matriz.setStyle(TableStyle(table_styles))
-    story.extend([t_matriz, Spacer(1, 10)])
+    story.extend([t_matriz, Spacer(1, 6 if solo_consultoria else 10)])
 
-    firma_flowable = _obtener_firma_contratista_flowable(160, 48, is_demo=is_demo)
+    firma_b64_opt = (doc_opts or {}).get("firma_contratista_b64")
+    firma_flowable = _obtener_firma_contratista_flowable(
+        185, 52, is_demo=is_demo, firma_b64=firma_b64_opt
+    )
     sig_contratista_html = f"<b>{_esc_xml(actores['contratista_nom'].upper())}</b><br/><b>{_esc_xml(actores['cargo_contratista'])}</b>"
     sig_cliente_html = (
         f"<b>{_esc_xml(actores['contratante_nom'].upper())}</b><br/>"
@@ -611,7 +638,7 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
         else ("SOLICITANTE / CLIENTE" if solo_consultoria else "SUPERVISIÓN / CLIENTE CONTRATANTE")
     )
     tabla_firmas = Table([
-        [firma_flowable, Spacer(1, 48)],
+        [firma_flowable, Spacer(1, 52)],
         [
             Paragraph(f"____________________________________________<br/><b>{lbl_sig_izq}</b><br/>" + sig_contratista_html, ParagraphStyle("SigL", parent=cell_text, alignment=1, leading=10)),
             Paragraph(f"____________________________________________<br/><b>{lbl_sig_der}</b><br/>" + sig_cliente_html, ParagraphStyle("SigR", parent=cell_text, alignment=1, leading=10)),
@@ -635,11 +662,11 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
                 else "3. INVERSIÓN ESTIMADA DE OBRA Y HONORARIOS DE CONSULTORÍA",
                 sec_heading,
             ),
-            Spacer(1, 4),
+            Spacer(1, 3),
             *_construir_bloque_honorarios_pdf(cfg_hon, total_costo_directo, actores["contratista_nom"], estilos_hon, ctx, solo_consultoria=True),
-            Spacer(1, 14),
-            tabla_firmas,
         ]))
+        story.append(Spacer(1, 10))
+        story.append(KeepTogether([tabla_firmas]))
     else:
         pct_a = float(params_liquidacion.get("pct_a", 8.0))
         pct_i = float(params_liquidacion.get("pct_i", 2.0))
@@ -728,7 +755,7 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
     canvas_maker = lambda *args, **kwargs: PresupuestoCanvas(
         *args,
         doc_title=(
-            f"Consulting Estimate & APU - {proy_nombre}"
+            (f"Consulting Estimate & APU - {proy_nombre}" if is_en else f"Presupuesto y Consultoría APU - {proy_nombre}")
             if solo_consultoria
             else (f"Official Construction Budget - {proy_nombre}" if is_en else f"Presupuesto Oficial de Obra - {proy_nombre}")
         ),
