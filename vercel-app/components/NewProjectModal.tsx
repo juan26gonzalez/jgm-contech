@@ -204,6 +204,8 @@ export default function NewProjectModal({
     const newProy: ProjectConfig = {
       id: finalId,
       tipo,
+      solo_presupuesto: tipo === "presupuesto",
+      isOwnReal: true,
       nombre: nombre.trim(),
       contratante: contratante.trim() || (isEn ? "Private Client" : "Cliente Privado"),
       cedula_cliente: cedulaCliente.trim(),

@@ -97,6 +97,8 @@ export interface LiquidationParams {
 export interface ProjectConfig {
   id: string;
   tipo?: ProjectMode;
+  solo_presupuesto?: boolean;
+  isOwnReal?: boolean;
   nombre: string;
   contratante: string;
   cedula_cliente?: string;

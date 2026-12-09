@@ -201,11 +201,21 @@ export default function GerenciaBim5DPage() {
           pct_anticipo: p.ant_def ?? 15.0,
           pct_garantia: p.gar_def ?? 5.0,
         });
+        if (p.solo_presupuesto) {
+          setActiveTab("presupuesto");
+        }
       }
       setPythonData(null);
     },
     [proyectos]
   );
+
+  // Keep budget-only projects focused exclusively on the Presupuesto module
+  useEffect(() => {
+    if (proyectoActual?.solo_presupuesto && activeTab !== "presupuesto") {
+      setActiveTab("presupuesto");
+    }
+  }, [proyectoActual?.solo_presupuesto, activeTab]);
 
   const syncCloud = useCallback(async () => {
     setSyncing(true);

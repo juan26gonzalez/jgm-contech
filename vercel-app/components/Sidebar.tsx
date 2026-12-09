@@ -74,11 +74,22 @@ export default function Sidebar({
 
   const getOptionLabel = (p: ProjectConfig) => {
     if (p.id === "casa_mendoza") return "🏡 Remodelación Casa Mendoza";
+    if (p.id === "presupuesto_obra_propio") return `📐 ${p.nombre}`;
     if (p.id === "proto_residencial") return "Vivienda Prototipo BIM 1.1";
     if (p.id === "proto_corporativo") return "Edificio Modelo 3 Niveles";
+    if (p.id === "proto_consultoria") return "Adecuación Pisos y Cielo Raso (Modelo)";
     if (p.id === "demo_showcase") return p.nombre;
-    return `${p.nombre} (${p.contratante})`;
+    return `${p.solo_presupuesto ? "📐 " : ""}${p.nombre} (${p.contratante})`;
   };
+
+  const allProjects = Object.values(proyectos);
+  const ownRealProjects = allProjects.filter(
+    (p) => p.isOwnReal || p.isCustom || p.id === "casa_mendoza" || p.id === "presupuesto_obra_propio"
+  );
+  const prototypeProjects = allProjects.filter(
+    (p) => !ownRealProjects.some((own) => own.id === p.id)
+  );
+  const isSoloPresupuesto = Boolean(proyectoActual?.solo_presupuesto);
 
   const handleSlider = (key: keyof LiquidationParams, value: number) => {
     onChangeParams({ ...params, [key]: value });
@@ -135,11 +146,30 @@ export default function Sidebar({
           }}
           className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-400"
         >
-          {Object.values(proyectos).map((p) => (
-            <option key={p.id} value={p.id}>
-              {getOptionLabel(p)}
-            </option>
-          ))}
+          {isDemo || prototypeProjects.length === 0 ? (
+            allProjects.map((p) => (
+              <option key={p.id} value={p.id}>
+                {getOptionLabel(p)}
+              </option>
+            ))
+          ) : (
+            <>
+              <optgroup label={lang === "en" ? "MY REAL PROJECTS" : "PROYECTOS VERDADEROS PROPIOS"}>
+                {ownRealProjects.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {getOptionLabel(p)}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label={lang === "en" ? "BASE PROTOTYPES" : "PROTOTIPOS / MODELOS BASE"}>
+                {prototypeProjects.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {getOptionLabel(p)}
+                  </option>
+                ))}
+              </optgroup>
+            </>
+          )}
         </select>
         {proyectoActual && (
           <div className="flex items-center justify-between text-[10px] text-slate-500 mt-1 px-0.5 truncate">
@@ -153,33 +183,62 @@ export default function Sidebar({
 
       {/* Primary Vertical Module Navigation */}
       <nav aria-label="Módulos BIM 5D" className="flex-1 overflow-y-auto pr-0.5 space-y-2.5">
-        {TAB_GROUPS.map((grp) => (
-          <div key={grp.groupKey} className="space-y-0.5">
-            <div className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400 px-2.5 mb-0.5">
-              {tr.groups[grp.groupKey]}
+        {isSoloPresupuesto ? (
+          <div className="space-y-1.5">
+            <div className="text-[9.5px] font-bold uppercase tracking-wider text-emerald-700 px-2.5">
+              {lang === "en" ? "BUDGET-ONLY MODE" : "MODO SOLO PRESUPUESTO"}
             </div>
-            {grp.keys.map((key) => {
-              const Icon = TAB_ICONS[key];
-              const active = activeTab === key;
+            {(() => {
+              const Icon = TAB_ICONS.presupuesto;
               return (
                 <button
-                  key={key}
                   type="button"
                   onClick={() => {
-                    onChangeTab(key);
+                    onChangeTab("presupuesto");
                     onCloseMobile();
                   }}
-                  className={`w-full flex items-center gap-2 px-2.5 py-1 rounded-lg text-[12px] font-medium transition-colors text-left ${
-                    active ? "sidebar-nav-active font-semibold" : "sidebar-nav-idle"
-                  }`}
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[12px] font-semibold sidebar-nav-active text-left"
                 >
-                  <Icon className="w-3.5 h-3.5 shrink-0 opacity-85" />
-                  <span className="truncate">{tr.tabs[key]}</span>
+                  <Icon className="w-3.5 h-3.5 shrink-0 opacity-90" />
+                  <span className="truncate">{tr.tabs.presupuesto}</span>
                 </button>
               );
-            })}
+            })()}
+            <div className="mx-1 mt-2 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-2.5 py-2 text-[10.5px] text-emerald-900 leading-relaxed">
+              {lang === "en"
+                ? "Focused budget workspace: edit quantities, measurements (L×W×H), unit prices, AIU and export official PDF."
+                : "Entorno enfocado solo en Presupuesto: ingresa medidas (L×A×H), cantidades, precios unitarios, AIU y descarga tu PDF oficial."}
+            </div>
           </div>
-        ))}
+        ) : (
+          TAB_GROUPS.map((grp) => (
+            <div key={grp.groupKey} className="space-y-0.5">
+              <div className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400 px-2.5 mb-0.5">
+                {tr.groups[grp.groupKey]}
+              </div>
+              {grp.keys.map((key) => {
+                const Icon = TAB_ICONS[key];
+                const active = activeTab === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => {
+                      onChangeTab(key);
+                      onCloseMobile();
+                    }}
+                    className={`w-full flex items-center gap-2 px-2.5 py-1 rounded-lg text-[12px] font-medium transition-colors text-left ${
+                      active ? "sidebar-nav-active font-semibold" : "sidebar-nav-idle"
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5 shrink-0 opacity-85" />
+                    <span className="truncate">{tr.tabs[key]}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ))
+        )}
       </nav>
 
       {/* Collapsible Secondary Tools (AIU, Sync & Project Backup) */}
