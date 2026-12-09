@@ -1001,106 +1001,216 @@ export default function TabPresupuestoAPU({
         )}
       </div>
 
-      {/* Filters & 5D Matrix Table */}
-      <div className="bento-card space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 font-extrabold text-sm text-slate-900">
-            <Table2 className="w-4 h-4 text-sky-700" />
-            <span>
-              {isEn
-                ? `Official 5D Budget Matrix (${filteredRows.length} items • Imperial / ${currency})`
-                : `Matriz Oficial de Presupuesto 5D (${filteredRows.length} actividades • Métrico / ${currency})`}
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-2 text-xs">
-            <select
-              value={filterCap}
-              onChange={(e) => setFilterCap(e.target.value)}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 bg-slate-50 font-semibold"
-            >
-              {capitulos.map((c) => (
-                <option key={c} value={c}>
-                  {isEn ? "WBS: " : "Cap: "}
-                  {c === "ALL" ? (isEn ? "ALL" : "TODOS") : localizeChapter(c, lang)}
-                </option>
-              ))}
-            </select>
-            <select
-              value={filterEstado}
-              onChange={(e) => setFilterEstado(e.target.value)}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 bg-slate-50 font-semibold"
-            >
-              {estados.map((s) => (
-                <option key={s} value={s}>
-                  {isEn ? "Status: " : "Estado: "}
-                  {s === "ALL" ? (isEn ? "ALL" : "TODOS") : localizeStatus(s, lang)}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
+      {/* Resumen de Sumatoria por Actividad / Capítulo */}
+      {(() => {
+        const grouped: Array<{
+          capitulo: string;
+          rows: typeof filteredRows;
+          subtotalPpto: number;
+          subtotalEjec: number;
+        }> = [];
+        const mapIdx = new Map<string, number>();
+        for (const r of filteredRows) {
+          const idx = mapIdx.get(r.Capitulo);
+          if (idx === undefined) {
+            mapIdx.set(r.Capitulo, grouped.length);
+            grouped.push({
+              capitulo: r.Capitulo,
+              rows: [r],
+              subtotalPpto: r.Presupuesto_Total || 0,
+              subtotalEjec: r.Costo_Ejecutado || 0,
+            });
+          } else {
+            grouped[idx].rows.push(r);
+            grouped[idx].subtotalPpto += r.Presupuesto_Total || 0;
+            grouped[idx].subtotalEjec += r.Costo_Ejecutado || 0;
+          }
+        }
+        const filteredTotalPpto = grouped.reduce((acc, g) => acc + g.subtotalPpto, 0);
+        const filteredTotalEjec = grouped.reduce((acc, g) => acc + g.subtotalEjec, 0);
 
-        <div className="overflow-x-auto border border-slate-200 rounded-xl">
-          <table className="w-full text-xs text-left border-collapse">
-            <thead className="bg-slate-900 text-white font-bold">
-              <tr>
-                <th className="py-2.5 px-2.5">{isEn ? "Item" : "Ítem"}</th>
-                <th className="py-2.5 px-2.5">{isEn ? "WBS Chapter" : "Capítulo"}</th>
-                <th className="py-2.5 px-2.5 min-w-[220px]">
-                  {isEn ? "Work Activity Description" : "Actividad Constructiva"}
-                </th>
-                <th className="py-2.5 px-2 text-center">{isEn ? "Unit" : "Und"}</th>
-                <th className="py-2.5 px-2 text-right">{isEn ? "Contract Qty" : "Cant. Contr."}</th>
-                <th className="py-2.5 px-2 text-right">{isEn ? "Exec. Qty" : "Cant. Ejec."}</th>
-                <th className="py-2.5 px-2 text-right">{isEn ? "Unit Rate" : "P. Unitario"}</th>
-                <th className="py-2.5 px-2 text-right">{isEn ? "Budget Total" : "Total Ppto"}</th>
-                <th className="py-2.5 px-2 text-right">{isEn ? "Earned" : "Ejecutado"}</th>
-                <th className="py-2.5 px-2 text-right">% Av.</th>
-                <th className="py-2.5 px-2.5">{isEn ? "Status" : "Estado"}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {filteredRows.map((r) => (
-                <tr key={`${r.Item}-${r.Actividad}`} className="hover:bg-slate-50">
-                  <td className="py-2 px-2.5 font-mono font-bold text-slate-700">
-                    {r.Item}
-                  </td>
-                  <td className="py-2 px-2.5 text-[11px] font-semibold text-slate-500">
-                    {localizeChapter(r.Capitulo, lang)}
-                  </td>
-                  <td className="py-2 px-2.5 font-semibold text-slate-900">
-                    {localizeActivity(r.Actividad, lang)}
-                  </td>
-                  <td className="py-2 px-2 text-center font-mono">
-                    {unitLabel(r.Unidad)}
-                  </td>
-                  <td className="py-2 px-2 text-right font-mono">
-                    {formatQty(r.Cantidad_Contratada, r.Unidad)}
-                  </td>
-                  <td className="py-2 px-2 text-right font-mono text-slate-900 font-bold">
-                    {formatQty(r.Cantidad_Ejecutada, r.Unidad)}
-                  </td>
-                  <td className="py-2 px-2 text-right font-mono whitespace-nowrap">
-                    {formatUnitMoney(r.Precio_Unitario, r.Unidad)}
-                  </td>
-                  <td className="py-2 px-2 text-right font-mono font-semibold whitespace-nowrap">
-                    {formatMoney(r.Presupuesto_Total)}
-                  </td>
-                  <td className="py-2 px-2 text-right font-mono font-bold text-emerald-700 whitespace-nowrap">
-                    {formatMoney(r.Costo_Ejecutado)}
-                  </td>
-                  <td className="py-2 px-2 text-right font-mono font-bold">
-                    {r["Avance_%"].toFixed(1)}%
-                  </td>
-                  <td className="py-2 px-2.5">
-                    <StatusDot estado={r.Estado} lang={lang} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+        return (
+          <div className="bento-card space-y-3.5">
+            {/* Sumatoria ejecutiva por capítulo/actividad */}
+            {grouped.length > 0 && (
+              <div className="space-y-2 pb-3 border-b border-slate-200/80">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                    {isEn ? "Subtotal by Activity / Chapter" : "Sumatoria por Actividad / Capítulo"}
+                  </span>
+                  <span className="text-xs font-mono font-extrabold text-[#0B1F3A] bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg">
+                    {isEn ? "Total:" : "Total General:"} {formatMoney(filteredTotalPpto)}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {grouped.map((g) => {
+                    const pct =
+                      filteredTotalPpto > 0 ? (g.subtotalPpto / filteredTotalPpto) * 100 : 0;
+                    return (
+                      <div
+                        key={g.capitulo}
+                        className="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 flex items-center justify-between gap-3"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-[11px] font-extrabold text-slate-800 truncate">
+                            {localizeChapter(g.capitulo, lang)}
+                          </div>
+                          <div className="text-[10px] text-slate-500">
+                            {g.rows.length} {isEn ? "item(s)" : "ítem(s)"} · {pct.toFixed(1)}%
+                          </div>
+                        </div>
+                        <div className="text-sm font-extrabold font-mono text-emerald-700 whitespace-nowrap">
+                          {formatMoney(g.subtotalPpto)}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 font-extrabold text-sm text-slate-900">
+                <Table2 className="w-4 h-4 text-sky-700" />
+                <span>
+                  {isEn
+                    ? `Official 5D Budget Matrix (${filteredRows.length} items • Imperial / ${currency})`
+                    : `Matriz Oficial de Presupuesto (${filteredRows.length} actividades • Métrico / ${currency})`}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2 text-xs">
+                <select
+                  value={filterCap}
+                  onChange={(e) => setFilterCap(e.target.value)}
+                  className="rounded-lg border border-slate-300 px-3 py-1.5 bg-slate-50 font-semibold"
+                >
+                  {capitulos.map((c) => (
+                    <option key={c} value={c}>
+                      {isEn ? "WBS: " : "Cap: "}
+                      {c === "ALL" ? (isEn ? "ALL" : "TODOS") : localizeChapter(c, lang)}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  value={filterEstado}
+                  onChange={(e) => setFilterEstado(e.target.value)}
+                  className="rounded-lg border border-slate-300 px-3 py-1.5 bg-slate-50 font-semibold"
+                >
+                  {estados.map((s) => (
+                    <option key={s} value={s}>
+                      {isEn ? "Status: " : "Estado: "}
+                      {s === "ALL" ? (isEn ? "ALL" : "TODOS") : localizeStatus(s, lang)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto border border-slate-200 rounded-xl">
+              <table className="w-full text-xs text-left border-collapse">
+                <thead className="bg-[#0B1F3A] text-white font-bold">
+                  <tr>
+                    <th className="py-2.5 px-2.5">{isEn ? "Item" : "Ítem"}</th>
+                    <th className="py-2.5 px-2.5">{isEn ? "WBS Chapter" : "Capítulo"}</th>
+                    <th className="py-2.5 px-2.5 min-w-[220px]">
+                      {isEn ? "Work Activity Description" : "Actividad Constructiva"}
+                    </th>
+                    <th className="py-2.5 px-2 text-center">{isEn ? "Unit" : "Und"}</th>
+                    <th className="py-2.5 px-2 text-right">{isEn ? "Contract Qty" : "Cant."}</th>
+                    <th className="py-2.5 px-2 text-right">{isEn ? "Exec. Qty" : "Cant. Ejec."}</th>
+                    <th className="py-2.5 px-2 text-right">{isEn ? "Unit Rate" : "P. Unitario"}</th>
+                    <th className="py-2.5 px-2 text-right">{isEn ? "Budget Total" : "Total Ppto"}</th>
+                    <th className="py-2.5 px-2 text-right">{isEn ? "Earned" : "Ejecutado"}</th>
+                    <th className="py-2.5 px-2 text-right">% Av.</th>
+                    <th className="py-2.5 px-2.5">{isEn ? "Status" : "Estado"}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {grouped.map((g) => (
+                    <React.Fragment key={g.capitulo}>
+                      {g.rows.map((r) => (
+                        <tr key={`${r.Item}-${r.Actividad}`} className="hover:bg-slate-50">
+                          <td className="py-2 px-2.5 font-mono font-bold text-slate-700">
+                            {r.Item}
+                          </td>
+                          <td className="py-2 px-2.5 text-[11px] font-semibold text-slate-500">
+                            {localizeChapter(r.Capitulo, lang)}
+                          </td>
+                          <td className="py-2 px-2.5 font-semibold text-slate-900">
+                            {localizeActivity(r.Actividad, lang)}
+                          </td>
+                          <td className="py-2 px-2 text-center font-mono">
+                            {unitLabel(r.Unidad)}
+                          </td>
+                          <td className="py-2 px-2 text-right font-mono">
+                            {formatQty(r.Cantidad_Contratada, r.Unidad)}
+                          </td>
+                          <td className="py-2 px-2 text-right font-mono text-slate-900 font-bold">
+                            {formatQty(r.Cantidad_Ejecutada, r.Unidad)}
+                          </td>
+                          <td className="py-2 px-2 text-right font-mono whitespace-nowrap">
+                            {formatUnitMoney(r.Precio_Unitario, r.Unidad)}
+                          </td>
+                          <td className="py-2 px-2 text-right font-mono font-semibold whitespace-nowrap">
+                            {formatMoney(r.Presupuesto_Total)}
+                          </td>
+                          <td className="py-2 px-2 text-right font-mono font-bold text-emerald-700 whitespace-nowrap">
+                            {formatMoney(r.Costo_Ejecutado)}
+                          </td>
+                          <td className="py-2 px-2 text-right font-mono font-bold">
+                            {r["Avance_%"].toFixed(1)}%
+                          </td>
+                          <td className="py-2 px-2.5">
+                            <StatusDot estado={r.Estado} lang={lang} />
+                          </td>
+                        </tr>
+                      ))}
+                      {/* Fila de Subtotal por Actividad / Capítulo */}
+                      <tr className="bg-emerald-50/70 border-t border-b border-emerald-200/80 font-extrabold">
+                        <td
+                          colSpan={7}
+                          className="py-2 px-3 text-right text-[11px] uppercase tracking-wide text-emerald-950"
+                        >
+                          {isEn ? "Subtotal" : "Subtotal"} {localizeChapter(g.capitulo, lang)}
+                        </td>
+                        <td className="py-2 px-2 text-right font-mono text-emerald-800 whitespace-nowrap">
+                          {formatMoney(g.subtotalPpto)}
+                        </td>
+                        <td className="py-2 px-2 text-right font-mono text-emerald-700 whitespace-nowrap">
+                          {formatMoney(g.subtotalEjec)}
+                        </td>
+                        <td colSpan={2} className="py-2 px-2.5 text-right text-[10.5px] font-mono text-slate-500">
+                          {filteredTotalPpto > 0
+                            ? `${((g.subtotalPpto / filteredTotalPpto) * 100).toFixed(1)}%`
+                            : "0.0%"}
+                        </td>
+                      </tr>
+                    </React.Fragment>
+                  ))}
+                </tbody>
+                {grouped.length > 0 && (
+                  <tfoot>
+                    <tr className="bg-[#0B1F3A] text-white font-extrabold">
+                      <td colSpan={7} className="py-2.5 px-3 text-right uppercase tracking-wider text-[11px]">
+                        {isEn ? "GRAND TOTAL DIRECT COST" : "TOTAL GENERAL PRESUPUESTO"}
+                      </td>
+                      <td className="py-2.5 px-2 text-right font-mono text-emerald-300 whitespace-nowrap">
+                        {formatMoney(filteredTotalPpto)}
+                      </td>
+                      <td className="py-2.5 px-2 text-right font-mono text-sky-300 whitespace-nowrap">
+                        {formatMoney(filteredTotalEjec)}
+                      </td>
+                      <td colSpan={2} className="py-2.5 px-2.5 text-right font-mono text-[11px]">
+                        100.0%
+                      </td>
+                    </tr>
+                  </tfoot>
+                )}
+              </table>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
