@@ -74,7 +74,7 @@ export default function Sidebar({
 
   const getOptionLabel = (p: ProjectConfig) => {
     if (p.id === "casa_mendoza") return "🏡 Remodelación Casa Mendoza";
-    if (p.id === "presupuesto_obra_propio") return `📐 ${p.nombre}`;
+    if (p.id === "casa_shirlyana_coronado") return `📐 ${p.nombre}`;
     if (p.id === "proto_residencial") return "Vivienda Prototipo BIM 1.1";
     if (p.id === "proto_corporativo") return "Edificio Modelo 3 Niveles";
     if (p.id === "proto_consultoria") return "Adecuación Pisos y Cielo Raso (Modelo)";
@@ -84,7 +84,7 @@ export default function Sidebar({
 
   const allProjects = Object.values(proyectos);
   const ownRealProjects = allProjects.filter(
-    (p) => p.isOwnReal || p.isCustom || p.id === "casa_mendoza" || p.id === "presupuesto_obra_propio"
+    (p) => p.isOwnReal || p.isCustom || p.id === "casa_mendoza" || p.id === "casa_shirlyana_coronado"
   );
   const prototypeProjects = allProjects.filter(
     (p) => !ownRealProjects.some((own) => own.id === p.id)
