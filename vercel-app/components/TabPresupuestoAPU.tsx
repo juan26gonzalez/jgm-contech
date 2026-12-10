@@ -55,7 +55,7 @@ function StatusDot({ estado, lang }: { estado: string; lang: "es" | "en" }) {
     ? "bg-rose-500"
     : isNone
     ? "bg-slate-400"
-    : "bg-sky-500";
+    : "bg-emerald-500";
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold">
       <span className={`w-2 h-2 rounded-full ${dotCls}`} />
@@ -276,7 +276,7 @@ export default function TabPresupuestoAPU({
       {/* Toolbar Header */}
       <div className="bento-card flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <span className="p-2.5 rounded-xl bg-slate-900 text-white shrink-0">
+          <span className="p-2.5 rounded-xl bg-[#181E24] text-emerald-300 border border-emerald-400/25 shrink-0">
             <DollarSign className="w-5 h-5" />
           </span>
           <div>
@@ -360,7 +360,7 @@ export default function TabPresupuestoAPU({
         <div className="bento-card border-2 border-slate-400/70 space-y-3 text-xs">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 font-extrabold text-slate-900">
-              <IdCard className="w-4 h-4 text-sky-700" />
+              <IdCard className="w-4 h-4 text-emerald-700" />
               <span>
                 {isEn
                   ? "Contractual Signatories & Document Header"
@@ -1201,7 +1201,7 @@ export default function TabPresupuestoAPU({
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 font-extrabold text-sm text-slate-900">
-                <Table2 className="w-4 h-4 text-sky-700" />
+                <Table2 className="w-4 h-4 text-emerald-700" />
                 <span>
                   {isEn
                     ? `Official 5D Budget Matrix (${filteredRows.length} items • Imperial / ${currency})`
@@ -1327,7 +1327,7 @@ export default function TabPresupuestoAPU({
                       <td className="py-2.5 px-2 text-right font-mono text-emerald-300 whitespace-nowrap">
                         {formatMoney(filteredTotalPpto)}
                       </td>
-                      <td className="py-2.5 px-2 text-right font-mono text-sky-300 whitespace-nowrap">
+                      <td className="py-2.5 px-2 text-right font-mono text-emerald-300 whitespace-nowrap">
                         {formatMoney(filteredTotalEjec)}
                       </td>
                       <td colSpan={2} className="py-2.5 px-2.5 text-right font-mono text-[11px]">

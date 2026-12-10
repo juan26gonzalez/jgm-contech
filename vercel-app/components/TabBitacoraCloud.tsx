@@ -153,7 +153,7 @@ export default function TabBitacoraCloud({
           href={BITACORA_APP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1.5"
+          className="px-4 py-2 rounded-xl bg-[#181E24] hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5"
         >
           <Smartphone className="w-3.5 h-3.5" />
           <span>{isEn ? "Open Site Resident App" : "Abrir App Móvil de Residentes"}</span>
@@ -327,7 +327,7 @@ export default function TabBitacoraCloud({
         ) : (
           <div className="overflow-x-auto max-h-80">
             <table className="w-full text-xs text-left border-collapse">
-              <thead className="bg-slate-900 text-white font-bold sticky top-0">
+              <thead className="bg-[#181E24] text-white font-bold sticky top-0">
                 <tr>
                   <th className="p-2.5">ID</th>
                   <th className="p-2.5">

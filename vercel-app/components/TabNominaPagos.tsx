@@ -125,7 +125,7 @@ export default function TabNominaPagos({
       case "pagada":
         return "bg-emerald-50 text-emerald-700 border-emerald-200";
       case "aprobada":
-        return "bg-sky-50 text-sky-700 border-sky-200";
+        return "bg-emerald-50 text-emerald-800 border-emerald-200";
       case "borrador":
         return "bg-amber-50 text-amber-800 border-amber-200";
     }
@@ -511,7 +511,7 @@ export default function TabNominaPagos({
       {/* Executive Header */}
       <div className="bento-card flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-[11px] font-bold tracking-wide uppercase">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold tracking-wide uppercase">
             <Wallet className="w-3.5 h-3.5" />
             {isEn
               ? `CERTIFIED PAYROLL • FICA 7.65% + WORKERS' COMP 6.5% • BIM 5D PIECEWORK`
@@ -545,7 +545,7 @@ export default function TabNominaPagos({
           <button
             type="button"
             onClick={handleSync5D}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition-colors"
             title={
               isEn
                 ? "Pull executed physical quantities from BIM 5D Consolidation for linked piecework crews"
@@ -581,7 +581,7 @@ export default function TabNominaPagos({
         className={`rounded-xl px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2 border ${
           isDemo
             ? "bg-amber-50/90 border-amber-200 text-amber-900"
-            : "bg-sky-50/90 border-sky-200 text-sky-900"
+            : "bg-emerald-50/90 border-emerald-200 text-emerald-900"
         }`}
       >
         <div className="flex items-center gap-2 font-medium">
@@ -610,7 +610,7 @@ export default function TabNominaPagos({
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               {isEn ? "Gross Earned Payroll" : "Devengado Bruto Total"}
             </span>
-            <Banknote className="w-4 h-4 text-sky-600" />
+            <Banknote className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="mt-2 text-2xl font-black text-slate-900 tabular-nums">
             {formatMoney(summary.devengadoBrutoCop)}
@@ -647,7 +647,7 @@ export default function TabNominaPagos({
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               {isEn ? "Employer Burden (WC/FICA)" : "Carga Empleador (ARL/PILA/Prest.)"}
             </span>
-            <Building2 className="w-4 h-4 text-indigo-600" />
+            <Building2 className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="mt-2 text-2xl font-black text-slate-900 tabular-nums">
             {formatMoney(summary.cargaEmpleadorCop)}
@@ -687,7 +687,7 @@ export default function TabNominaPagos({
       <div className="bento-card flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-extrabold text-slate-900">
-            <Calculator className="w-4 h-4 text-sky-600" />
+            <Calculator className="w-4 h-4 text-emerald-700" />
             {isEn
               ? "BIM 5D Labor-to-Executed Direct Cost Ratio"
               : "Incidencia de Mano de Obra sobre Costo Directo Ejecutado (BIM 5D)"}
@@ -707,7 +707,7 @@ export default function TabNominaPagos({
           </div>
           <div className="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200">
             <div
-              className="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full transition-all"
+              className="h-full bg-gradient-to-r from-[#181E24] to-emerald-500 rounded-full transition-all"
               style={{ width: `${Math.min(100, laborSharePct)}%` }}
             />
           </div>
@@ -738,7 +738,7 @@ export default function TabNominaPagos({
                 onClick={() => setFilterModalidad(m)}
                 className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border ${
                   filterModalidad === m
-                    ? "bg-slate-900 text-white border-slate-900"
+                    ? "bg-[#181E24] text-white border-[#181E24]"
                     : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                 }`}
               >
@@ -759,7 +759,7 @@ export default function TabNominaPagos({
             <button
               type="button"
               onClick={() => setShowAddForm((prev) => !prev)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#181E24] hover:bg-emerald-700 text-white text-[11px] font-bold transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               {isEn ? "Add Crew / Staff" : "Agregar Personal / Cuadrilla"}
@@ -771,7 +771,7 @@ export default function TabNominaPagos({
         {showAddForm && (
           <form
             onSubmit={handleAddWorker}
-            className="rounded-xl border border-sky-200 bg-sky-50/50 p-3.5 grid grid-cols-1 md:grid-cols-6 gap-2.5 items-end text-xs"
+            className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 grid grid-cols-1 md:grid-cols-6 gap-2.5 items-end text-xs"
           >
             <div>
               <label className="block font-bold text-slate-700 mb-1">
@@ -917,7 +917,7 @@ export default function TabNominaPagos({
                         {isEn ? r.especialidadEn : r.especialidad}
                       </div>
                       {r.actividadMatchItem && (
-                        <span className="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-700 text-[10px] font-bold">
+                        <span className="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">
                           <Link2 className="w-2.5 h-2.5" />
                           BIM 5D #{r.actividadMatchItem}
                         </span>
@@ -928,7 +928,7 @@ export default function TabNominaPagos({
                       <span
                         className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                           r.modalidad === "destajo"
-                            ? "bg-indigo-50 text-indigo-700 border-indigo-200"
+                            ? "bg-slate-100 text-[#181E24] border-slate-300"
                             : "bg-slate-100 text-slate-700 border-slate-200"
                         }`}
                       >
@@ -1024,7 +1024,7 @@ export default function TabNominaPagos({
                     <td className="py-2.5 px-2 align-top text-right font-bold text-slate-900 tabular-nums whitespace-nowrap">
                       {formatMoney(calc.devengadoBrutoCop)}
                       {calc.recargoExtrasCop > 0 && (
-                        <div className="text-[10px] font-medium text-sky-700">
+                        <div className="text-[10px] font-medium text-emerald-700">
                           +{formatMoney(calc.recargoExtrasCop)} {isEn ? "OT" : "HE"}
                         </div>
                       )}

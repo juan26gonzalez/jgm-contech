@@ -104,7 +104,7 @@ export default function TabInsumosBIM({ proyecto, data }: TabInsumosBIMProps) {
     <div className="space-y-5">
       <div className="bento-card flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <span className="p-2.5 rounded-xl bg-slate-900 text-white shrink-0">
+          <span className="p-2.5 rounded-xl bg-[#181E24] text-emerald-300 border border-emerald-400/25 shrink-0">
             <Boxes className="w-5 h-5" />
           </span>
           <div>
@@ -180,7 +180,7 @@ export default function TabInsumosBIM({ proyecto, data }: TabInsumosBIMProps) {
 
       {proyecto.id === "proto_residencial" && (
         <div className="steel-subcard rounded-2xl p-4 text-xs text-slate-900 flex items-start gap-2.5">
-          <Building2 className="w-4 h-4 text-sky-700 mt-0.5 shrink-0" />
+          <Building2 className="w-4 h-4 text-emerald-700 mt-0.5 shrink-0" />
           <div>
             <div className="font-extrabold text-sm mb-1">
               {isEn
@@ -206,7 +206,7 @@ export default function TabInsumosBIM({ proyecto, data }: TabInsumosBIMProps) {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
-              <thead className="bg-slate-900 text-white font-bold">
+              <thead className="bg-[#181E24] text-white font-bold">
                 <tr>
                   <th className="p-2.5">
                     {isEn ? "Construction Material / Procurement SKU" : "Insumo / Material de Obra"}

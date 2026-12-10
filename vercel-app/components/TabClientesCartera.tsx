@@ -156,7 +156,7 @@ export default function TabClientesCartera({
       case "pagada":
         return "bg-emerald-50 text-emerald-700 border-emerald-200";
       case "aprobada":
-        return "bg-sky-50 text-sky-700 border-sky-200";
+        return "bg-emerald-50 text-emerald-800 border-emerald-200";
       case "radicada":
         return "bg-amber-50 text-amber-700 border-amber-200";
       case "vencida":
@@ -658,7 +658,7 @@ export default function TabClientesCartera({
             </h2>
             <p className="text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="inline-flex items-center gap-1">
-                <Building2 className="w-3.5 h-3.5 text-sky-600" />
+                <Building2 className="w-3.5 h-3.5 text-emerald-700" />
                 {clientsState.clienteIdFiscal}
               </span>
               <span>•</span>
@@ -672,7 +672,7 @@ export default function TabClientesCartera({
             <button
               type="button"
               onClick={openProfileEditor}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-800 hover:border-sky-500 transition"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-800 hover:border-emerald-500 transition"
             >
               <Edit3 className="w-3.5 h-3.5" />
               {isEn ? "Edit Client Profile" : "Editar Cliente"}
@@ -697,8 +697,8 @@ export default function TabClientesCartera({
         </div>
 
         {isDemo && (
-          <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg bg-sky-50 border border-sky-200 text-xs text-sky-900">
-            <Info className="w-4 h-4 shrink-0 mt-0.5 text-sky-600" />
+          <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+            <Info className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" />
             <span>
               {isEn
                 ? "Demo Sandbox Mode: Client billing certificates, collections, and progress draft generation run in-memory without exposing private client data or persisting to production cloud."
@@ -789,7 +789,7 @@ export default function TabClientesCartera({
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white hover:bg-sky-700"
+                className="px-4 py-1.5 rounded-lg text-xs font-bold bg-[#181E24] text-white hover:bg-emerald-700"
               >
                 {isEn ? "Save Profile" : "Guardar Perfil"}
               </button>
@@ -803,7 +803,7 @@ export default function TabClientesCartera({
         <div className="bento-card flex flex-col justify-between">
           <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500">
             <span>{isEn ? "Contract Value (w/ AIU)" : "Valor Contrato c/ AIU"}</span>
-            <FileText className="w-4 h-4 text-sky-600" />
+            <FileText className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="mt-2 text-xl font-black text-slate-900 kpi-num">
             {formatMoney(summary.valorContratoTotalCop)}
@@ -817,7 +817,7 @@ export default function TabClientesCartera({
         <div className="bento-card flex flex-col justify-between">
           <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500">
             <span>{isEn ? "Official Net Billed" : "Facturado Neto Oficial"}</span>
-            <ClipboardCheck className="w-4 h-4 text-indigo-600" />
+            <ClipboardCheck className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="mt-2 text-xl font-black text-slate-900 kpi-num">
             {formatMoney(summary.totalFacturadoNetoCop)}
@@ -879,7 +879,7 @@ export default function TabClientesCartera({
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
             <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-sky-600" />
+              <TrendingUp className="w-4 h-4 text-emerald-700" />
               {isEn
                 ? "Contract-to-Cash Funnel & BIM 5D Unbilled Progress (WIP)"
                 : "Ciclo Contractual de Caja y Obra Ejecutada por Facturar (WIP)"}
@@ -896,7 +896,7 @@ export default function TabClientesCartera({
               <button
                 type="button"
                 onClick={handleReleaseRetainage}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
                 {isEn
@@ -908,7 +908,7 @@ export default function TabClientesCartera({
               type="button"
               onClick={handleGenerateActaFrom5D}
               disabled={summary.porFacturarDeEjecucionCop <= 10}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-sky-600 text-white hover:bg-sky-700 disabled:opacity-45 disabled:cursor-not-allowed transition shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-[#181E24] text-white hover:bg-emerald-700 disabled:opacity-45 disabled:cursor-not-allowed transition shadow-sm"
             >
               <Plus className="w-3.5 h-3.5" />
               {summary.porFacturarDeEjecucionCop > 10
@@ -932,7 +932,7 @@ export default function TabClientesCartera({
             </div>
             <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
               <div
-                className="h-full bg-sky-500 rounded-full transition-all"
+                className="h-full bg-[#181E24] rounded-full transition-all"
                 style={{ width: `${execPct}%` }}
               />
             </div>
@@ -951,7 +951,7 @@ export default function TabClientesCartera({
             </div>
             <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
               <div
-                className="h-full bg-indigo-500 rounded-full transition-all"
+                className="h-full bg-emerald-500 rounded-full transition-all"
                 style={{ width: `${billedGrossPct}%` }}
               />
             </div>
@@ -1007,7 +1007,7 @@ export default function TabClientesCartera({
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
                   statusFilter === st
-                    ? "bg-slate-900 text-white border-transparent shadow-sm"
+                    ? "bg-[#181E24] text-white border-transparent shadow-sm"
                     : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
                 }`}
               >
@@ -1284,7 +1284,7 @@ export default function TabClientesCartera({
                           -{formatMoney(totalDeductionsCop)}
                         </div>
                         {inv.ivaCop > 0 && (
-                          <div className="text-sky-600">
+                          <div className="text-emerald-700">
                             +{formatMoney(inv.ivaCop)} {isEn ? "VAT" : "IVA"}
                           </div>
                         )}
@@ -1366,7 +1366,7 @@ export default function TabClientesCartera({
                             type="button"
                             onClick={() => handlePrintSingleInvoice(inv)}
                             title={isEn ? "Print Certificate PDF" : "Imprimir Acta / Factura PDF"}
-                            className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-sky-600 hover:border-sky-400 transition"
+                            className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-emerald-700 hover:border-emerald-400 transition"
                           >
                             <Printer className="w-3.5 h-3.5" />
                           </button>

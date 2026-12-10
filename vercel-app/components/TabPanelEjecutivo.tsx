@@ -93,7 +93,7 @@ export default function TabPanelEjecutivo({
       label: tr.exec.kpiRemaining,
       value: formatMoney(totals.total_saldo_dinero),
       sub: tr.exec.contractAvailable,
-      dot: "bg-sky-500",
+      dot: "bg-[#181E24]",
       valColor: "text-slate-900",
       progressPct: null as number | null,
     },
@@ -143,7 +143,7 @@ export default function TabPanelEjecutivo({
     pulseCards.push({
       tab: "nomina",
       icon: Wallet,
-      accent: "text-sky-600",
+      accent: "text-emerald-700",
       title: lang === "en" ? `Payroll (${paySum.periodo})` : `Nómina (${paySum.periodo})`,
       primary: formatMoney(paySum.netoPagarCop),
       meta: `${paySum.trabajadores} ${lang === "en" ? "crews/staff" : "cuadrillas/roles"}`,
@@ -163,7 +163,7 @@ export default function TabPanelEjecutivo({
     pulseCards.push({
       tab: "clientes",
       icon: Landmark,
-      accent: "text-indigo-600",
+      accent: "text-emerald-700",
       title: lang === "en" ? "Billing & AR" : "Clientes & Cobro",
       primary: formatMoney(clientsSummary.cuentasPorCobrarCop),
       meta: `${lang === "en" ? "Collected:" : "Caja:"} ${formatMoney(clientsSummary.totalRecaudadoCop)}`,

@@ -152,7 +152,7 @@ export default function TopHeader({
                 onClick={() => setLang(code)}
                 className={`px-2 py-0.5 rounded-md uppercase transition-colors ${
                   lang === code
-                    ? "bg-slate-900 text-white"
+                    ? "bg-[#181E24] text-white"
                     : "text-slate-500 hover:text-slate-900"
                 }`}
               >
@@ -220,7 +220,7 @@ export default function TopHeader({
               title={isDemo ? tr.enterRealAccount : tr.signOut}
               className={`inline-flex items-center gap-1 border text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors ${
                 isDemo
-                  ? "bg-slate-900 hover:bg-slate-800 border-slate-900 text-white"
+                  ? "bg-[#181E24] hover:bg-emerald-700 border-[#181E24] text-white"
                   : "bg-white hover:bg-rose-50 border-slate-200 text-rose-600"
               }`}
             >

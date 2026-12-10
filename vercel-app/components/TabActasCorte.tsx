@@ -214,7 +214,7 @@ export default function TabActasCorte({
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
         <div className="xl:col-span-5 bento-card">
           <div className="flex items-center gap-2 mb-3">
-            <ReceiptText className="w-4 h-4 text-sky-700" />
+            <ReceiptText className="w-4 h-4 text-emerald-700" />
             <h3 className="text-sm font-extrabold text-slate-900">
               {isEn
                 ? "Financial Liquidation Breakdown"
@@ -307,7 +307,7 @@ export default function TabActasCorte({
 
         <div className="xl:col-span-7 bento-card overflow-hidden">
           <div className="flex items-center gap-2 mb-3">
-            <ClipboardList className="w-4 h-4 text-sky-700" />
+            <ClipboardList className="w-4 h-4 text-emerald-700" />
             <h3 className="text-sm font-extrabold text-slate-900">
               {isEn
                 ? `Executed Work Items Included (${ejecutados.length})`

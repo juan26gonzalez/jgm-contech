@@ -270,7 +270,7 @@ export default function Sidebar({
                 type="button"
                 onClick={onSyncCloud}
                 disabled={syncing}
-                className="w-full flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white text-[11px] font-semibold py-1.5 px-2.5 rounded-lg transition-colors"
+                className="w-full flex items-center justify-center gap-1.5 bg-[#181E24] hover:bg-emerald-700 disabled:opacity-60 text-white text-[11px] font-semibold py-1.5 px-2.5 rounded-lg transition-colors"
               >
                 <RefreshCw className={`w-3 h-3 ${syncing ? "animate-spin" : ""}`} />
                 <span>{syncing ? tr.sidebar.syncing : tr.sidebar.syncNow}</span>
@@ -392,10 +392,10 @@ export default function Sidebar({
             href={ACTAS_APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 text-slate-700 text-xs font-semibold transition-colors"
+            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-emerald-50/70 border border-slate-200/80 text-slate-700 text-xs font-semibold transition-colors"
           >
             <span className="flex items-center gap-2 min-w-0">
-              <ClipboardCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+              <ClipboardCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
               <span className="truncate">
                 {lang === "en" ? "Actas Inspection App" : "Actas de Vecindad"}
               </span>
@@ -429,7 +429,7 @@ export default function Sidebar({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#14191E]/50 backdrop-blur-sm"
             onClick={onCloseMobile}
           />
           <div className="relative w-[268px] max-w-[85vw] h-full z-10 shadow-xl">

@@ -235,10 +235,10 @@ export default function NewProjectModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#14191E]/70 backdrop-blur-sm p-4">
       <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div className="bg-[#181E24] text-white px-6 py-4 flex items-center justify-between">
           <div>
             <h2 className="text-base sm:text-lg font-extrabold flex items-center gap-2">
               <Building2 className="w-5 h-5 text-emerald-400 shrink-0" />

@@ -236,7 +236,7 @@ export default function TabContratosPDF({
       {/* Sub-navigation */}
       <div className="flex flex-wrap items-center justify-between gap-3 bento-card">
         <div className="flex items-start gap-3">
-          <span className="p-2.5 rounded-xl bg-slate-900 text-white shrink-0">
+          <span className="p-2.5 rounded-xl bg-[#181E24] text-emerald-300 border border-emerald-400/25 shrink-0">
             <FileSignature className="w-5 h-5" />
           </span>
           <div>

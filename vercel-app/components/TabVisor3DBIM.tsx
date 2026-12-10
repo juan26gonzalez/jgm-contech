@@ -463,7 +463,7 @@ export default function TabVisor3DBIM({
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b1220);
+    scene.background = new THREE.Color(0x14191e);
 
     const width = container.clientWidth || 720;
     const height = container.clientHeight || 480;
@@ -979,9 +979,9 @@ export default function TabVisor3DBIM({
           <button
             type="button"
             onClick={() => onNavigateTab("coordinacion_mep")}
-            className="px-3.5 py-2 rounded-xl text-xs font-extrabold border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-800 inline-flex items-center gap-1.5 transition-colors"
+            className="px-3.5 py-2 rounded-xl text-xs font-extrabold border border-emerald-500/35 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-800 inline-flex items-center gap-1.5 transition-colors"
           >
-            <ScanSearch className="w-3.5 h-3.5 text-cyan-600" />
+            <ScanSearch className="w-3.5 h-3.5 text-emerald-600" />
             <span>{isEn ? "MEP & Clash (Navisworks)" : "MEP & Clash (Navisworks)"}</span>
           </button>
 
@@ -1110,7 +1110,7 @@ export default function TabVisor3DBIM({
                   }}
                   className={`px-2.5 py-1 rounded-md font-semibold transition inline-flex items-center gap-1.5 text-[11px] ${
                     viewerMode === m.key
-                      ? "bg-slate-900 text-white shadow-sm"
+                      ? "bg-[#181E24] text-white shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -1188,7 +1188,7 @@ export default function TabVisor3DBIM({
                     onClick={() => setShowRebar((v) => !v)}
                     className={`px-2.5 py-1 rounded-md font-semibold transition inline-flex items-center gap-1.5 border ${
                       showRebar
-                        ? "bg-slate-900 text-white border-slate-900"
+                        ? "bg-[#181E24] text-white border-[#181E24]"
                         : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
                     }`}
                   >
@@ -1274,9 +1274,9 @@ export default function TabVisor3DBIM({
 
             {/* Empty Overlay */}
             {!parsedModel && !loadingIfc && (
-              <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-6 text-center">
+              <div className="absolute inset-0 bg-[#14191E]/95 backdrop-blur-sm flex items-center justify-center p-6 text-center">
                 <div className="max-w-lg space-y-4">
-                  <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-800 border border-slate-600 text-emerald-400">
+                  <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1E262E] border border-emerald-400/25 text-emerald-400">
                     <Box className="w-7 h-7" />
                   </div>
                   <h3 className="text-lg font-extrabold text-white">
@@ -1289,7 +1289,7 @@ export default function TabVisor3DBIM({
                       ? "Your IFC file runs 100% locally in your browser and stays cached in IndexedDB for instant reopening."
                       : "Tu modelo se procesará 100% en tu navegador y quedará guardado en caché local (IndexedDB) para abrir instantáneamente."}
                   </p>
-                  <div className="rounded-xl bg-slate-900/90 border border-slate-700 p-3 text-left text-[11px] text-slate-300 space-y-1">
+                  <div className="rounded-xl bg-[#1B222A]/95 border border-emerald-400/20 p-3 text-left text-[11px] text-slate-300 space-y-1">
                     <div className="font-bold text-emerald-300 flex items-center gap-1.5">
                       <Lightbulb className="w-3.5 h-3.5 shrink-0" />
                       <span>
@@ -1343,7 +1343,7 @@ export default function TabVisor3DBIM({
             {/* Floating Legend */}
             {parsedModel && (
               <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2 rounded-xl bg-slate-950/85 backdrop-blur px-3 py-1.5 text-[10px] font-bold text-slate-200 border border-slate-700/70">
+                <div className="flex flex-wrap items-center gap-2 rounded-xl bg-[#14191E]/90 backdrop-blur px-3 py-1.5 text-[10px] font-bold text-slate-200 border border-emerald-400/20">
                   <span className="inline-flex items-center gap-1">
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
                     {isEn ? "100% Built" : "100% Ejec."} ({statsSemaforo.done})
@@ -1538,7 +1538,7 @@ export default function TabVisor3DBIM({
                     onClick={() => handleSelectBudgetActivity(row.Item)}
                     className={`w-full text-left rounded-xl p-2.5 border transition text-xs ${
                       active
-                        ? "bg-slate-900 text-white border-slate-900 shadow-md"
+                        ? "bg-[#181E24] text-white border-[#181E24] shadow-md"
                         : "steel-subcard hover:bg-white text-slate-800"
                     }`}
                   >
@@ -1624,7 +1624,7 @@ export default function TabVisor3DBIM({
                         onClick={() => handleSelectRoom(grp.room)}
                         className={`w-full text-left rounded-xl p-2.5 border transition text-xs ${
                           active
-                            ? "bg-slate-900 text-white border-slate-900 shadow-md"
+                            ? "bg-[#181E24] text-white border-[#181E24] shadow-md"
                             : "steel-subcard hover:bg-white text-slate-800"
                         }`}
                       >

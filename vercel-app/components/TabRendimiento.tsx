@@ -25,12 +25,12 @@ function StatusPill({ status, lang }: { status: string; lang: "es" | "en" }) {
     ? "bg-emerald-500"
     : isLow
     ? "bg-rose-500"
-    : "bg-sky-500";
+    : "bg-emerald-500";
   const textCls = isHigh
     ? "text-emerald-700"
     : isLow
     ? "text-rose-700"
-    : "text-sky-700";
+    : "text-emerald-700";
 
   return (
     <span className={`inline-flex items-center gap-1.5 font-bold whitespace-nowrap ${textCls}`}>
@@ -66,7 +66,7 @@ export default function TabRendimiento({ data }: TabRendimientoProps) {
   return (
     <div className="space-y-5">
       <div className="bento-card flex items-start gap-3">
-        <span className="p-2.5 rounded-xl bg-slate-900 text-white shrink-0">
+        <span className="p-2.5 rounded-xl bg-[#181E24] text-emerald-300 border border-emerald-400/25 shrink-0">
           <Users className="w-5 h-5" />
         </span>
         <div>
@@ -112,7 +112,7 @@ export default function TabRendimiento({ data }: TabRendimientoProps) {
 
       <div className="bento-card">
         <div className="mb-3 flex items-center gap-2">
-          <BarChart3 className="w-4 h-4 text-sky-700 shrink-0" />
+          <BarChart3 className="w-4 h-4 text-emerald-700 shrink-0" />
           <div>
             <h3 className="text-sm font-extrabold text-slate-900">
               {isEn
@@ -136,7 +136,7 @@ export default function TabRendimiento({ data }: TabRendimientoProps) {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
-              <thead className="bg-slate-900 text-white font-bold">
+              <thead className="bg-[#181E24] text-white font-bold">
                 <tr>
                   <th className="p-2.5">{isEn ? "Reported Activity" : "Actividad Reportada"}</th>
                   <th className="p-2.5">{isEn ? "Assigned Crew" : "Cuadrilla Asignada"}</th>
@@ -187,7 +187,7 @@ export default function TabRendimiento({ data }: TabRendimientoProps) {
       {df_5d.length > 0 && (
         <div className="bento-card">
           <div className="mb-3 flex items-center gap-2">
-            <Ruler className="w-4 h-4 text-sky-700 shrink-0" />
+            <Ruler className="w-4 h-4 text-emerald-700 shrink-0" />
             <div>
               <h3 className="text-sm font-extrabold text-slate-900">
                 {isEn

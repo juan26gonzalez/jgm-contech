@@ -1585,7 +1585,7 @@ export default function TabHabitacionesBIM({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
-              <thead className="bg-slate-900 text-white font-bold">
+              <thead className="bg-[#181E24] text-white font-bold">
                 <tr>
                   <th className="p-2.5">
                     {isEn ? "Material / Technical Specification" : "Insumo / Especificación Técnica"}
@@ -1658,7 +1658,7 @@ export default function TabHabitacionesBIM({
                 })}
               </tbody>
               <tfoot>
-                <tr className="bg-slate-900 text-white">
+                <tr className="bg-[#181E24] text-white">
                   <td colSpan={5} className="p-3 font-extrabold text-xs uppercase tracking-wide">
                     {isEn
                       ? "Total Estimated Material Purchase Budget (Hardware Store Ref.)"
