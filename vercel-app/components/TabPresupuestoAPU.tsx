@@ -740,7 +740,7 @@ export default function TabPresupuestoAPU({
                     type="button"
                     disabled={calcQty <= 0 || draftItems.length === 0}
                     onClick={() => applyToRow("replace")}
-                    className="px-2.5 py-1 rounded-lg bg-[#0B1F3A] hover:bg-emerald-700 text-white font-bold text-[11px] disabled:opacity-40"
+                    className="px-2.5 py-1 rounded-lg bg-[#181E24] hover:bg-emerald-700 text-white font-bold text-[11px] disabled:opacity-40"
                   >
                     {isEn ? "Set Row Qty" : "Asignar al Ítem"}
                   </button>
@@ -1168,7 +1168,7 @@ export default function TabPresupuestoAPU({
                   <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                     {isEn ? "Subtotal by Activity / Chapter" : "Sumatoria por Actividad / Capítulo"}
                   </span>
-                  <span className="text-xs font-mono font-extrabold text-[#0B1F3A] bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg">
+                  <span className="text-xs font-mono font-extrabold text-[#181E24] bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg">
                     {isEn ? "Total:" : "Total General:"} {formatMoney(filteredTotalPpto)}
                   </span>
                 </div>
@@ -1238,7 +1238,7 @@ export default function TabPresupuestoAPU({
 
             <div className="overflow-x-auto border border-slate-200 rounded-xl">
               <table className="w-full text-xs text-left border-collapse">
-                <thead className="bg-[#0B1F3A] text-white font-bold">
+                <thead className="bg-[#181E24] text-white font-bold">
                   <tr>
                     <th className="py-2.5 px-2.5">{isEn ? "Item" : "Ítem"}</th>
                     <th className="py-2.5 px-2.5">{isEn ? "WBS Chapter" : "Capítulo"}</th>
@@ -1320,7 +1320,7 @@ export default function TabPresupuestoAPU({
                 </tbody>
                 {grouped.length > 0 && (
                   <tfoot>
-                    <tr className="bg-[#0B1F3A] text-white font-extrabold">
+                    <tr className="bg-[#181E24] text-white font-extrabold">
                       <td colSpan={7} className="py-2.5 px-3 text-right uppercase tracking-wider text-[11px]">
                         {isEn ? "GRAND TOTAL DIRECT COST" : "TOTAL GENERAL PRESUPUESTO"}
                       </td>

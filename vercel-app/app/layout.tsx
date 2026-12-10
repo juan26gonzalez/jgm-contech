@@ -3,7 +3,7 @@ import { AppPreferencesProvider } from "../lib/i18n";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#0B1F3A",
+  themeColor: "#181E24",
   width: "device-width",
   initialScale: 1,
 };
@@ -15,12 +15,12 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   icons: {
     icon: [
-      { url: "/icon.svg?v=3", type: "image/svg+xml" },
-      { url: "/favicon.png?v=3", sizes: "64x64", type: "image/png" },
-      { url: "/icon-192.png?v=3", sizes: "192x192", type: "image/png" },
+      { url: "/icon.svg?v=4", type: "image/svg+xml" },
+      { url: "/favicon.png?v=4", sizes: "64x64", type: "image/png" },
+      { url: "/icon-192.png?v=4", sizes: "192x192", type: "image/png" },
     ],
-    shortcut: [{ url: "/favicon.png?v=3", type: "image/png" }],
-    apple: [{ url: "/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" }],
+    shortcut: [{ url: "/favicon.png?v=4", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png?v=4", sizes: "180x180", type: "image/png" }],
   },
   appleWebApp: {
     capable: true,

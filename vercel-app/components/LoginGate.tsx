@@ -85,16 +85,16 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
 
   return (
     <main
-      className="min-h-screen relative overflow-hidden bg-[#0B1F3A] text-white flex items-center justify-center p-4 sm:p-6"
+      className="min-h-screen relative overflow-hidden bg-[#14191E] text-white flex items-center justify-center p-4 sm:p-6"
       style={{
         backgroundImage:
-          "radial-gradient(circle at 18% 20%, rgba(16, 185, 129, 0.22), transparent 45%), radial-gradient(circle at 85% 80%, rgba(37, 99, 235, 0.16), transparent 45%), linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px)",
+          "radial-gradient(circle at 16% 18%, rgba(52, 211, 153, 0.20), transparent 46%), radial-gradient(circle at 86% 84%, rgba(16, 185, 129, 0.14), transparent 44%), linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px)",
         backgroundSize: "100% 100%, 100% 100%, 36px 36px, 36px 36px",
       }}
     >
-      <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 rounded-3xl overflow-hidden shadow-[0_25px_70px_-15px_rgba(3,10,24,0.8)] border border-emerald-900/50 bg-[#0F294D]/80 backdrop-blur-xl">
-        {/* Left Corporate Blueprint Brand Panel */}
-        <div className="hidden md:flex md:col-span-6 flex-col justify-between p-9 bg-gradient-to-br from-[#0F294D] via-[#0B1F3A] to-[#0B2E38] border-r border-slate-800/80">
+      <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 rounded-3xl overflow-hidden shadow-[0_25px_70px_-15px_rgba(6,10,13,0.85)] border border-emerald-400/25 bg-[#181E24]/90 backdrop-blur-xl">
+        {/* Left Architectural Graphite + Mint Brand Panel */}
+        <div className="hidden md:flex md:col-span-6 flex-col justify-between p-9 bg-gradient-to-br from-[#1C232A] via-[#161C22] to-[#142622] border-r border-white/10">
           <div className="space-y-6">
             <div className="flex items-center justify-between gap-2">
               <div className="inline-flex items-center gap-3">
@@ -158,7 +158,7 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
                   <div className="text-xs font-bold text-white">
                     {isEn ? "3D/IFC Viewer & MEP Clash Detection" : "Visor 3D/IFC y Detección de Clashes MEP"}
                   </div>
-                  <div className="text-[11px] text-blue-200/75">
+                  <div className="text-[11px] text-slate-300/80">
                     {isEn
                       ? "Interactive structural & rebar visualization with quantity takeoffs."
                       : "Visualización estructural, acero y cantidades directas desde el modelo."}
@@ -174,7 +174,7 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
                   <div className="text-xs font-bold text-white">
                     {isEn ? "4D Gantt & 5D EVM S-Curve Control" : "Control 4D Gantt y Curva S Financiera (EVM)"}
                   </div>
-                  <div className="text-[11px] text-blue-200/75">
+                  <div className="text-[11px] text-slate-300/80">
                     {isEn
                       ? "Real-time CPI/SPI forecasting synced with field progress."
                       : "Seguimiento CPI/SPI en tiempo real sincronizado con avance de obra."}
@@ -190,7 +190,7 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
                   <div className="text-xs font-bold text-white">
                     {isEn ? "Automated Payment Acts & Budgets" : "Actas de Cobro y Presupuestos PDF/Excel"}
                   </div>
-                  <div className="text-[11px] text-blue-200/75">
+                  <div className="text-[11px] text-slate-300/80">
                     {isEn
                       ? "Executive AIU liquidation, material takeoffs & audit traceability."
                       : "Liquidación ejecutiva AIU, insumos y trazabilidad de interventoría."}
@@ -200,7 +200,7 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
             </div>
           </div>
 
-          <div className="pt-6 border-t border-slate-800/80 flex items-center justify-between text-[10.5px] text-blue-200/75">
+          <div className="pt-6 border-t border-slate-800/80 flex items-center justify-between text-[10.5px] text-slate-300/80">
             <span>ISO 19650 · openBIM</span>
             <span className="inline-flex items-center gap-1 text-emerald-300 font-semibold">
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -233,7 +233,7 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
                 type="button"
                 onClick={() => setLang("es")}
                 className={`px-2 py-0.5 rounded-md ${
-                  lang === "es" ? "bg-[#0B1F3A] text-white" : "text-slate-600"
+                  lang === "es" ? "bg-[#181E24] text-white" : "text-slate-600"
                 }`}
               >
                 ES
@@ -242,7 +242,7 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
                 type="button"
                 onClick={() => setLang("en")}
                 className={`px-2 py-0.5 rounded-md ${
-                  lang === "en" ? "bg-[#0B1F3A] text-white" : "text-slate-600"
+                  lang === "en" ? "bg-[#181E24] text-white" : "text-slate-600"
                 }`}
               >
                 EN
@@ -414,7 +414,7 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
                 <button
                   type="submit"
                   disabled={submitting || !HAS_SUPABASE_CONFIG}
-                  className="w-full rounded-xl bg-[#0B1F3A] hover:bg-emerald-700 text-white py-2.5 text-xs font-extrabold flex items-center justify-center gap-2 transition shadow-sm disabled:opacity-50"
+                  className="w-full rounded-xl bg-[#181E24] hover:bg-emerald-700 text-white py-2.5 text-xs font-extrabold flex items-center justify-center gap-2 transition shadow-sm disabled:opacity-50"
                 >
                   <span>
                     {submitting
@@ -455,7 +455,7 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
                 href={BITACORA_APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-bold text-[#0B1F3A] hover:text-amber-700 transition-colors"
+                className="inline-flex items-center gap-1 font-bold text-[#181E24] hover:text-emerald-700 transition-colors"
               >
                 <Smartphone className="w-3.5 h-3.5 text-amber-600" />
                 <span>{isEn ? "Field Log" : "Bitácora"}</span>
@@ -464,7 +464,7 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
                 href={ACTAS_APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-bold text-[#0B1F3A] hover:text-blue-700 transition-colors"
+                className="inline-flex items-center gap-1 font-bold text-[#181E24] hover:text-emerald-700 transition-colors"
               >
                 <ClipboardCheck className="w-3.5 h-3.5 text-blue-600" />
                 <span>{isEn ? "Site Acts" : "Actas"}</span>

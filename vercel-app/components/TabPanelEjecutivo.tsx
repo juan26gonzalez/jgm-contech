@@ -250,13 +250,13 @@ export default function TabPanelEjecutivo({
                 <Bar
                   dataKey="Presupuestado"
                   name={tr.exec.barBudget}
-                  fill="#cbd5e1"
+                  fill="#cbd5d1"
                   radius={[5, 5, 0, 0]}
                 />
                 <Bar
                   dataKey="Ejecutado"
                   name={tr.exec.barExec}
-                  fill="#0f172a"
+                  fill="#181e24"
                   radius={[5, 5, 0, 0]}
                 />
               </BarChart>

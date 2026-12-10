@@ -231,7 +231,7 @@ export default function TopHeader({
         </div>
       </div>
 
-      {/* Executive Blueprint Project Summary Banner */}
+      {/* Architectural Graphite + Mint Project Summary Banner */}
       <div className="steel-panel-dark rounded-2xl text-white px-5 py-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5">
           <div className="flex items-center gap-3.5 min-w-0">
@@ -244,12 +244,12 @@ export default function TopHeader({
               <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
                 <span>{proyecto.badge}</span>
                 <span className="text-slate-500">•</span>
-                <span className="text-blue-200/80 truncate">{proyecto.modelo_bim}</span>
+                <span className="text-slate-300/85 truncate">{proyecto.modelo_bim}</span>
               </div>
               <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-white truncate mt-0.5">
                 {proyecto.nombre}
               </h1>
-              <p className="text-xs text-blue-100/75 truncate">
+              <p className="text-xs text-slate-300/80 truncate">
                 {tr.clientLabel}: <span className="text-white font-semibold">{proyecto.contratante}</span>
                 <span className="mx-2 text-slate-500">·</span>
                 {tr.directorLabel}: <span className="text-white font-semibold">{proyecto.contratista}</span>
@@ -258,8 +258,8 @@ export default function TopHeader({
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <div className="bg-white/[0.06] border border-white/15 rounded-xl px-4 py-2.5 min-w-[130px] backdrop-blur-xs">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-blue-200/80">
+            <div className="bg-white/[0.05] border border-white/15 rounded-xl px-4 py-2.5 min-w-[130px] backdrop-blur-xs">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-300/85">
                 {tr.weightedProgress}
               </div>
               <div className="text-lg sm:text-xl font-extrabold font-mono tabular-nums text-white mt-0.5">
@@ -267,7 +267,7 @@ export default function TopHeader({
               </div>
             </div>
 
-            <div className="bg-emerald-500/15 border border-emerald-400/35 rounded-xl px-4 py-2.5 min-w-[156px]">
+            <div className="bg-emerald-400/10 border border-emerald-400/35 rounded-xl px-4 py-2.5 min-w-[156px]">
               <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                 {tr.earnedCostDirect}
               </div>

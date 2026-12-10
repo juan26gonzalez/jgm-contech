@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#0B1F3A"/>
-  <rect x="2" y="2" width="60" height="60" rx="13" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
-  <!-- Option 1 Isometric BIM Cube — Emerald (Gerencia BIM 5D) -->
-  <polygon points="32,10 51,21 32,32 13,21" fill="#10B981"/>
+  <rect width="64" height="64" rx="15" fill="#181E24"/>
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="none" stroke="#2D4A43" stroke-width="1.5"/>
+  <!-- Option 1 Isometric BIM Cube — Architectural Mint on Graphite (Gerencia BIM 5D) -->
+  <polygon points="32,10 51,21 32,32 13,21" fill="#34D399"/>
   <polygon points="13,21 32,32 32,54 13,43" fill="#F8FAFC"/>
-  <polygon points="51,21 32,32 32,54 51,43" fill="#047857"/>
-  <path d="M32 10 L51 21 L51 43 L32 54 L13 43 L13 21 Z M32 32 L32 54 M32 32 L13 21 M32 32 L51 21" fill="none" stroke="#0B1F3A" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="51,21 32,32 32,54 51,43" fill="#0F766E"/>
+  <path d="M32 10 L51 21 L51 43 L32 54 L13 43 L13 21 Z M32 32 L32 54 M32 32 L13 21 M32 32 L51 21" fill="none" stroke="#181E24" stroke-width="1.6" stroke-linejoin="round"/>
 </svg>

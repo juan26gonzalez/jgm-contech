@@ -27,7 +27,7 @@ def generar_plantilla_excel_presupuesto():
     for col_idx in range(1, 7):
         cell = ws.cell(row=1, column=col_idx)
         cell.font = Font(bold=True, color="FFFFFF")
-        cell.fill = PatternFill(start_color="1E3A8A", end_color="1E3A8A", fill_type="solid")
+        cell.fill = PatternFill(start_color="181E24", end_color="181E24", fill_type="solid")
         cell.alignment = Alignment(horizontal="center")
     buf = io.BytesIO()
     wb.save(buf)
@@ -105,9 +105,9 @@ def generar_acta_corte_excel(
     font_bold = Font(name="Calibri", size=9, bold=True, color="0F172A")
     font_normal = Font(name="Calibri", size=9, color="1E293B")
 
-    fill_navy = PatternFill(start_color="0F172A", end_color="0F172A", fill_type="solid")
-    fill_blue = PatternFill(start_color="1E3A8A", end_color="1E3A8A", fill_type="solid")
-    fill_gray = PatternFill(start_color="F1F5F9", end_color="F1F5F9", fill_type="solid")
+    fill_navy = PatternFill(start_color="181E24", end_color="181E24", fill_type="solid")
+    fill_blue = PatternFill(start_color="047857", end_color="047857", fill_type="solid")
+    fill_gray = PatternFill(start_color="F2F5F4", end_color="F2F5F4", fill_type="solid")
     fill_highlight = PatternFill(start_color="ECFDF5", end_color="ECFDF5", fill_type="solid")
 
     border_thin = Border(
