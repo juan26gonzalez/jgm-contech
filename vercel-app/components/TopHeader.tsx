@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   ChevronRight,
   ExternalLink,
@@ -10,8 +10,10 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Smartphone,
+  Sparkles,
   Sun,
   User,
+  X,
 } from "lucide-react";
 import { AppCurrency, useAppPreferences } from "../lib/i18n";
 import { findTabGroupKey, TAB_ICONS } from "../lib/navigation";
@@ -36,6 +38,7 @@ export default function TopHeader({
   proyecto,
   totals,
   activeTab,
+  onChangeTab,
   onOpenMenuMobile,
   sidebarCollapsed = false,
   onToggleSidebarDesktop,
@@ -44,6 +47,7 @@ export default function TopHeader({
   isDemo = false,
   onLogout,
 }: TopHeaderProps) {
+  const [guideOpen, setGuideOpen] = useState(false);
   const {
     lang,
     setLang,
@@ -124,6 +128,19 @@ export default function TopHeader({
                 : "Live"}
             </span>
           </span>
+
+          <button
+            type="button"
+            onClick={() => setGuideOpen((v) => !v)}
+            className={`inline-flex items-center gap-1.5 border text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors ${
+              guideOpen
+                ? "bg-emerald-600 border-emerald-600 text-white"
+                : "bg-white hover:bg-emerald-50 border-slate-200 text-emerald-700"
+            }`}
+          >
+            <Sparkles className="w-3 h-3" />
+            <span>{lang === "en" ? "Quick Guide" : "Guía Técnica"}</span>
+          </button>
 
           <a
             href={BITACORA_APP_URL}
@@ -278,6 +295,99 @@ export default function TopHeader({
           </div>
         </div>
       </div>
+
+      {/* Collapsible Interactive Technical Guide */}
+      {guideOpen && (
+        <div className="rounded-2xl border border-emerald-200/90 bg-white dark:bg-slate-900/90 dark:border-emerald-800/60 p-4 shadow-sm space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                {lang === "en"
+                  ? "Interactive BIM 5D Workflow — Jump to any module in 1 click"
+                  : "Guía Técnica de Navegación — Salta a cualquier módulo en 1 clic"}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setGuideOpen(false)}
+              className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+              aria-label="Cerrar guía"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            {[
+              {
+                step: "01",
+                tab: "visor3d" as TabKey,
+                title: lang === "en" ? "3D IFC Model & Rebar" : "Visor 3D IFC & Acero",
+                desc:
+                  lang === "en"
+                    ? "Orbit structural members, switch 4D phases and inspect steel reinforcement."
+                    : "Rota el modelo 3D, filtra por niveles/fases e inspecciona Rayos X de acero.",
+              },
+              {
+                step: "02",
+                tab: "coordinacion_mep" as TabKey,
+                title: lang === "en" ? "MEP Clash Detective" : "Coordinación & Clash MEP",
+                desc:
+                  lang === "en"
+                    ? "Inspect multi-discipline clashes (HVAC, plumbing, electrical, gas, fire)."
+                    : "Audita interferencias entre estructura, arquitectura y redes MEP.",
+              },
+              {
+                step: "03",
+                tab: "presupuesto" as TabKey,
+                title: lang === "en" ? "5D Budget & APU PDF" : "Presupuesto 5D (APU)",
+                desc:
+                  lang === "en"
+                    ? "Modify live unit rates, fees and export executive Cost/Billing PDFs."
+                    : "Edita precios unitarios en vivo y descarga Presupuesto o Cuenta de Cobro PDF.",
+              },
+              {
+                step: "04",
+                tab: "curva_s" as TabKey,
+                title: lang === "en" ? "4D Schedule & S-Curve" : "Curva S (EVM) & Plazo 4D",
+                desc:
+                  lang === "en"
+                    ? "Track PV, EV, SPI/CPI performance metrics and export MS Project XML."
+                    : "Monitorea PV, EV, índices SPI/CPI y descarga programación 4D.",
+              },
+            ].map((item) => {
+              const isCurr = activeTab === item.tab;
+              return (
+                <button
+                  key={item.step}
+                  type="button"
+                  onClick={() => onChangeTab?.(item.tab)}
+                  className={`text-left rounded-xl border p-3 transition-all hover:shadow-xs ${
+                    isCurr
+                      ? "bg-emerald-50/90 border-emerald-400 dark:bg-emerald-950/40"
+                      : "bg-slate-50/70 border-slate-200 hover:border-emerald-300 dark:bg-slate-800/50 dark:border-slate-700"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                      Paso {item.step}
+                    </span>
+                    <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                      {isCurr ? (lang === "en" ? "Active" : "Activo") : "Ir →"}
+                    </span>
+                  </div>
+                  <div className="font-bold text-slate-900 dark:text-white leading-snug">
+                    {item.title}
+                  </div>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-snug">
+                    {item.desc}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </header>
   );
 }
