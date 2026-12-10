@@ -48,6 +48,7 @@ export default function TopHeader({
   onLogout,
 }: TopHeaderProps) {
   const [guideOpen, setGuideOpen] = useState(false);
+  const [tourStepIdx, setTourStepIdx] = useState(0);
   const {
     lang,
     setLang,
@@ -131,7 +132,14 @@ export default function TopHeader({
 
           <button
             type="button"
-            onClick={() => setGuideOpen((v) => !v)}
+            onClick={() => {
+              const nextOpen = !guideOpen;
+              setGuideOpen(nextOpen);
+              if (nextOpen) {
+                setTourStepIdx(0);
+                onChangeTab?.("panel");
+              }
+            }}
             className={`inline-flex items-center gap-1.5 border text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors ${
               guideOpen
                 ? "bg-emerald-600 border-emerald-600 text-white"
@@ -139,7 +147,7 @@ export default function TopHeader({
             }`}
           >
             <Sparkles className="w-3 h-3" />
-            <span>{lang === "en" ? "Quick Guide" : "Guía Técnica"}</span>
+            <span>{lang === "en" ? "Guided Tour (5)" : "Tour Guiado (5 pasos)"}</span>
           </button>
 
           <a
@@ -296,98 +304,158 @@ export default function TopHeader({
         </div>
       </div>
 
-      {/* Collapsible Interactive Technical Guide */}
-      {guideOpen && (
-        <div className="rounded-2xl border border-emerald-200/90 bg-white dark:bg-slate-900/90 dark:border-emerald-800/60 p-4 shadow-sm space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span className="text-xs font-extrabold text-slate-900 dark:text-white">
-                {lang === "en"
-                  ? "Interactive BIM 5D Workflow — Jump to any module in 1 click"
-                  : "Guía Técnica de Navegación — Salta a cualquier módulo en 1 clic"}
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setGuideOpen(false)}
-              className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
-              aria-label="Cerrar guía"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-            {[
-              {
-                step: "01",
-                tab: "visor3d" as TabKey,
-                title: lang === "en" ? "3D IFC Model & Rebar" : "Visor 3D IFC & Acero",
-                desc:
-                  lang === "en"
-                    ? "Orbit structural members, switch 4D phases and inspect steel reinforcement."
-                    : "Rota el modelo 3D, filtra por niveles/fases e inspecciona Rayos X de acero.",
-              },
-              {
-                step: "02",
-                tab: "coordinacion_mep" as TabKey,
-                title: lang === "en" ? "MEP Clash Detective" : "Coordinación & Clash MEP",
-                desc:
-                  lang === "en"
-                    ? "Inspect multi-discipline clashes (HVAC, plumbing, electrical, gas, fire)."
-                    : "Audita interferencias entre estructura, arquitectura y redes MEP.",
-              },
-              {
-                step: "03",
-                tab: "presupuesto" as TabKey,
-                title: lang === "en" ? "5D Budget & APU PDF" : "Presupuesto 5D (APU)",
-                desc:
-                  lang === "en"
-                    ? "Modify live unit rates, fees and export executive Cost/Billing PDFs."
-                    : "Edita precios unitarios en vivo y descarga Presupuesto o Cuenta de Cobro PDF.",
-              },
-              {
-                step: "04",
-                tab: "curva_s" as TabKey,
-                title: lang === "en" ? "4D Schedule & S-Curve" : "Curva S (EVM) & Plazo 4D",
-                desc:
-                  lang === "en"
-                    ? "Track PV, EV, SPI/CPI performance metrics and export MS Project XML."
-                    : "Monitorea PV, EV, índices SPI/CPI y descarga programación 4D.",
-              },
-            ].map((item) => {
-              const isCurr = activeTab === item.tab;
-              return (
+      {/* Interactive Sequential Guided Tour */}
+      {guideOpen && (() => {
+        const steps = [
+          {
+            num: 1,
+            tab: "panel" as TabKey,
+            title: lang === "en" ? "Executive Health Overview" : "Panel Ejecutivo y Salud Financiera",
+            what:
+              lang === "en"
+                ? "Centralizes weighted physical progress, earned direct cost, active SST alerts and billing balance in one executive screen."
+                : "Centraliza avance físico ponderado, costo causado en directo, alertas de seguridad (SST) y flujo financiero en tiempo real.",
+            tryIt:
+              lang === "en"
+                ? "Inspect the KPI cards below and click 'Next Step' to launch the live 3D OpenBIM model."
+                : "Revisa los indicadores de salud abajo y pulsa 'Siguiente paso' para abrir el modelo 3D OpenBIM.",
+          },
+          {
+            num: 2,
+            tab: "visor3d" as TabKey,
+            title: lang === "en" ? "OpenBIM 3D/IFC & Rebar X-Ray" : "Visor 3D IFC & Rayos X Estructural",
+            what:
+              lang === "en"
+                ? "Interactive Three.js BIM model showing structural steel, concrete elements and steel reinforcement under NSR-10 / ACI 318."
+                : "Modelo interactivo Three.js con elementos estructurales por nivel, etapas constructivas 4D y despiece de refuerzo NSR-10.",
+            tryIt:
+              lang === "en"
+                ? "Orbit the building with your mouse, click any column/beam to inspect its geometry and rebar tonnage."
+                : "Rota el edificio con el mouse, filtra fases 4D y haz clic en cualquier columna o viga para ver su acero y concreto.",
+          },
+          {
+            num: 3,
+            tab: "coordinacion_mep" as TabKey,
+            title: lang === "en" ? "5-Discipline MEP Clash Detective" : "Clash Detective MEP (Interferencias)",
+            what:
+              lang === "en"
+                ? "Cross-checks structural geometry against HVAC, Plumbing, Electrical, Gas and Fire Protection to catch clashes before pouring."
+                : "Cruza la estructura contra 5 redes MEP (HVAC, hidráulica, sanitaria, eléctrica y red PCI) para resolver choques antes de construir.",
+            tryIt:
+              lang === "en"
+                ? "Click any detected clash in the matrix to review severity, coordinates and engineering resolution."
+                : "Haz clic sobre cualquier colisión detectada para inspeccionar su severidad, ubicación y solución técnica.",
+          },
+          {
+            num: 4,
+            tab: "presupuesto" as TabKey,
+            title: lang === "en" ? "Live 5D Budget (APU) & Executive PDFs" : "Presupuesto 5D (APU) & PDFs Gerenciales",
+            what:
+              lang === "en"
+                ? "Connects physical quantities with unit-price analyses (COP/USD/EUR) and automatically generates Quote/Billing PDFs."
+                : "Conecta cantidades de obra con precios unitarios (COP/USD/EUR) y emite Presupuesto o Cuenta de Cobro en PDF al instante.",
+            tryIt:
+              lang === "en"
+                ? "Click any chapter summary card or press 'Descargar Presupuesto PDF' to test live document generation."
+                : "Explora los capítulos por especialidad o pulsa 'Descargar Presupuesto PDF' para probar la emisión automática.",
+          },
+          {
+            num: 5,
+            tab: "curva_s" as TabKey,
+            title: lang === "en" ? "4D Schedule & S-Curve (EVM)" : "Curva S (Valor Ganado EVM) & Plazo 4D",
+            what:
+              lang === "en"
+                ? "Compares Planned Value (PV) vs. Earned Value (EV), computes SPI/CPI health metrics and exports MS Project schedules."
+                : "Compara Valor Planeado (PV) contra Valor Ganado (EV), calcula índices SPI/CPI y exporta el cronograma a MS Project.",
+            tryIt:
+              lang === "en"
+                ? "Inspect the cumulative S-Curve chart and notice how physical field progress drives financial forecasting."
+                : "Revisa la gráfica acumulada y comprueba cómo el avance físico proyecta el cierre real del contrato.",
+          },
+        ];
+        const curr = steps[tourStepIdx] || steps[0];
+        const jumpTo = (idx: number) => {
+          setTourStepIdx(idx);
+          onChangeTab?.(steps[idx].tab);
+        };
+        return (
+          <div className="rounded-2xl border border-emerald-300 bg-white dark:bg-slate-900/95 dark:border-emerald-800/70 p-4 shadow-md space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider">
+                  {lang === "en" ? `Step ${curr.num} / ${steps.length}` : `Paso ${curr.num} de ${steps.length}`}
+                </span>
+                <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                  {curr.title}
+                </span>
+              </div>
+              <div className="flex items-center gap-1">
+                {steps.map((s, idx) => (
+                  <button
+                    key={s.num}
+                    type="button"
+                    onClick={() => jumpTo(idx)}
+                    title={s.title}
+                    className={`w-6 h-6 rounded-full text-[10px] font-black transition-all ${
+                      idx === tourStepIdx
+                        ? "bg-emerald-600 text-white scale-105 shadow-xs"
+                        : activeTab === s.tab
+                        ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                        : "bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
+                    }`}
+                  >
+                    {s.num}
+                  </button>
+                ))}
                 <button
-                  key={item.step}
                   type="button"
-                  onClick={() => onChangeTab?.(item.tab)}
-                  className={`text-left rounded-xl border p-3 transition-all hover:shadow-xs ${
-                    isCurr
-                      ? "bg-emerald-50/90 border-emerald-400 dark:bg-emerald-950/40"
-                      : "bg-slate-50/70 border-slate-200 hover:border-emerald-300 dark:bg-slate-800/50 dark:border-slate-700"
-                  }`}
+                  onClick={() => setGuideOpen(false)}
+                  className="ml-1 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                  aria-label="Cerrar guía"
                 >
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                      Paso {item.step}
-                    </span>
-                    <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
-                      {isCurr ? (lang === "en" ? "Active" : "Activo") : "Ir →"}
-                    </span>
-                  </div>
-                  <div className="font-bold text-slate-900 dark:text-white leading-snug">
-                    {item.title}
-                  </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-snug">
-                    {item.desc}
-                  </p>
+                  <X className="w-3.5 h-3.5" />
                 </button>
-              );
-            })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center text-xs">
+              <div className="md:col-span-8 space-y-1">
+                <p className="text-slate-700 dark:text-slate-200 leading-relaxed">{curr.what}</p>
+                <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                  👉 {lang === "en" ? "What to try here:" : "Qué probar ahora:"} {curr.tryIt}
+                </p>
+              </div>
+              <div className="md:col-span-4 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  disabled={tourStepIdx === 0}
+                  onClick={() => jumpTo(Math.max(0, tourStepIdx - 1))}
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-700 dark:border-slate-700 dark:text-slate-200 font-bold text-[11px] disabled:opacity-40 hover:bg-slate-50"
+                >
+                  ← {lang === "en" ? "Back" : "Anterior"}
+                </button>
+                {tourStepIdx < steps.length - 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => jumpTo(tourStepIdx + 1)}
+                    className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] shadow-xs"
+                  >
+                    {lang === "en" ? "Next Step →" : "Siguiente paso →"}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setGuideOpen(false)}
+                    className="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-[11px]"
+                  >
+                    {lang === "en" ? "Finish Tour ✓" : "Finalizar Tour ✓"}
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </header>
   );
 }
