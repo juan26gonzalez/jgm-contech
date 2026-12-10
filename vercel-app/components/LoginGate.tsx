@@ -17,6 +17,7 @@ import {
   Mail,
   ShieldCheck,
   Smartphone,
+  Sparkles,
 } from "lucide-react";
 import {
   AuthSession,
@@ -41,6 +42,7 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
   const [rememberEmail, setRememberEmail] = useState(true);
   const [recoveryMode, setRecoveryMode] = useState(false);
   const [showCorporateForm, setShowCorporateForm] = useState(HAS_SUPABASE_CONFIG);
+  const [showTour, setShowTour] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -271,6 +273,69 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
             <p className="text-[11px] text-slate-600 text-center leading-relaxed">
               {tr.login.demoHint}
             </p>
+          </div>
+
+          {/* 30-Second Quick Tour */}
+          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setShowTour((v) => !v)}
+              className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-slate-100/80 transition-colors"
+            >
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#1E293B]">
+                <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                {isEn ? "New here? 30-second tour" : "¿Nuevo aquí? Tour de 30 seg"}
+              </span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-slate-400 transition-transform ${
+                  showTour ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {showTour && (
+              <div className="px-3.5 pb-3 pt-1 border-t border-slate-200/80 space-y-2 text-[11px] text-slate-600">
+                <div className="flex items-start gap-2">
+                  <span className="w-4 h-4 rounded-full bg-emerald-600 text-white text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
+                    1
+                  </span>
+                  <p className="leading-snug">
+                    <strong className="text-slate-900">
+                      {isEn ? "Enter Open Demo:" : "Entra al Demo sin registro:"}
+                    </strong>{" "}
+                    {isEn
+                      ? "Click the green button above to load the 3-level commercial project."
+                      : "Pulsa el botón verde arriba para cargar la obra comercial de 3 niveles."}
+                  </p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="w-4 h-4 rounded-full bg-emerald-600 text-white text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
+                    2
+                  </span>
+                  <p className="leading-snug">
+                    <strong className="text-slate-900">
+                      {isEn ? "Inspect 3D/IFC & MEP clashes:" : "Inspecciona 3D/IFC y cruces MEP:"}
+                    </strong>{" "}
+                    {isEn
+                      ? "Orbit structural members, switch 4D stages, and inspect automated clash detection."
+                      : "Rota el modelo estructural, filtra fases 4D y revisa detección de interferencias."}
+                  </p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="w-4 h-4 rounded-full bg-emerald-600 text-white text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
+                    3
+                  </span>
+                  <p className="leading-snug">
+                    <strong className="text-slate-900">
+                      {isEn ? "Audit 5D budget & export:" : "Controla costos 5D y exporta:"}
+                    </strong>{" "}
+                    {isEn
+                      ? "Verify unit costs (APU), S-Curve/EVM KPIs, and executive PDF reports."
+                      : "Revisa APU, Curva S, Valor Ganado (EVM) y descarga reportes PDF gerenciales."}
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
 
           {!HAS_SUPABASE_CONFIG && (
