@@ -40,6 +40,7 @@ export default function TabActasCorte({
   const isEn = lang === "en";
   const [numeroActa, setNumeroActa] = useState("01");
   const [loading, setLoading] = useState(false);
+  const [loadingPdf, setLoadingPdf] = useState(false);
   const [msg, setMsg] = useState<{ type: "ok" | "err"; text: string } | null>(
     null
   );
@@ -104,6 +105,77 @@ export default function TabActasCorte({
     }
   };
 
+  const handleDownloadCuentaCobroPdf = async () => {
+    setLoadingPdf(true);
+    setMsg(null);
+    try {
+      const effectiveDemo = isDemo || proyecto.id === "demo_showcase";
+      const cleanProj = sanitizeDemoProject(proyecto, effectiveDemo, lang);
+      let sigB64 = "";
+      let bill: { banco?: string; llave_cuenta?: string; telefono?: string; incluir_nota_iva?: boolean } = {};
+      if (typeof window !== "undefined" && !effectiveDemo) {
+        try {
+          sigB64 = window.localStorage.getItem("jgm_contech_contractor_signature_b64_v1") || "";
+          const rawB = window.localStorage.getItem("jgm_contech_billing_profile_v1");
+          if (rawB) bill = JSON.parse(rawB);
+        } catch {
+          // ignore
+        }
+      }
+      const numDoc = `AC-${numeroActa}-${new Date().getFullYear()}`;
+      const fname = isEn
+        ? `Payment_Request_Acta_${numeroActa}_${proyecto.id}_${currency}.pdf`
+        : `Cuenta_de_Cobro_Acta_${numeroActa}_${proyecto.id}_${currency}.pdf`;
+
+      await downloadPythonBinary(
+        {
+          action: "cuenta_cobro_pdf",
+          proyecto_actual: cleanProj,
+          cfg_cobro: {
+            numero_cuenta: numDoc,
+            banco: effectiveDemo
+              ? "Demo Bank — Instant Wire Transfer"
+              : bill.banco || "Nu Colombia — Transferencia Inmediata Bre-B",
+            llave_cuenta: effectiveDemo ? "@JGM-DEMO-PAY" : bill.llave_cuenta || "Por definir",
+            telefono: effectiveDemo ? "Demo Line" : bill.telefono || "",
+            incluir_nota_iva: bill.incluir_nota_iva ?? true,
+            valor_base: netoPagar,
+            descuento_pct: 0,
+            valor_neto: netoPagar,
+            modalidad: isEn ? `Certificate #${numeroActa}` : `Acta Corte #${numeroActa}`,
+            concepto_titulo: isEn
+              ? `Construction Progress Payment Certificate No. ${numeroActa}`
+              : `Cobro por Avance de Obra — Acta de Corte N.° ${numeroActa}`,
+            concepto_detalle: isEn
+              ? `Project: ${proyecto.nombre} (${proyecto.ubicacion}). Net settlement including Direct Cost, AIU (${params.pct_a + params.pct_i + params.pct_u}%), advance amortization, retainage, and VAT on fee.`
+              : `Proyecto: ${proyecto.nombre} (${proyecto.ubicacion}). Liquidación neta correspondiente a actividades ejecutadas y verificadas en obra según Acta de Corte N.° ${numeroActa}.`,
+          },
+          doc_opts: {
+            ...docOpts,
+            is_demo: effectiveDemo,
+            ...(effectiveDemo || !sigB64 ? {} : { firma_contratista_b64: sigB64 }),
+          },
+        },
+        fname
+      );
+      setMsg({
+        type: "ok",
+        text: isEn
+          ? `Payment Request PDF (${numDoc}) generated cleanly.`
+          : `Cuenta de Cobro PDF (${numDoc}) generada y descargada correctamente.`,
+      });
+    } catch (err) {
+      setMsg({
+        type: "err",
+        text: isEn
+          ? `Error generating PDF: ${String(err)}`
+          : `Error generando Cuenta de Cobro PDF: ${String(err)}`,
+      });
+    } finally {
+      setLoadingPdf(false);
+    }
+  };
+
   return (
     <div className="space-y-5">
       <div className="bento-card flex flex-wrap items-center justify-between gap-4">
@@ -125,7 +197,7 @@ export default function TabActasCorte({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
           <label className="font-bold text-slate-700">
             {isEn ? "Cert. No." : "Acta No."}
           </label>
@@ -134,6 +206,23 @@ export default function TabActasCorte({
             onChange={(e) => setNumeroActa(e.target.value)}
             className="w-16 rounded-lg border border-slate-300 px-2.5 py-2 font-mono font-bold text-center"
           />
+          <button
+            type="button"
+            onClick={handleDownloadCuentaCobroPdf}
+            disabled={loadingPdf}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl steel-btn-primary font-extrabold shadow-sm disabled:opacity-60"
+          >
+            <ReceiptText className="w-3.5 h-3.5" />
+            <span>
+              {loadingPdf
+                ? isEn
+                  ? "Generating PDF..."
+                  : "Generando PDF..."
+                : isEn
+                ? `Payment Request PDF (${currency})`
+                : `Cuenta de Cobro PDF (${currency})`}
+            </span>
+          </button>
           <button
             type="button"
             onClick={handleDownloadExcel}

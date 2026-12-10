@@ -15,8 +15,14 @@ from reportlab.platypus import (
     HRFlowable,
     Image as RLImage,
 )
+from reportlab.graphics.shapes import Drawing, Rect, String
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.pdfgen import canvas
+
+try:
+    from py_engine._brand_assets import JGM_LOGO_PNG_B64
+except Exception:
+    JGM_LOGO_PNG_B64 = ""
 
 
 class PresupuestoCanvas(canvas.Canvas):
@@ -74,8 +80,10 @@ class PresupuestoCanvas(canvas.Canvas):
 
 
 def _esc_xml(texto):
-    """Escapa caracteres especiales XML para párrafos de ReportLab."""
-    return str(texto or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    """Escapa caracteres especiales XML y normaliza símbolos no-WinAnsi para párrafos de ReportLab."""
+    s = str(texto or "")
+    s = s.replace("\u00b7", " - ").replace("\u2022", "-").replace("\u2212", "-")
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 def _parse_doc_opts(doc_opts, proyecto_actual):
@@ -163,7 +171,13 @@ def _resolver_actores_proyecto(proyecto_actual, ctx):
 
 
 def _obtener_logo_jgm_flowable(size=38):
-    """Carga el logo oficial verde de JGM ConTech (public/logo-mark.png) para el membrete minimalista."""
+    """Carga el logo oficial Grafito + Menta de JGM ConTech (embebido para Vercel Serverless y local)."""
+    if JGM_LOGO_PNG_B64:
+        try:
+            raw = base64.b64decode(JGM_LOGO_PNG_B64)
+            return RLImage(io.BytesIO(raw), width=size, height=size, kind="proportional")
+        except Exception:
+            pass
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     candidates = [
         os.path.join(base_dir, "public", "logo-mark.png"),
@@ -2065,6 +2079,446 @@ def generar_presupuesto_insumos_pdf(
         doc_title=f"{'Material Budget' if is_en else 'Presupuesto de Insumos'} - {proy_nombre}",
         doc_badge="MATERIAL PROCUREMENT BUDGET" if is_en else "PRESUPUESTO FORMAL DE INSUMOS",
         footer_txt=f"JGM ConTech • {'Formal Material Takeoff & Procurement Budget' if is_en else 'Presupuesto Formal de Insumos y Materiales BIM 5D'} ({curr} • {unit_badge})",
+        doc_lang=ctx["lang"],
+        **kwargs,
+    )
+    doc.build(story, canvasmaker=canvas_maker)
+    buffer.seek(0)
+    return buffer
+
+
+def _numero_a_letras_es(n):
+    """Convierte un entero positivo (COP) a texto oficial en español para Cuenta de Cobro."""
+    num = int(round(max(0.0, float(n or 0.0))))
+    if num == 0:
+        return "CERO PESOS M/CTE"
+
+    unidades = ["", "UN", "DOS", "TRES", "CUATRO", "CINCO", "SEIS", "SIETE", "OCHO", "NUEVE"]
+    especiales = {
+        10: "DIEZ", 11: "ONCE", 12: "DOCE", 13: "TRECE", 14: "CATORCE", 15: "QUINCE",
+        16: "DIECISÉIS", 17: "DIECISIETE", 18: "DIECIOCHO", 19: "DIECINUEVE",
+        20: "VEINTE", 21: "VEINTIÚN", 22: "VEINTIDÓS", 23: "VEINTITRÉS", 24: "VEINTICUATRO",
+        25: "VEINTICINCO", 26: "VEINTISÉIS", 27: "VEINTISIETE", 28: "VEINTIOCHO", 29: "VEINTINUEVE",
+    }
+    decenas = ["", "", "VEINTE", "TREINTA", "CUARENTA", "CINCUENTA", "SESENTA", "SETENTA", "OCHENTA", "NOVENTA"]
+    centenas = ["", "CIENTO", "DOSCIENTOS", "TRESCIENTOS", "CUATROCIENTOS", "QUINIENTOS", "SEISCIENTOS", "SETECIENTOS", "OCHOCIENTOS", "NOVECIENTOS"]
+
+    def _menor_mil(x):
+        if x == 0:
+            return ""
+        if x == 100:
+            return "CIEN"
+        c, r = divmod(x, 100)
+        partes = []
+        if c:
+            partes.append(centenas[c])
+        if r in especiales:
+            partes.append(especiales[r])
+        elif r > 0:
+            d, u = divmod(r, 10)
+            if d and u:
+                partes.append(f"{decenas[d]} Y {unidades[u]}")
+            elif d:
+                partes.append(decenas[d])
+            else:
+                partes.append(unidades[u])
+        return " ".join(partes)
+
+    millones, resto = divmod(num, 1_000_000)
+    miles, bajos = divmod(resto, 1_000)
+    partes = []
+    if millones:
+        partes.append("UN MILLÓN" if millones == 1 else f"{_menor_mil(millones)} MILLONES")
+    if miles:
+        partes.append("MIL" if miles == 1 else f"{_menor_mil(miles)} MIL")
+    if bajos:
+        partes.append(_menor_mil(bajos))
+    texto = " ".join(partes).strip()
+    if millones and not miles and not bajos:
+        return f"{texto} DE PESOS M/CTE"
+    return f"{texto} PESOS M/CTE"
+
+
+def _make_bank_badge(banco_txt="Nu Colombia", size=34):
+    """Insignia minimalista para tarjeta de pago (morado Nu #820AD1 o Grafito + Menta genérico)."""
+    is_nu = "nu" in str(banco_txt or "").lower()
+    d = Drawing(size, size)
+    bg = colors.HexColor("#820AD1") if is_nu else colors.HexColor("#181E24")
+    fg = colors.white if is_nu else colors.HexColor("#34D399")
+    label = "nu" if is_nu else "PAY"
+    fsize = size * (0.50 if is_nu else 0.30)
+    d.add(Rect(0, 0, size, size, rx=8, ry=8, fillColor=bg, strokeColor=None))
+    d.add(String(size / 2, size * 0.34, label, fontName="Helvetica-Bold", fontSize=fsize, fillColor=fg, textAnchor="middle"))
+    return d
+
+
+def generar_cuenta_cobro_pdf(proyecto_actual, cfg_cobro=None, doc_opts=None):
+    """Genera Cuenta de Cobro minimalista (1 página) con estética Grafito + Menta, logo y tarjeta Nu/Bre-B."""
+    ctx = _parse_doc_opts(doc_opts, proyecto_actual)
+    is_en = ctx["is_en"]
+    curr = ctx["currency"]
+    is_demo = ctx["is_demo"]
+    cfg = cfg_cobro or {}
+
+    buffer = io.BytesIO()
+    doc = SimpleDocTemplate(
+        buffer,
+        pagesize=letter,
+        leftMargin=38,
+        rightMargin=38,
+        topMargin=30,
+        bottomMargin=28,
+    )
+    styles = getSampleStyleSheet()
+
+    ink = colors.HexColor("#181E24")
+    emerald = colors.HexColor("#047857")
+    emerald_line = colors.HexColor("#10B981")
+    mint_bright = colors.HexColor("#34D399")
+    slate_700 = colors.HexColor("#334155")
+    slate_500 = colors.HexColor("#64748B")
+    hairline = colors.HexColor("#DCE3E0")
+
+    st_brand = ParagraphStyle("CCBrand", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=9, leading=11, textColor=emerald)
+    st_title = ParagraphStyle("CCTitle", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=14.5, leading=17.5, textColor=ink)
+    st_sub = ParagraphStyle("CCSub", parent=styles["Normal"], fontName="Helvetica", fontSize=8, leading=10.5, textColor=slate_500)
+    st_meta_r_em = ParagraphStyle("CCMetaREm", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=9, leading=12, alignment=2, textColor=emerald)
+    st_meta_r = ParagraphStyle("CCMetaR", parent=styles["Normal"], fontName="Helvetica", fontSize=8, leading=11, alignment=2, textColor=slate_500)
+    st_lbl = ParagraphStyle("CCLbl", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.2, leading=9.5, textColor=slate_500)
+    st_val_b = ParagraphStyle("CCValB", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=9.5, leading=12.5, textColor=ink)
+    st_val = ParagraphStyle("CCVal", parent=styles["Normal"], fontName="Helvetica", fontSize=8.3, leading=11.5, textColor=slate_700)
+    st_sec = ParagraphStyle("CCSec", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.4, leading=11, textColor=emerald)
+    st_cell = ParagraphStyle("CCCell", parent=styles["Normal"], fontName="Helvetica", fontSize=8.3, leading=11.5, textColor=slate_700)
+    st_cell_b = ParagraphStyle("CCCellB", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.3, leading=11.5, textColor=ink)
+    st_cell_r = ParagraphStyle("CCCellR", parent=styles["Normal"], fontName="Helvetica", fontSize=8.5, leading=11.5, alignment=2, textColor=ink)
+    st_cell_rb = ParagraphStyle("CCCellRB", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.8, leading=11.5, alignment=2, textColor=ink)
+    st_desc_l = ParagraphStyle("CCDescL", parent=st_cell_b, textColor=emerald)
+    st_desc_r = ParagraphStyle("CCDescR", parent=st_cell_rb, textColor=emerald)
+
+    actores = _resolver_actores_proyecto(proyecto_actual, ctx)
+    proy_nombre = (proyecto_actual or {}).get("nombre", "Construction Project" if is_en else "Proyecto de Obra")
+    ubicacion = _resolver_ubicacion_obra(proyecto_actual)
+    num_doc = str(cfg.get("numero_cuenta") or "CC-001-2026").strip()
+    fecha_str = str(cfg.get("fecha") or datetime.now().strftime("%Y-%m-%d" if is_en else "%d/%m/%Y")).strip()
+
+    valor_base = float(cfg.get("valor_base", 0.0) or 0.0)
+    desc_pct = max(0.0, min(100.0, float(cfg.get("descuento_pct", 0.0) or 0.0)))
+    valor_desc = valor_base * (desc_pct / 100.0)
+    valor_neto = max(0.0, float(cfg.get("valor_neto", valor_base - valor_desc)))
+    modalidad_lbl = str(cfg.get("modalidad") or ("Fixed Fee" if is_en else "Tarifa Fija")).strip()
+    concepto_titulo = str(
+        cfg.get("concepto_titulo")
+        or (
+            "Technical Cost Engineering & Bill of Quantities (BOQ / APU)"
+            if is_en
+            else "Elaboración de Presupuesto Base y Cómputos Métricos de Obra"
+        )
+    ).strip()
+    concepto_detalle = str(
+        cfg.get("concepto_detalle")
+        or (
+            f"Project: {proy_nombre} ({ubicacion}). Includes quantity takeoff, material pricing schedule, and official technical PDF report."
+            if is_en
+            else f"Proyecto: {proy_nombre} ({ubicacion}). Incluye cálculo de cantidades de obra, precios unitarios, dosificación de materiales y documento técnico PDF."
+        )
+    ).strip()
+
+    banco_nombre = (
+        "Demo Bank — Instant Wire Transfer"
+        if is_demo
+        else str(cfg.get("banco") or "Nu Colombia — Transferencia Inmediata Bre-B").strip()
+    )
+    llave_cuenta = (
+        "@JGM-DEMO-PAY"
+        if is_demo
+        else str(cfg.get("llave_cuenta") or "Por definir").strip()
+    )
+    etiqueta_llave = (
+        "Payment Key / Account"
+        if is_en
+        else str(cfg.get("etiqueta_llave") or ("Llave Bre-B NU" if "nu" in banco_nombre.lower() else "Cuenta / Llave")).strip()
+    )
+    telefono_contacto = (
+        "Demo Support Line"
+        if is_demo
+        else str(cfg.get("telefono") or "").strip()
+    )
+    incluir_nota_iva = bool(cfg.get("incluir_nota_iva", True))
+
+    is_nu_bank = "nu" in banco_nombre.lower()
+    bank_accent = colors.HexColor("#820AD1") if is_nu_bank else emerald
+
+    valor_letras = (
+        str(cfg.get("valor_letras") or "").strip()
+        or (_fmt_money(valor_neto, curr, include_code=True) if (is_en or curr != "COP") else _numero_a_letras_es(valor_neto))
+    )
+
+    story = []
+
+    # 1. Membrete Minimalista Blanco + Logo Grafito/Menta
+    logo_el = _obtener_logo_jgm_flowable(40)
+    left_hdr = Table(
+        [
+            [
+                logo_el,
+                [
+                    Paragraph("JGM ConTech", st_brand),
+                    Paragraph("PAYMENT REQUEST / INVOICE" if is_en else "CUENTA DE COBRO", st_title),
+                    Paragraph(_esc_xml(actores["cargo_contratista"]), st_sub),
+                ],
+            ]
+        ],
+        colWidths=[48, 290],
+    )
+    left_hdr.setStyle(
+        TableStyle(
+            [
+                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            ]
+        )
+    )
+    right_hdr = [
+        Paragraph(f"N.° {_esc_xml(num_doc)}", st_meta_r_em),
+        Paragraph(_esc_xml(ubicacion), st_meta_r),
+        Paragraph(f"{_esc_xml(fecha_str)} • {curr}", st_meta_r),
+    ]
+    hdr_tbl = Table([[left_hdr, right_hdr]], colWidths=[346, 190])
+    hdr_tbl.setStyle(
+        TableStyle(
+            [
+                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+            ]
+        )
+    )
+    story.extend([hdr_tbl, Spacer(1, 3), HRFlowable(width="100%", thickness=1.2, color=emerald_line, spaceAfter=11, spaceBefore=3)])
+
+    # 2. Ficha de Partes (Concreto Claro #F2F5F4 + acento menta)
+    pagador_cell = [
+        Paragraph("CLIENT / PAYER" if is_en else "CLIENTE / PAGADOR", st_lbl),
+        Spacer(1, 2),
+        Paragraph(_esc_xml(actores["contratante_nom"].upper()), st_val_b),
+    ]
+    if actores["cedula_cliente"]:
+        pagador_cell.append(Paragraph(f"ID / C.C.: {_esc_xml(actores['cedula_cliente'])}", st_val))
+    pagador_cell.append(Paragraph(_esc_xml(ubicacion), st_val))
+
+    beneficiario_cell = [
+        Paragraph("PAYABLE TO (BENEFICIARY)" if is_en else "DEBE A (BENEFICIARIO)", st_lbl),
+        Spacer(1, 2),
+        Paragraph(_esc_xml(actores["contratista_nom"].upper()), st_val_b),
+    ]
+    if actores["cedula_contratista"]:
+        beneficiario_cell.append(Paragraph(_esc_xml(actores["cedula_contratista"]), st_val))
+    if telefono_contacto:
+        beneficiario_cell.append(Paragraph(f"Cel. / WhatsApp: {_esc_xml(telefono_contacto)}", st_val))
+
+    info_tbl = Table([[pagador_cell, beneficiario_cell]], colWidths=[264, 272])
+    info_tbl.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F2F5F4")),
+                ("LINEBEFORE", (0, 0), (0, -1), 2.2, emerald_line),
+                ("BOX", (0, 0), (-1, -1), 0.45, hairline),
+                ("LINEBEFORE", (1, 0), (1, 0), 0.45, hairline),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("TOPPADDING", (0, 0), (-1, -1), 8),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+                ("LEFTPADDING", (0, 0), (-1, -1), 10),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+            ]
+        )
+    )
+    story.extend([info_tbl, Spacer(1, 11)])
+
+    # 3. Franja Destacada Grafito #181E24 + Menta #34D399
+    sum_box = Table(
+        [
+            [
+                [
+                    Paragraph("AMOUNT IN WORDS" if is_en else "LA SUMA DE (EN LETRAS)", ParagraphStyle("CCLblDk", parent=st_lbl, textColor=colors.HexColor("#94A3B8"))),
+                    Spacer(1, 1),
+                    Paragraph(f"<b>{_esc_xml(valor_letras)}</b>", ParagraphStyle("CCLet", parent=st_val_b, fontSize=9.5, textColor=colors.white)),
+                ],
+                [
+                    Paragraph("NET AMOUNT DUE" if is_en else "VALOR NETO A PAGAR", ParagraphStyle("CCLblR", parent=st_lbl, alignment=2, textColor=colors.HexColor("#94A3B8"))),
+                    Paragraph(
+                        f"<b>{_fmt_money(valor_neto, curr, include_code=True)}</b>",
+                        ParagraphStyle("CCBig", parent=st_val_b, fontSize=14.5, leading=17.5, alignment=2, textColor=mint_bright),
+                    ),
+                ],
+            ]
+        ],
+        colWidths=[344, 192],
+    )
+    sum_box.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (-1, -1), ink),
+                ("LINEABOVE", (0, 0), (-1, 0), 1.4, mint_bright),
+                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ("TOPPADDING", (0, 0), (-1, -1), 9),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 9),
+                ("LEFTPADDING", (0, 0), (-1, -1), 12),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 12),
+            ]
+        )
+    )
+    story.extend([sum_box, Spacer(1, 12)])
+
+    # 4. Concepto y Liquidación
+    story.extend([Paragraph("1. SERVICE DESCRIPTION & SETTLEMENT" if is_en else "1. CONCEPTO Y LIQUIDACIÓN DEL SERVICIO", st_sec), Spacer(1, 4)])
+    concepto_rows = [
+        [
+            Paragraph(f"<b>{'Description' if is_en else 'Descripción del Servicio Prestado'}</b>", st_cell_b),
+            Paragraph(f"<b>{'Base / Disc.' if is_en else 'Base / Desc.'}</b>", st_cell_rb),
+            Paragraph(f"<b>{'Amount' if is_en else 'Valor'} ({curr})</b>", st_cell_rb),
+        ],
+        [
+            Paragraph(f"<b>{_esc_xml(concepto_titulo)}</b><br/>{_esc_xml(concepto_detalle)}", st_cell),
+            Paragraph(_esc_xml(modalidad_lbl), st_cell_r),
+            Paragraph(_fmt_money(valor_base, curr), st_cell_r),
+        ],
+    ]
+    desc_row_idx = None
+    if desc_pct > 0 and valor_desc > 0:
+        desc_row_idx = len(concepto_rows)
+        pct_txt = f"{desc_pct:.0f}%" if desc_pct == int(desc_pct) else f"{desc_pct:.1f}%"
+        concepto_rows.append([
+            Paragraph(
+                f"(-) {'Preferred Client Discount Applied' if is_en else 'Descuento Preferencial Aplicado'} ({pct_txt})",
+                st_desc_l,
+            ),
+            Paragraph(f"-{pct_txt}", st_desc_r),
+            Paragraph(f"-{_fmt_money(valor_desc, curr)}", st_desc_r),
+        ])
+    concepto_rows.append([
+        Paragraph(f"<b>{'TOTAL NET PAYABLE' if is_en else 'TOTAL NETO A PAGAR'}</b>", ParagraphStyle("CCTotL", parent=st_cell_b, fontSize=9, textColor=colors.white)),
+        Paragraph("", st_cell_r),
+        Paragraph(f"<b>{_fmt_money(valor_neto, curr, include_code=True)}</b>", ParagraphStyle("CCTotR", parent=st_cell_rb, fontSize=9.5, textColor=mint_bright)),
+    ])
+
+    t_con_style = [
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F2F5F4")),
+        ("LINEBELOW", (0, 0), (-1, 0), 1.1, ink),
+        ("LINEBELOW", (0, 1), (-1, -2), 0.45, hairline),
+        ("BACKGROUND", (0, -1), (-1, -1), ink),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("TOPPADDING", (0, 0), (-1, -1), 6),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+        ("LEFTPADDING", (0, 0), (-1, -1), 7),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 7),
+    ]
+    if desc_row_idx is not None:
+        t_con_style.append(("BACKGROUND", (0, desc_row_idx), (-1, desc_row_idx), colors.HexColor("#ECFDF5")))
+    t_con = Table(concepto_rows, colWidths=[346, 82, 108])
+    t_con.setStyle(TableStyle(t_con_style))
+    story.extend([t_con, Spacer(1, 12)])
+
+    # 5. Datos para Transferencia (Nu Colombia / Bre-B o Cuenta Bancaria)
+    story.extend([Paragraph("2. PAYMENT & TRANSFER DETAILS" if is_en else "2. DATOS PARA TRANSFERENCIA", st_sec), Spacer(1, 4)])
+    bank_badge = _make_bank_badge(banco_nombre, 34)
+    titular_clean = actores["contratista_nom"].replace("Ing. ", "").strip()
+    bank_hex = "#820AD1" if is_nu_bank else "#047857"
+    pay_lines = [
+        Paragraph(f"<b>{_esc_xml(banco_nombre)}</b>", ParagraphStyle("CCBankH", parent=st_val_b, fontSize=9.2, textColor=bank_accent)),
+        Paragraph(
+            f"<b>{_esc_xml(etiqueta_llave)}:</b> <font size='10.5' color='{bank_hex}'><b>{_esc_xml(llave_cuenta)}</b></font>"
+            f" &nbsp;&nbsp;•&nbsp;&nbsp; <b>{'Holder' if is_en else 'Titular'}:</b> {_esc_xml(titular_clean)}",
+            st_cell,
+        ),
+    ]
+    if telefono_contacto:
+        pay_lines.append(
+            Paragraph(
+                f"{'Please send transfer receipt upon payment' if is_en else 'Por favor enviar el comprobante al realizar la transferencia'} (WhatsApp: {_esc_xml(telefono_contacto)}).",
+                ParagraphStyle("CCBankNote", parent=st_val, fontSize=7.8, textColor=slate_500),
+            )
+        )
+    nu_card = Table([[bank_badge, pay_lines]], colWidths=[46, 490])
+    nu_card.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FAFAFA")),
+                ("LINEBEFORE", (0, 0), (0, -1), 2.2, bank_accent),
+                ("BOX", (0, 0), (-1, -1), 0.45, hairline),
+                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ("TOPPADDING", (0, 0), (-1, -1), 8),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+                ("LEFTPADDING", (0, 0), (-1, -1), 10),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+            ]
+        )
+    )
+    story.extend([nu_card, Spacer(1, 9)])
+
+    # 6. Nota Tributaria
+    if incluir_nota_iva:
+        tax_txt = (
+            "<b>Tax Note:</b> Certified individual professional not subject to VAT withholding under applicable simplified regime."
+            if is_en
+            else "<b>Nota Tributaria:</b> Certifico que pertenezco al régimen de <b>Persona Natural No Responsable de IVA</b> "
+            "(Art. 437, Parágrafo 3 del Estatuto Tributario), por lo cual no estoy obligado a facturar IVA ni a emitir factura electrónica por este concepto."
+        )
+        story.append(Paragraph(tax_txt, ParagraphStyle("CCTax", parent=st_val, fontSize=7.3, leading=9.8, textColor=slate_500, alignment=4)))
+    story.append(Spacer(1, 16))
+
+    # 7. Firmas
+    firma_b64_opt = (doc_opts or {}).get("firma_contratista_b64")
+    sig_img = _obtener_firma_contratista_flowable(185, 48, is_demo=is_demo, firma_b64=firma_b64_opt)
+    left_sig_txt = (
+        f"____________________________________________<br/>"
+        f"<b>{_esc_xml(actores['contratista_nom'].upper())}</b><br/>"
+        f"{_esc_xml(actores['cargo_contratista'])}"
+    )
+    if actores["cedula_contratista"]:
+        left_sig_txt += f"<br/>{_esc_xml(actores['cedula_contratista'])}"
+    if telefono_contacto:
+        left_sig_txt += f"<br/>Cel. {_esc_xml(telefono_contacto)}"
+
+    right_sig_txt = (
+        f"____________________________________________<br/>"
+        f"<b>{'RECEIVED / APPROVED BY' if is_en else 'RECIBIDO A SATISFACCIÓN'}</b><br/>"
+        f"{_esc_xml(actores['contratante_nom'].upper())}"
+    )
+    if actores["cedula_cliente"]:
+        right_sig_txt += f"<br/>ID / C.C. {_esc_xml(actores['cedula_cliente'])}"
+
+    sig_tbl = Table(
+        [
+            [sig_img, Spacer(1, 48)],
+            [
+                Paragraph(left_sig_txt, ParagraphStyle("CCSigL", parent=st_val, fontSize=7.7, leading=10.2, alignment=1)),
+                Paragraph(right_sig_txt, ParagraphStyle("CCSigR", parent=st_val, fontSize=7.7, leading=10.2, alignment=1)),
+            ],
+        ],
+        colWidths=[268, 268],
+    )
+    sig_tbl.setStyle(
+        TableStyle(
+            [
+                ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                ("VALIGN", (0, 0), (-1, 0), "BOTTOM"),
+                ("VALIGN", (0, 1), (-1, 1), "TOP"),
+                ("BOTTOMPADDING", (0, 0), (-1, 0), 0),
+                ("TOPPADDING", (0, 1), (-1, 1), 2),
+            ]
+        )
+    )
+    story.append(KeepTogether([sig_tbl]))
+
+    canvas_maker = lambda *args, **kwargs: PresupuestoCanvas(
+        *args,
+        doc_title=f"{'Payment Request' if is_en else 'Cuenta de Cobro'} {num_doc} - {proy_nombre}",
+        doc_badge="OFFICIAL PAYMENT REQUEST" if is_en else "CUENTA DE COBRO OFICIAL",
+        footer_txt=f"JGM ConTech • {'Official Payment Request' if is_en else 'Cuenta de Cobro Oficial'} • {ubicacion}",
         doc_lang=ctx["lang"],
         **kwargs,
     )

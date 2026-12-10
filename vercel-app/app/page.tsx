@@ -89,6 +89,33 @@ function loadFullRealPortfolio(): Record<string, ProjectConfig> {
   } catch {
     // Ignorar error local
   }
+  // Auto-migrar override heredado de casa_shirlyana_coronado (antes de descuento 40% / Sabanalarga / ocultar condición comercial)
+  const shOv = overrides["casa_shirlyana_coronado"];
+  const shBase = PROYECTOS_BASE.casa_shirlyana_coronado;
+  if (shOv && shBase) {
+    const honOv = shOv.honorarios_consultoria;
+    const isStaleHon =
+      !honOv ||
+      (honOv.valor_fijo === 60000 && !honOv.descuento_pct) ||
+      honOv.ocultar_condicion_comercial === undefined;
+    const fixedItems = (shOv.ppto_base || shBase.ppto_base).map((it) => ({
+      ...it,
+      Capitulo: (it.Capitulo || "").replace(/\u00b7/g, "-"),
+    }));
+    overrides["casa_shirlyana_coronado"] = {
+      ...shOv,
+      ubicacion:
+        !shOv.ubicacion || shOv.ubicacion.toLowerCase().includes("barranquilla")
+          ? shBase.ubicacion
+          : shOv.ubicacion,
+      cargo_contratista:
+        !shOv.cargo_contratista || shOv.cargo_contratista.toLowerCase().includes("presupuestos y costos")
+          ? shBase.cargo_contratista
+          : shOv.cargo_contratista,
+      honorarios_consultoria: isStaleHon ? shBase.honorarios_consultoria : honOv,
+      ppto_base: fixedItems,
+    };
+  }
   return {
     ...PROYECTOS_BASE,
     ...overrides,

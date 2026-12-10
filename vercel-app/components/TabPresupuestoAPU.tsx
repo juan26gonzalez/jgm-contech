@@ -10,9 +10,11 @@ import {
   Lock,
   Pencil,
   Plus,
+  ReceiptText,
   Ruler,
   Save,
   Table2,
+  Upload,
   X,
   XCircle,
 } from "lucide-react";
@@ -35,6 +37,23 @@ import {
 } from "../lib/units";
 
 const CONTRACTOR_SIGNATURE_STORAGE_KEY = "jgm_contech_contractor_signature_b64_v1";
+const BILLING_PROFILE_STORAGE_KEY = "jgm_contech_billing_profile_v1";
+
+interface BillingProfile {
+  numero_cuenta: string;
+  banco: string;
+  llave_cuenta: string;
+  telefono: string;
+  incluir_nota_iva: boolean;
+}
+
+const DEFAULT_BILLING_PROFILE: BillingProfile = {
+  numero_cuenta: "CC-001-2026",
+  banco: "Nu Colombia — Transferencia Inmediata Bre-B",
+  llave_cuenta: "",
+  telefono: "",
+  incluir_nota_iva: true,
+};
 
 interface TabPresupuestoAPUProps {
   proyecto: ProjectConfig;
@@ -113,18 +132,40 @@ export default function TabPresupuestoAPU({
   const [filterCap, setFilterCap] = useState<string>("ALL");
   const [filterEstado, setFilterEstado] = useState<string>("ALL");
   const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const [downloadingCobro, setDownloadingCobro] = useState(false);
+  const [showCobroConfig, setShowCobroConfig] = useState(false);
   const [pdfStatus, setPdfStatus] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [contractorSigB64, setContractorSigB64] = useState<string>("");
+  const [billing, setBilling] = useState<BillingProfile>(DEFAULT_BILLING_PROFILE);
+  const [cobroConceptoTitulo, setCobroConceptoTitulo] = useState<string>(
+    "Elaboración de Presupuesto Base y Cómputos Métricos de Materiales"
+  );
+  const [cobroConceptoDetalle, setCobroConceptoDetalle] = useState<string>("");
 
   React.useEffect(() => {
     if (typeof window === "undefined" || effectiveDemo) return;
     try {
       const saved = window.localStorage.getItem(CONTRACTOR_SIGNATURE_STORAGE_KEY) || "";
       setContractorSigB64(saved);
+      const rawBill = window.localStorage.getItem(BILLING_PROFILE_STORAGE_KEY);
+      if (rawBill) {
+        setBilling({ ...DEFAULT_BILLING_PROFILE, ...JSON.parse(rawBill) });
+      }
     } catch {
       // ignore
     }
   }, [effectiveDemo]);
+
+  const updateBilling = (next: BillingProfile) => {
+    setBilling(next);
+    if (typeof window !== "undefined" && !effectiveDemo) {
+      try {
+        window.localStorage.setItem(BILLING_PROFILE_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+    }
+  };
 
   const handleUploadSignatureFile = (file: File) => {
     const reader = new FileReader();
@@ -158,7 +199,12 @@ export default function TabPresupuestoAPU({
     setFilterCap("ALL");
     setFilterEstado("ALL");
     setShowEditItems(false);
-  }, [proyecto.id, proyecto.ppto_base, effectiveDemo]);
+    setCobroConceptoDetalle(
+      isEn
+        ? `Project: ${proyecto.nombre} (${proyecto.ubicacion}). ${proyecto.modelo_bim || "Includes quantity takeoff, unit rates (APU), and official technical PDF."}`
+        : `Proyecto: ${proyecto.nombre} (${proyecto.ubicacion}). ${proyecto.modelo_bim || "Incluye cálculo de áreas y volúmenes de obra, dosificación de materiales y documento técnico PDF."}`
+    );
+  }, [proyecto.id, proyecto.ppto_base, proyecto.honorarios_consultoria, proyecto.ubicacion, proyecto.cargo_contratista, effectiveDemo, isEn]);
 
   const totalDirecto = data.totals.total_ppto_contratado;
   const valHonBruto =
@@ -271,6 +317,74 @@ export default function TabPresupuestoAPU({
     }
   };
 
+  const handleDownloadCuentaCobro = async () => {
+    setDownloadingCobro(true);
+    setPdfStatus(null);
+    try {
+      const cleanProj = sanitizeDemoProject(proyecto, effectiveDemo, lang);
+      const valorBase = hon.incluir ? valHonBruto : totalDirecto;
+      const descPct = hon.incluir ? descPctHon : 0;
+      const valorNeto = hon.incluir ? totalHon : totalDirecto;
+      const filename = isEn
+        ? `Payment_Request_${billing.numero_cuenta}_${proyecto.id}_${currency}.pdf`
+        : `Cuenta_de_Cobro_${billing.numero_cuenta}_${proyecto.id}_${currency}.pdf`;
+
+      await downloadPythonBinary(
+        {
+          action: "cuenta_cobro_pdf",
+          proyecto_actual: cleanProj,
+          cfg_cobro: {
+            numero_cuenta: billing.numero_cuenta || "CC-001-2026",
+            banco: effectiveDemo
+              ? "Demo Bank — Instant Wire Transfer"
+              : billing.banco || DEFAULT_BILLING_PROFILE.banco,
+            llave_cuenta: effectiveDemo
+              ? "@JGM-DEMO-PAY"
+              : billing.llave_cuenta || "Por definir",
+            telefono: effectiveDemo ? "Demo Line" : billing.telefono,
+            incluir_nota_iva: billing.incluir_nota_iva,
+            valor_base: valorBase,
+            descuento_pct: descPct,
+            valor_neto: valorNeto,
+            modalidad:
+              hon.incluir && hon.modo_calculo === "fijo"
+                ? isEn
+                  ? "Fixed Fee"
+                  : "Tarifa Fija"
+                : hon.incluir
+                ? `${hon.porcentaje}%`
+                : isEn
+                ? "Direct Cost"
+                : "Costo Directo",
+            concepto_titulo: cobroConceptoTitulo,
+            concepto_detalle: cobroConceptoDetalle,
+          },
+          doc_opts: {
+            ...docOpts,
+            is_demo: effectiveDemo,
+            ...(effectiveDemo || !contractorSigB64 ? {} : { firma_contratista_b64: contractorSigB64 }),
+          },
+        },
+        filename
+      );
+      setPdfStatus({
+        type: "ok",
+        text: isEn
+          ? `Payment Request PDF (${billing.numero_cuenta}) generated cleanly.`
+          : `Cuenta de Cobro PDF (${billing.numero_cuenta}) generada y descargada correctamente.`,
+      });
+    } catch (err) {
+      setPdfStatus({
+        type: "err",
+        text: isEn
+          ? `Error generating Payment Request PDF: ${String(err)}`
+          : `Error generando Cuenta de Cobro PDF: ${String(err)}`,
+      });
+    } finally {
+      setDownloadingCobro(false);
+    }
+  };
+
   return (
     <div className="space-y-5">
       {/* Toolbar Header */}
@@ -318,6 +432,57 @@ export default function TabPresupuestoAPU({
             <IdCard className="w-3.5 h-3.5" />
             <span>{isEn ? "Signers & Project Info" : "Firmantes & Cédulas"}</span>
           </button>
+          {!effectiveDemo && (
+            <label
+              className={`cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                contractorSigB64
+                  ? "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                  : "border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100"
+              }`}
+              title={
+                contractorSigB64
+                  ? isEn
+                    ? "Signature loaded locally in this browser (click to replace)"
+                    : "Firma PNG guardada en este navegador (clic para cambiar)"
+                  : isEn
+                  ? "Load your PNG signature to stamp PDFs automatically"
+                  : "Carga tu firma PNG una sola vez para estamparla en Presupuesto y Cuenta de Cobro"
+              }
+            >
+              <Upload className="w-3.5 h-3.5" />
+              <span>
+                {contractorSigB64
+                  ? isEn
+                    ? "Signature Ready ✓"
+                    : "Firma Lista ✓"
+                  : isEn
+                  ? "Load Signature PNG"
+                  : "Cargar Firma PNG"}
+              </span>
+              <input
+                type="file"
+                accept="image/png,image/jpeg"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) handleUploadSignatureFile(f);
+                  e.target.value = "";
+                }}
+              />
+            </label>
+          )}
+          <button
+            type="button"
+            onClick={() => setShowCobroConfig((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors ${
+              showCobroConfig
+                ? "border-emerald-500 bg-emerald-50 text-emerald-800"
+                : "border-emerald-300 bg-white hover:bg-emerald-50 text-emerald-800"
+            }`}
+          >
+            <ReceiptText className="w-3.5 h-3.5 text-emerald-700" />
+            <span>{isEn ? "Payment Request PDF" : "Cuenta de Cobro PDF"}</span>
+          </button>
           <button
             type="button"
             onClick={handleDownloadPdf}
@@ -337,6 +502,146 @@ export default function TabPresupuestoAPU({
           </button>
         </div>
       </div>
+
+      {/* Cuenta de Cobro Minimalista (Grafito + Menta + Nu/Bre-B) */}
+      {showCobroConfig && (
+        <div className="bento-card border-2 border-emerald-400/50 space-y-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 font-extrabold text-slate-900">
+              <ReceiptText className="w-4 h-4 text-emerald-700" />
+              <span>
+                {isEn
+                  ? "Minimalist Payment Request PDF (Graphite + Mint • Bank / Bre-B)"
+                  : "Emisión de Cuenta de Cobro PDF (Grafito + Menta • Nu / Bre-B)"}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="px-2.5 py-1 rounded-lg bg-[#181E24] text-emerald-300 font-mono font-extrabold text-[11px]">
+                {isEn ? "Net Due:" : "Neto a Cobrar:"}{" "}
+                {formatMoney(hon.incluir ? totalHon : totalDirecto)}
+              </span>
+              <button
+                type="button"
+                onClick={handleDownloadCuentaCobro}
+                disabled={downloadingCobro}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold steel-btn-primary disabled:opacity-60"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>
+                  {downloadingCobro
+                    ? isEn
+                      ? "Generating..."
+                      : "Generando..."
+                    : isEn
+                    ? "Download Payment Request PDF"
+                    : "Descargar Cuenta de Cobro PDF"}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label className="block font-bold text-slate-700 mb-1">
+                {isEn ? "Request No." : "N.° Cuenta de Cobro"}
+              </label>
+              <input
+                value={billing.numero_cuenta}
+                onChange={(e) =>
+                  updateBilling({ ...billing, numero_cuenta: e.target.value })
+                }
+                placeholder="CC-001-2026"
+                className="w-full rounded-lg border border-slate-300 px-3 py-1.5 bg-white font-mono font-bold"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-700 mb-1">
+                {isEn ? "Bank / Payment Rail" : "Banco / Medio de Pago"}
+              </label>
+              <input
+                value={effectiveDemo ? "Demo Bank — Instant Wire" : billing.banco}
+                disabled={effectiveDemo}
+                onChange={(e) =>
+                  updateBilling({ ...billing, banco: e.target.value })
+                }
+                placeholder="Nu Colombia — Transferencia Inmediata Bre-B"
+                className="w-full rounded-lg border border-slate-300 px-3 py-1.5 bg-white disabled:bg-slate-100"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-700 mb-1">
+                {isEn ? "Payment Key / Account" : "Llave Bre-B / Cuenta (se guarda local)"}
+              </label>
+              <input
+                value={effectiveDemo ? "@JGM-DEMO-PAY" : billing.llave_cuenta}
+                disabled={effectiveDemo}
+                onChange={(e) =>
+                  updateBilling({ ...billing, llave_cuenta: e.target.value })
+                }
+                placeholder="@TuLlaveBreB"
+                className="w-full rounded-lg border border-slate-300 px-3 py-1.5 bg-white font-mono font-bold text-purple-800 disabled:bg-slate-100"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-700 mb-1">
+                {isEn ? "WhatsApp / Contact Phone" : "Celular / WhatsApp (comprobantes)"}
+              </label>
+              <input
+                value={effectiveDemo ? "Demo Line" : billing.telefono}
+                disabled={effectiveDemo}
+                onChange={(e) =>
+                  updateBilling({ ...billing, telefono: e.target.value })
+                }
+                placeholder="301 000 0000"
+                className="w-full rounded-lg border border-slate-300 px-3 py-1.5 bg-white font-mono disabled:bg-slate-100"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block font-bold text-slate-700 mb-1">
+                {isEn ? "Service Title" : "Título del Concepto"}
+              </label>
+              <input
+                value={cobroConceptoTitulo}
+                onChange={(e) => setCobroConceptoTitulo(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-3 py-1.5 bg-white font-semibold"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block font-bold text-slate-700 mb-1">
+                {isEn ? "Service Scope Details" : "Detalle del Servicio / Alcance"}
+              </label>
+              <input
+                value={cobroConceptoDetalle}
+                onChange={(e) => setCobroConceptoDetalle(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-3 py-1.5 bg-white"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200">
+            <label className="inline-flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={billing.incluir_nota_iva}
+                onChange={(e) =>
+                  updateBilling({ ...billing, incluir_nota_iva: e.target.checked })
+                }
+                className="accent-emerald-700"
+              />
+              <span>
+                {isEn
+                  ? "Include Simplified Tax Note (Non-VAT Individual)"
+                  : "Incluir Nota Tributaria (Persona Natural No Responsable de IVA — Art. 437 Par. 3 ET)"}
+              </span>
+            </label>
+            <span className="text-[11px] text-slate-500">
+              {isEn
+                ? "Bank key & signature stay stored privately in your browser (never in Demo)."
+                : "Tu llave bancaria y firma PNG se guardan solo en tu navegador (nunca en modo Demo)."}
+            </span>
+          </div>
+        </div>
+      )}
 
       {pdfStatus && (
         <div

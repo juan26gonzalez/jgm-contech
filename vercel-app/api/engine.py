@@ -22,6 +22,7 @@ from py_engine.calc_engine import (
 from py_engine.excel_generator import generar_acta_corte_excel, generar_plantilla_excel_presupuesto
 from py_engine.pdf_generator import (
     generar_contrato_cliente_pdf,
+    generar_cuenta_cobro_pdf,
     generar_presupuesto_insumos_pdf,
     generar_presupuesto_pdf,
     generar_subcontrato_oficial_pdf,
@@ -197,6 +198,23 @@ class handler(BaseHTTPRequestHandler):
                     buf.getvalue(),
                     "application/pdf",
                     f"Subcontrato_{cfg.get('num_subcontrato', 'SUB')}.pdf",
+                )
+                return
+
+            if action == "cuenta_cobro_pdf":
+                proy = data.get("proyecto_actual") or {}
+                cfg_cobro = data.get("cfg_cobro") or {}
+                buf = generar_cuenta_cobro_pdf(
+                    proy,
+                    cfg_cobro=cfg_cobro,
+                    doc_opts=doc_opts,
+                )
+                num_doc = str(cfg_cobro.get("numero_cuenta") or "CC-001").replace(" ", "_")
+                self._send_binary(
+                    200,
+                    buf.getvalue(),
+                    "application/pdf",
+                    f"Cuenta_de_Cobro_{num_doc}_{proy.get('id', 'proy')}.pdf",
                 )
                 return
 

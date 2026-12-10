@@ -96,7 +96,7 @@ export const PROYECTOS_BASE: Record<string, ProjectConfig> = {
     ppto_base: [
       {
         Item: "1.1",
-        Capitulo: "1. PLANTILLA DE CONCRETO (e=6 cm · 1:2:4)",
+        Capitulo: "1. PLANTILLA DE CONCRETO (e=6 cm - 1:2:4)",
         Actividad: "Cemento gris uso general (bulto x 50 kg — concreto 1:2:4, 2500 PSI para 2.11 m³)",
         Unidad: "und",
         Cantidad_Contratada: 13.0,
@@ -105,7 +105,7 @@ export const PROYECTOS_BASE: Record<string, ProjectConfig> = {
       },
       {
         Item: "1.2",
-        Capitulo: "1. PLANTILLA DE CONCRETO (e=6 cm · 1:2:4)",
+        Capitulo: "1. PLANTILLA DE CONCRETO (e=6 cm - 1:2:4)",
         Actividad: "Arena lavada de río para plantilla de concreto 1:2:4 (e=6 cm)",
         Unidad: "m³",
         Cantidad_Contratada: 1.05,
@@ -114,7 +114,7 @@ export const PROYECTOS_BASE: Record<string, ProjectConfig> = {
       },
       {
         Item: "1.3",
-        Capitulo: "1. PLANTILLA DE CONCRETO (e=6 cm · 1:2:4)",
+        Capitulo: "1. PLANTILLA DE CONCRETO (e=6 cm - 1:2:4)",
         Actividad: "Grava / triturado 1/2\" para plantilla de concreto 1:2:4 (e=6 cm)",
         Unidad: "m³",
         Cantidad_Contratada: 2.0,
