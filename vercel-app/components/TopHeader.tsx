@@ -147,7 +147,7 @@ export default function TopHeader({
             }`}
           >
             <Sparkles className="w-3 h-3" />
-            <span>{lang === "en" ? "Guided Tour (5)" : "Tour Guiado (5 pasos)"}</span>
+            <span>{lang === "en" ? "Guided Tour (9)" : "Tour Guiado (9 pasos)"}</span>
           </button>
 
           <a
@@ -348,21 +348,34 @@ export default function TopHeader({
           },
           {
             num: 4,
+            tab: "habitaciones" as TabKey,
+            title: lang === "en" ? "3D Rooms & Cost Simulator" : "Simulador Visual de Caja & Espacios 3D",
+            what:
+              lang === "en"
+                ? "Visualizes costs broken down by room/zone so clients and developers immediately understand where budget goes."
+                : "Desglosa cantidades y costos por habitación o ambiente del proyecto para explicar inversiones con total claridad al cliente.",
+            tryIt:
+              lang === "en"
+                ? "Select any zone or room card below to inspect its localized physical items and budget share."
+                : "Haz clic en cualquier ambiente o zona para ver sus ítems y peso dentro del presupuesto total.",
+          },
+          {
+            num: 5,
             tab: "presupuesto" as TabKey,
-            title: lang === "en" ? "Live 5D Budget (APU) & Executive PDFs" : "Presupuesto 5D (APU) & PDFs Gerenciales",
+            title: lang === "en" ? "Live 5D Budget (APU) & Executive PDFs" : "Presupuesto 5D (APU), Honorarios & PDFs",
             what:
               lang === "en"
                 ? "Connects physical quantities with unit-price analyses (COP/USD/EUR) and automatically generates Quote/Billing PDFs."
-                : "Conecta cantidades de obra con precios unitarios (COP/USD/EUR) y emite Presupuesto o Cuenta de Cobro en PDF al instante.",
+                : "Conecta cantidades de obra con precios unitarios (COP/USD/EUR), honorarios y emite Presupuesto o Cuenta de Cobro en PDF.",
             tryIt:
               lang === "en"
                 ? "Click any chapter summary card or press 'Descargar Presupuesto PDF' to test live document generation."
                 : "Explora los capítulos por especialidad o pulsa 'Descargar Presupuesto PDF' para probar la emisión automática.",
           },
           {
-            num: 5,
+            num: 6,
             tab: "curva_s" as TabKey,
-            title: lang === "en" ? "4D Schedule & S-Curve (EVM)" : "Curva S (Valor Ganado EVM) & Plazo 4D",
+            title: lang === "en" ? "4D Schedule & S-Curve (EVM)" : "Curva S (Valor Ganado EVM) & Gantt 4D",
             what:
               lang === "en"
                 ? "Compares Planned Value (PV) vs. Earned Value (EV), computes SPI/CPI health metrics and exports MS Project schedules."
@@ -371,6 +384,45 @@ export default function TopHeader({
               lang === "en"
                 ? "Inspect the cumulative S-Curve chart and notice how physical field progress drives financial forecasting."
                 : "Revisa la gráfica acumulada y comprueba cómo el avance físico proyecta el cierre real del contrato.",
+          },
+          {
+            num: 7,
+            tab: "insumos" as TabKey,
+            title: lang === "en" ? "BIM Material Explosion & Procurement" : "Explosión de Insumos BIM para Compras",
+            what:
+              lang === "en"
+                ? "Converts 3D & APU chapters into consolidated material purchase orders (cement, rebar, concrete, tiles) ready for procurement."
+                : "Convierte los capítulos 5D en un consolidado neto de materiales (acero, concreto, acabados) listo para cotizar y comprar.",
+            tryIt:
+              lang === "en"
+                ? "Inspect the grouped supply table and try exporting the consolidated Materials Request PDF."
+                : "Revisa el consolidado por insumo o descarga la lista de materiales lista para proveedor.",
+          },
+          {
+            num: 8,
+            tab: "bitacora" as TabKey,
+            title: lang === "en" ? "Cloud Field Sync & Labor Productivity" : "Bitácora Cloud Sincronizada desde Obra",
+            what:
+              lang === "en"
+                ? "Streams real-time daily logs reported by site engineers straight into BIM progress and earned value without manual re-entry."
+                : "Recibe en vivo los reportes de avance cargados desde terreno para actualizar el 3D y el 5D sin reprocesos en Excel.",
+            tryIt:
+              lang === "en"
+                ? "Review the cloud field logs synced with the 3D elements and physical progress."
+                : "Inspecciona los registros diarios que alimentan automáticamente el avance del modelo.",
+          },
+          {
+            num: 9,
+            tab: "actas" as TabKey,
+            title: lang === "en" ? "Cut-off Certificates, Extras & Billing" : "Actas de Corte, Mayores Cantidades & Cobro",
+            what:
+              lang === "en"
+                ? "Automates contractual cut-off certificates tracking extra quantities and approved balance ready for client sign-off."
+                : "Genera actas de corte de obra comparando contractual vs. ejecutado para respaldar cobros ante interventoría.",
+            tryIt:
+              lang === "en"
+                ? "Review executed vs. contractual balances or export the cut-off summary directly for client approval."
+                : "Revisa las columnas de balance contractual vs. ejecutado listas para firma de interventoría.",
           },
         ];
         const curr = steps[tourStepIdx] || steps[0];
