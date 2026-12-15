@@ -99,25 +99,25 @@ export default function Sidebar({
     lang === "en" ? "Read-only LinkedIn showcase mode" : "Modo Demo LinkedIn de solo lectura";
 
   const content = (
-    <div className="sidebar-shell flex flex-col h-full bg-white border-r border-slate-200 px-3.5 py-3.5 select-none">
+    <div className="sidebar-shell flex flex-col h-full bg-white border-r border-zinc-200 px-3.5 py-3.5 select-none">
       {/* Compact Brand Bar */}
-      <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200/80">
+      <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-zinc-200/80">
         <div className="flex items-center gap-2.5 min-w-0">
           <img
             src="/logo-mark.png"
             alt="JGM ConTech"
-            className="w-9 h-9 rounded-xl shadow-sm shrink-0 object-cover"
+            className="w-9 h-9 rounded-xl border border-black/10 shrink-0 object-cover"
           />
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-sm font-extrabold tracking-tight text-slate-900 truncate">
-                JGM ConTech
+              <span className="text-[13px] font-bold tracking-[0.04em] uppercase text-zinc-950 truncate">
+                JGM CONTECH
               </span>
-              <span className="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
                 BIM 5D
               </span>
             </div>
-            <div className="text-[10px] font-medium text-slate-500 truncate">
+            <div className="text-[10.5px] font-medium text-zinc-500 truncate">
               {tr.appSubtitle}
             </div>
           </div>
@@ -125,7 +125,7 @@ export default function Sidebar({
         <button
           type="button"
           onClick={onCloseMobile}
-          className="lg:hidden text-slate-500 hover:text-slate-900 p-1 rounded-md"
+          className="lg:hidden text-zinc-500 hover:text-zinc-900 p-1 rounded-md"
           aria-label={tr.menuMobile}
         >
           <X className="w-4 h-4" />
@@ -133,8 +133,8 @@ export default function Sidebar({
       </div>
 
       {/* Compact Project Selector */}
-      <div className="mb-2.5 pb-2.5 border-b border-slate-200/80">
-        <label className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1 px-0.5">
+      <div className="mb-2.5 pb-2.5 border-b border-zinc-200/80">
+        <label className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-400 mb-1 px-0.5">
           <FolderKanban className="w-3 h-3 shrink-0" />
           <span>{tr.sidebar.portfolio}</span>
         </label>
@@ -144,7 +144,7 @@ export default function Sidebar({
             onSelectProyecto(e.target.value);
             onCloseMobile();
           }}
-          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-400"
+          className="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs font-semibold text-zinc-900 focus:outline-none focus:ring-1 focus:ring-emerald-500/40"
         >
           {isDemo || prototypeProjects.length === 0 ? (
             allProjects.map((p) => (

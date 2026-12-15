@@ -110,16 +110,10 @@ export default function TopHeader({
         <div className="flex flex-wrap items-center gap-1.5">
           {/* Subtle Demo / Online indicator */}
           <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${
-              isDemo
-                ? "bg-amber-50/90 border-amber-200 text-amber-800"
-                : "bg-emerald-50/90 border-emerald-200 text-emerald-800"
-            }`}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold border bg-white border-zinc-200 text-zinc-700"
           >
             <span
-              className={`w-1.5 h-1.5 rounded-full ${
-                isDemo ? "bg-amber-500" : "bg-emerald-500"
-              }`}
+              className="w-1.5 h-1.5 rounded-full bg-emerald-500"
             />
             <span>
               {isDemo
@@ -142,11 +136,11 @@ export default function TopHeader({
             }}
             className={`inline-flex items-center gap-1.5 border text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors ${
               guideOpen
-                ? "bg-emerald-600 border-emerald-600 text-white"
-                : "bg-white hover:bg-emerald-50 border-slate-200 text-emerald-700"
+                ? "bg-[#0A0A0A] border-[#0A0A0A] text-emerald-400"
+                : "bg-white hover:bg-zinc-50 border-zinc-200 text-zinc-700"
             }`}
           >
-            <Sparkles className="w-3 h-3" />
+            <Sparkles className="w-3 h-3 text-emerald-500" />
             <span>{lang === "en" ? "Guided Tour (9)" : "Tour Guiado (9 pasos)"}</span>
           </button>
 
@@ -154,16 +148,16 @@ export default function TopHeader({
             href={BITACORA_APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex topbar-pill items-center gap-1 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors"
+            className="hidden sm:inline-flex topbar-pill items-center gap-1 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors"
           >
-            <Smartphone className="w-3 h-3 text-slate-500" />
+            <Smartphone className="w-3 h-3 text-zinc-500" />
             <span>{tr.openBitacora}</span>
-            <ExternalLink className="w-2.5 h-2.5 text-slate-400" />
+            <ExternalLink className="w-2.5 h-2.5 text-zinc-400" />
           </a>
 
           {/* Language & Units Switcher */}
           <div
-            className="topbar-pill inline-flex items-center rounded-lg bg-white border border-slate-200 p-0.5 text-[10px] font-bold"
+            className="topbar-pill inline-flex items-center rounded-lg bg-white border border-zinc-200 p-0.5 text-[10px] font-semibold"
             title={
               lang === "en"
                 ? "Language: English • Imperial Units (ft², yd³, ft, lb)"
@@ -177,21 +171,21 @@ export default function TopHeader({
                 onClick={() => setLang(code)}
                 className={`px-2 py-0.5 rounded-md uppercase transition-colors ${
                   lang === code
-                    ? "bg-[#181E24] text-white"
-                    : "text-slate-500 hover:text-slate-900"
+                    ? "bg-[#0A0A0A] text-white"
+                    : "text-zinc-500 hover:text-zinc-900"
                 }`}
               >
                 {code}
               </button>
             ))}
-            <span className="px-1.5 text-[9px] font-mono text-slate-400 border-l border-slate-200 ml-0.5">
+            <span className="px-1.5 text-[9px] tabular-nums text-zinc-400 border-l border-zinc-200 ml-0.5">
               {unitSystem === "imperial" ? "IMP" : "SI"}
             </span>
           </div>
 
           {/* Currency Switcher */}
           <div
-            className="topbar-pill inline-flex items-center rounded-lg bg-white border border-slate-200 p-0.5 text-[10px] font-bold"
+            className="topbar-pill inline-flex items-center rounded-lg bg-white border border-zinc-200 p-0.5 text-[10px] font-semibold"
             title={`${fxSource} • 1 USD = ${rates.USD.toLocaleString("en-US")} COP • 1 EUR = ${rates.EUR.toLocaleString("en-US")} COP`}
           >
             {(["COP", "USD", "EUR"] as AppCurrency[]).map((curr) => (
@@ -201,8 +195,8 @@ export default function TopHeader({
                 onClick={() => setCurrency(curr)}
                 className={`px-2 py-0.5 rounded-md transition-colors ${
                   currency === curr
-                    ? "bg-emerald-600 text-white"
-                    : "text-slate-500 hover:text-slate-900"
+                    ? "bg-emerald-500 text-zinc-950 font-bold"
+                    : "text-zinc-500 hover:text-zinc-900"
                 }`}
               >
                 {curr}
@@ -219,19 +213,19 @@ export default function TopHeader({
                 ? "Switch to Light Mode"
                 : "Switch to Dark Mode"
             }
-            className="topbar-pill inline-flex items-center justify-center bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 p-1.5 rounded-lg transition-colors"
+            className="topbar-pill inline-flex items-center justify-center bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-600 p-1.5 rounded-lg transition-colors"
           >
             {darkTheme ? (
-              <Sun className="w-3.5 h-3.5 text-amber-500" />
+              <Sun className="w-3.5 h-3.5 text-emerald-400" />
             ) : (
-              <Moon className="w-3.5 h-3.5 text-slate-600" />
+              <Moon className="w-3.5 h-3.5 text-zinc-600" />
             )}
           </button>
 
           {userEmail && !isDemo && (
             <span
               title={userEmail}
-              className="hidden md:inline-flex topbar-pill items-center gap-1 bg-white border border-slate-200 text-slate-600 text-[11px] font-medium px-2.5 py-1 rounded-lg"
+              className="hidden md:inline-flex topbar-pill items-center gap-1 bg-white border border-zinc-200 text-zinc-600 text-[11px] font-medium px-2.5 py-1 rounded-lg"
             >
               <User className="w-3 h-3" />
               <span>{userEmail.split("@")[0]}</span>
@@ -245,8 +239,8 @@ export default function TopHeader({
               title={isDemo ? tr.enterRealAccount : tr.signOut}
               className={`inline-flex items-center gap-1 border text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors ${
                 isDemo
-                  ? "bg-[#181E24] hover:bg-emerald-700 border-[#181E24] text-white"
-                  : "bg-white hover:bg-rose-50 border-slate-200 text-rose-600"
+                  ? "bg-[#0A0A0A] hover:bg-zinc-800 border-[#0A0A0A] text-white"
+                  : "bg-white hover:bg-rose-50 border-zinc-200 text-rose-600"
               }`}
             >
               <LogOut className="w-3 h-3" />
@@ -256,47 +250,47 @@ export default function TopHeader({
         </div>
       </div>
 
-      {/* Architectural Graphite + Mint Project Summary Banner */}
+      {/* Obsidian + Emerald Minimalist Project Summary Banner */}
       <div className="steel-panel-dark rounded-2xl text-white px-5 py-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5">
           <div className="flex items-center gap-3.5 min-w-0">
             <img
               src="/logo-mark.png"
               alt="JGM ConTech BIM 5D"
-              className="hidden sm:block w-11 h-11 rounded-xl shadow-md shrink-0"
+              className="hidden sm:block w-11 h-11 rounded-xl border border-white/10 shrink-0"
             />
             <div className="min-w-0">
-              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+              <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-400">
                 <span>{proyecto.badge}</span>
-                <span className="text-slate-500">•</span>
-                <span className="text-slate-300/85 truncate">{proyecto.modelo_bim}</span>
+                <span className="text-zinc-600">•</span>
+                <span className="text-zinc-400 truncate">{proyecto.modelo_bim}</span>
               </div>
-              <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-white truncate mt-0.5">
+              <h1 className="text-base sm:text-lg font-semibold tracking-tight text-white truncate mt-0.5">
                 {proyecto.nombre}
               </h1>
-              <p className="text-xs text-slate-300/80 truncate">
-                {tr.clientLabel}: <span className="text-white font-semibold">{proyecto.contratante}</span>
-                <span className="mx-2 text-slate-500">·</span>
-                {tr.directorLabel}: <span className="text-white font-semibold">{proyecto.contratista}</span>
+              <p className="text-xs text-zinc-400 truncate mt-0.5">
+                {tr.clientLabel}: <span className="text-zinc-200 font-medium">{proyecto.contratante}</span>
+                <span className="mx-2 text-zinc-600">·</span>
+                {tr.directorLabel}: <span className="text-zinc-200 font-medium">{proyecto.contratista}</span>
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="bg-white/[0.05] border border-white/15 rounded-xl px-4 py-2.5 min-w-[130px] backdrop-blur-xs">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-300/85">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="bg-white/[0.04] border border-white/10 rounded-xl px-4 py-2.5 min-w-[130px]">
+              <div className="text-[10px] font-medium uppercase tracking-wider text-zinc-400">
                 {tr.weightedProgress}
               </div>
-              <div className="text-lg sm:text-xl font-extrabold font-mono tabular-nums text-white mt-0.5">
+              <div className="text-lg sm:text-xl font-bold tracking-tight tabular-nums text-white mt-0.5">
                 {totals.avance_fisico_ponderado.toFixed(1)}%
               </div>
             </div>
 
-            <div className="bg-emerald-400/10 border border-emerald-400/35 rounded-xl px-4 py-2.5 min-w-[156px]">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+            <div className="bg-emerald-500/12 border border-emerald-500/30 rounded-xl px-4 py-2.5 min-w-[156px]">
+              <div className="text-[10px] font-medium uppercase tracking-wider text-emerald-300/90">
                 {tr.earnedCostDirect}
               </div>
-              <div className="text-lg sm:text-xl font-extrabold font-mono tabular-nums text-emerald-300 mt-0.5">
+              <div className="text-lg sm:text-xl font-bold tracking-tight tabular-nums text-emerald-400 mt-0.5">
                 {formatMoney(totals.total_costo_ejecutado)}
               </div>
             </div>

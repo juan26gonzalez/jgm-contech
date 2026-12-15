@@ -649,16 +649,16 @@ export default function TabClientesCartera({
       <div className="bento-card space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-              <Landmark className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-zinc-100 border border-zinc-200 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-700">
+              <Landmark className="w-3 h-3 text-emerald-500" />
               {isEn ? "Clients, Billing Certificates & AR" : "Clientes, Actas de Cobro & Cartera (CxC)"}
             </div>
-            <h2 className="text-lg font-extrabold text-slate-900 tracking-tight">
+            <h2 className="text-lg font-semibold text-zinc-950 tracking-tight">
               {clientsState.clienteNombre}
             </h2>
-            <p className="text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <p className="text-xs text-zinc-500 flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="inline-flex items-center gap-1">
-                <Building2 className="w-3.5 h-3.5 text-emerald-700" />
+                <Building2 className="w-3.5 h-3.5 text-emerald-500" />
                 {clientsState.clienteIdFiscal}
               </span>
               <span>•</span>
@@ -672,7 +672,7 @@ export default function TabClientesCartera({
             <button
               type="button"
               onClick={openProfileEditor}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-800 hover:border-emerald-500 transition"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400 transition"
             >
               <Edit3 className="w-3.5 h-3.5" />
               {isEn ? "Edit Client Profile" : "Editar Cliente"}
@@ -680,25 +680,25 @@ export default function TabClientesCartera({
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-800 hover:border-emerald-500 transition"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-zinc-200 bg-white text-zinc-700 hover:border-emerald-500 transition"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-500" />
               {isEn ? "AR CSV" : "CSV Cartera"}
             </button>
             <button
               type="button"
               onClick={handlePrintConsolidatedStatement}
-              className="steel-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold"
+              className="steel-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold"
             >
-              <Printer className="w-3.5 h-3.5" />
+              <Printer className="w-3.5 h-3.5 text-emerald-400" />
               {isEn ? "Client AR Statement PDF" : "Estado de Cuenta PDF"}
             </button>
           </div>
         </div>
 
         {isDemo && (
-          <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-            <Info className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" />
+          <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg bg-zinc-50 border border-zinc-200 text-xs text-zinc-600">
+            <Info className="w-4 h-4 shrink-0 mt-0.5 text-emerald-500" />
             <span>
               {isEn
                 ? "Demo Sandbox Mode: Client billing certificates, collections, and progress draft generation run in-memory without exposing private client data or persisting to production cloud."
@@ -798,31 +798,31 @@ export default function TabClientesCartera({
         )}
       </div>
 
-      {/* 4 Executive KPI Cards */}
+      {/* 4 Executive KPI Cards — Obsidian + Emerald Minimalist */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="bento-card flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
             <span>{isEn ? "Contract Value (w/ AIU)" : "Valor Contrato c/ AIU"}</span>
-            <FileText className="w-4 h-4 text-emerald-700" />
+            <FileText className="w-4 h-4 text-zinc-400" />
           </div>
-          <div className="mt-2 text-xl font-black text-slate-900 kpi-num">
+          <div className="mt-2 text-2xl font-bold text-zinc-950 kpi-num">
             {formatMoney(summary.valorContratoTotalCop)}
           </div>
-          <div className="mt-2 pt-2 border-t border-slate-100 text-[11px] text-slate-600">
+          <div className="mt-2.5 pt-2.5 border-t border-zinc-100 text-[11px] text-zinc-500">
             AIU {(params.pct_a + params.pct_i + params.pct_u).toFixed(1)}% •{" "}
             {isEn ? "Limit" : "Cupo"} {formatMoney(clientsState.cupoAprobadoCop)}
           </div>
         </div>
 
         <div className="bento-card flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
             <span>{isEn ? "Official Net Billed" : "Facturado Neto Oficial"}</span>
-            <ClipboardCheck className="w-4 h-4 text-emerald-700" />
+            <ClipboardCheck className="w-4 h-4 text-zinc-400" />
           </div>
-          <div className="mt-2 text-xl font-black text-slate-900 kpi-num">
+          <div className="mt-2 text-2xl font-bold text-zinc-950 kpi-num">
             {formatMoney(summary.totalFacturadoNetoCop)}
           </div>
-          <div className="mt-2 pt-2 border-t border-slate-100 text-[11px] text-slate-600">
+          <div className="mt-2.5 pt-2.5 border-t border-zinc-100 text-[11px] text-zinc-500">
             {summary.facturasCount}{" "}
             {isEn ? "docs • BIM Exec" : "docs • Ejecutado BIM"}{" "}
             {formatMoney(summary.valorEjecutadoBrutoCop)}
@@ -830,15 +830,15 @@ export default function TabClientesCartera({
         </div>
 
         <div className="bento-card flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
             <span>{isEn ? "Collected Cash" : "Recaudado en Caja"}</span>
-            <Wallet className="w-4 h-4 text-emerald-600" />
+            <Wallet className="w-4 h-4 text-emerald-500" />
           </div>
-          <div className="mt-2 text-xl font-black text-emerald-700 kpi-num">
+          <div className="mt-2 text-2xl font-bold text-emerald-600 kpi-num">
             {formatMoney(summary.totalRecaudadoCop)}
           </div>
-          <div className="mt-2 pt-2 border-t border-slate-100 flex items-center gap-2 text-[11px] text-slate-600">
-            <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">
+          <div className="mt-2.5 pt-2.5 border-t border-zinc-100 flex items-center gap-2 text-[11px] text-zinc-500">
+            <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 font-semibold">
               {collectionPct}%
             </span>
             <span>{isEn ? "of official billing collected" : "de facturación oficial cobrada"}</span>
@@ -846,26 +846,26 @@ export default function TabClientesCartera({
         </div>
 
         <div className="bento-card flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
             <span>{isEn ? "Accounts Receivable (AR)" : "Cartera por Cobrar CxC"}</span>
-            <BadgeDollarSign className="w-4 h-4 text-amber-600" />
+            <BadgeDollarSign className="w-4 h-4 text-zinc-400" />
           </div>
           <div
-            className={`mt-2 text-xl font-black kpi-num ${
-              summary.cuentasPorCobrarCop > 0 ? "text-amber-700" : "text-emerald-700"
+            className={`mt-2 text-2xl font-bold kpi-num ${
+              summary.cuentasPorCobrarCop > 0 ? "text-zinc-950" : "text-emerald-600"
             }`}
           >
             {formatMoney(summary.cuentasPorCobrarCop)}
           </div>
-          <div className="mt-2 pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600">
+          <div className="mt-2.5 pt-2.5 border-t border-zinc-100 flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-500">
             <span>
               {isEn ? "Unbilled WIP" : "Por Facturar WIP"}:{" "}
-              <strong className="text-slate-900">
+              <strong className="text-zinc-900 font-semibold">
                 {formatMoney(summary.porFacturarDeEjecucionCop)}
               </strong>
             </span>
             {summary.facturasVencidasCount > 0 && (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-semibold">
                 <AlertCircle className="w-3 h-3" />
                 {summary.facturasVencidasCount} {isEn ? "overdue" : "vencida(s)"}
               </span>

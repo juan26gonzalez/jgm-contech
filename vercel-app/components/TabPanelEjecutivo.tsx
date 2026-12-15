@@ -153,7 +153,7 @@ export default function TabPanelEjecutivo({
     pulseCards.push({
       tab: "proveedores",
       icon: Building2,
-      accent: "text-amber-600",
+      accent: "text-zinc-600",
       title: lang === "en" ? "Procurement & AP" : "Proveedores & OC",
       primary: formatMoney(suppliersSummary.cuentasPorPagarCop),
       meta: `${suppliersSummary.ordenesAbiertas} ${lang === "en" ? "open POs" : "OC abiertas"} · ${suppliersSummary.cumplimientoEntregaPct}%`,
@@ -163,7 +163,7 @@ export default function TabPanelEjecutivo({
     pulseCards.push({
       tab: "clientes",
       icon: Landmark,
-      accent: "text-emerald-700",
+      accent: "text-emerald-600",
       title: lang === "en" ? "Billing & AR" : "Clientes & Cobro",
       primary: formatMoney(clientsSummary.cuentasPorCobrarCop),
       meta: `${lang === "en" ? "Collected:" : "Caja:"} ${formatMoney(clientsSummary.totalRecaudadoCop)}`,
@@ -177,7 +177,7 @@ export default function TabPanelEjecutivo({
         {kpis.map((k) => (
           <div key={k.label} className="bento-card !p-4 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
                 <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${k.dot}`} />
                 <span className="truncate">{k.label}</span>
               </div>
@@ -186,16 +186,16 @@ export default function TabPanelEjecutivo({
               </div>
             </div>
 
-            <div className="mt-2 space-y-1.5">
+            <div className="mt-2.5 space-y-1.5">
               {k.progressPct !== null && (
-                <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div className="w-full h-1.5 bg-zinc-100 rounded-full overflow-hidden">
                   <div
                     className="h-full rounded-full bg-emerald-500 transition-all duration-500"
                     style={{ width: `${k.progressPct}%` }}
                   />
                 </div>
               )}
-              <div className="text-[11px] font-medium text-slate-500 truncate">{k.sub}</div>
+              <div className="text-[11px] font-medium text-zinc-500 truncate">{k.sub}</div>
             </div>
           </div>
         ))}
@@ -205,14 +205,16 @@ export default function TabPanelEjecutivo({
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         <div className="xl:col-span-7 bento-card !p-5">
           <div className="flex items-center justify-between gap-2 mb-3">
-            <div>
-              <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
-                <BarChart3 className="w-4 h-4 text-slate-500 shrink-0" />
-                <span>
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-lg bg-[#0A0A0A] text-emerald-400 flex items-center justify-center shrink-0">
+                <BarChart3 className="w-3.5 h-3.5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold tracking-tight text-zinc-950">
                   {tr.exec.chartTitle} ({chartUnitSuffix})
-                </span>
-              </h3>
-              <p className="text-[11px] text-slate-500 mt-0.5">{tr.exec.chartSub}</p>
+                </h3>
+                <p className="text-[11px] text-zinc-500">{tr.exec.chartSub}</p>
+              </div>
             </div>
           </div>
           <div className="h-[290px] w-full">
