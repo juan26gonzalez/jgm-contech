@@ -85,43 +85,43 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
 
   return (
     <main
-      className="min-h-screen relative overflow-hidden bg-[#14191E] text-white flex items-center justify-center p-4 sm:p-6"
+      className="min-h-screen relative overflow-hidden bg-[#0A0A0A] text-white flex items-center justify-center p-4 sm:p-6"
       style={{
         backgroundImage:
-          "radial-gradient(circle at 16% 18%, rgba(52, 211, 153, 0.20), transparent 46%), radial-gradient(circle at 86% 84%, rgba(16, 185, 129, 0.14), transparent 44%), linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px)",
-        backgroundSize: "100% 100%, 100% 100%, 36px 36px, 36px 36px",
+          "radial-gradient(circle at 18% 18%, rgba(16, 185, 129, 0.11), transparent 46%), linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px)",
+        backgroundSize: "100% 100%, 40px 40px, 40px 40px",
       }}
     >
-      <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 rounded-3xl overflow-hidden shadow-[0_25px_70px_-15px_rgba(6,10,13,0.85)] border border-emerald-400/25 bg-[#181E24]/90 backdrop-blur-xl">
-        {/* Left Architectural Graphite + Mint Brand Panel */}
-        <div className="hidden md:flex md:col-span-6 flex-col justify-between p-9 bg-gradient-to-br from-[#1C232A] via-[#161C22] to-[#142622] border-r border-white/10">
+      <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 rounded-2xl overflow-hidden shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)] border border-white/10 bg-[#111113]/95 backdrop-blur-xl">
+        {/* Left Minimalist Obsidian Brand Panel */}
+        <div className="hidden md:flex md:col-span-6 flex-col justify-between p-9 bg-[#0D0D0F] border-r border-white/[0.08]">
           <div className="space-y-6">
             <div className="flex items-center justify-between gap-2">
               <div className="inline-flex items-center gap-3">
                 <img
                   src="/logo-mark.png"
                   alt="JGM ConTech"
-                  className="w-12 h-12 rounded-xl shadow-md shrink-0"
+                  className="w-11 h-11 rounded-xl shrink-0"
                 />
                 <div>
-                  <div className="text-xs font-extrabold tracking-widest uppercase text-emerald-400">
-                    JGM ConTech
+                  <div className="text-xs font-bold tracking-[0.18em] uppercase text-white">
+                    JGM CONTECH
                   </div>
-                  <div className="text-[11px] text-white font-semibold">
+                  <div className="text-[11px] text-emerald-400 font-medium tracking-tight">
                     {isEn ? "BIM 5D Management Suite" : "Gerencia BIM 5D · ISO 19650"}
                   </div>
                 </div>
               </div>
 
-              <div className="inline-flex items-center rounded-lg bg-white/10 border border-white/15 p-0.5 text-[10px] font-bold">
-                <Globe className="w-3 h-3 text-emerald-300 ml-1.5 mr-1" />
+              <div className="inline-flex items-center rounded-lg bg-white/[0.04] border border-white/10 p-0.5 text-[10px] font-semibold">
+                <Globe className="w-3 h-3 text-zinc-400 ml-1.5 mr-1" />
                 <button
                   type="button"
                   onClick={() => setLang("es")}
                   className={`px-2 py-0.5 rounded-md transition-colors ${
                     lang === "es"
-                      ? "bg-emerald-500 text-slate-950"
-                      : "text-slate-300 hover:text-white"
+                      ? "bg-white text-black"
+                      : "text-zinc-400 hover:text-white"
                   }`}
                 >
                   ES
@@ -131,8 +131,8 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
                   onClick={() => setLang("en")}
                   className={`px-2 py-0.5 rounded-md transition-colors ${
                     lang === "en"
-                      ? "bg-emerald-500 text-slate-950"
-                      : "text-slate-300 hover:text-white"
+                      ? "bg-white text-black"
+                      : "text-zinc-400 hover:text-white"
                   }`}
                 >
                   EN
@@ -141,24 +141,24 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
             </div>
 
             <div className="space-y-2.5">
-              <h1 className="text-2xl font-extrabold tracking-tight text-white leading-snug">
+              <h1 className="text-2xl font-bold tracking-tight text-white leading-snug">
                 {tr.login.subtitle}
               </h1>
-              <p className="text-xs text-blue-100/80 leading-relaxed">
+              <p className="text-xs text-zinc-400 leading-relaxed">
                 {tr.appSlogan}
               </p>
             </div>
 
             <div className="space-y-3 pt-2">
               <div className="flex items-start gap-3">
-                <span className="p-1.5 rounded-lg bg-emerald-950/90 border border-emerald-400/30 text-emerald-300 shrink-0">
+                <span className="p-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-emerald-400 shrink-0">
                   <Box className="w-4 h-4" />
                 </span>
                 <div>
-                  <div className="text-xs font-bold text-white">
+                  <div className="text-xs font-semibold text-white">
                     {isEn ? "3D/IFC Viewer & MEP Clash Detection" : "Visor 3D/IFC y Detección de Clashes MEP"}
                   </div>
-                  <div className="text-[11px] text-slate-300/80">
+                  <div className="text-[11px] text-zinc-400">
                     {isEn
                       ? "Interactive structural & rebar visualization with quantity takeoffs."
                       : "Visualización estructural, acero y cantidades directas desde el modelo."}
@@ -167,14 +167,14 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
               </div>
 
               <div className="flex items-start gap-3">
-                <span className="p-1.5 rounded-lg bg-emerald-950/90 border border-emerald-400/30 text-emerald-300 shrink-0">
+                <span className="p-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-emerald-400 shrink-0">
                   <BarChart3 className="w-4 h-4" />
                 </span>
                 <div>
-                  <div className="text-xs font-bold text-white">
+                  <div className="text-xs font-semibold text-white">
                     {isEn ? "4D Gantt & 5D EVM S-Curve Control" : "Control 4D Gantt y Curva S Financiera (EVM)"}
                   </div>
-                  <div className="text-[11px] text-slate-300/80">
+                  <div className="text-[11px] text-zinc-400">
                     {isEn
                       ? "Real-time CPI/SPI forecasting synced with field progress."
                       : "Seguimiento CPI/SPI en tiempo real sincronizado con avance de obra."}
@@ -183,14 +183,14 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
               </div>
 
               <div className="flex items-start gap-3">
-                <span className="p-1.5 rounded-lg bg-emerald-950/90 border border-emerald-400/30 text-emerald-300 shrink-0">
+                <span className="p-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-emerald-400 shrink-0">
                   <FileSpreadsheet className="w-4 h-4" />
                 </span>
                 <div>
-                  <div className="text-xs font-bold text-white">
+                  <div className="text-xs font-semibold text-white">
                     {isEn ? "Automated Payment Acts & Budgets" : "Actas de Cobro y Presupuestos PDF/Excel"}
                   </div>
-                  <div className="text-[11px] text-slate-300/80">
+                  <div className="text-[11px] text-zinc-400">
                     {isEn
                       ? "Executive AIU liquidation, material takeoffs & audit traceability."
                       : "Liquidación ejecutiva AIU, insumos y trazabilidad de interventoría."}
@@ -200,9 +200,9 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
             </div>
           </div>
 
-          <div className="pt-6 border-t border-slate-800/80 flex items-center justify-between text-[10.5px] text-slate-300/80">
+          <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between text-[10.5px] text-zinc-400">
             <span>ISO 19650 · openBIM</span>
-            <span className="inline-flex items-center gap-1 text-emerald-300 font-semibold">
+            <span className="inline-flex items-center gap-1 text-emerald-400 font-medium">
               <ShieldCheck className="w-3.5 h-3.5" />
               {isEn ? "Protected Environment" : "Entorno Protegido"}
             </span>
