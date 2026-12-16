@@ -426,9 +426,15 @@ export default function TabCoordinacionMEP({
     };
     animate();
 
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+    };
+    renderer.domElement.addEventListener("webglcontextlost", onContextLost, false);
+
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
       controls.removeEventListener("start", stopAnim);
       controls.dispose();
       for (const el of model.elements) {
@@ -436,6 +442,7 @@ export default function TabCoordinacionMEP({
       }
       for (const g of fixGeomsToDispose) g.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
     };
   }, [proyecto.nombre, lang]);
 

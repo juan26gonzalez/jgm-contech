@@ -577,13 +577,20 @@ export default function TabVisor3DBIM({
     };
     animate();
 
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+    };
+    renderer.domElement.addEventListener("webglcontextlost", onContextLost, false);
+
     return () => {
       window.cancelAnimationFrame(rafId);
       ro.disconnect();
+      renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
       renderer.domElement.removeEventListener("pointerdown", onPointerDown);
       renderer.domElement.removeEventListener("pointerup", onPointerUp);
       controls.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
     };
   }, []);
 
