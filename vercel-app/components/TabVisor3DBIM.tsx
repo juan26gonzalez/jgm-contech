@@ -1270,7 +1270,7 @@ export default function TabVisor3DBIM({
               isDragOver ? "border-emerald-400 ring-4 ring-emerald-400/25" : "border-white/25"
             }`}
           >
-            <div ref={containerRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
+            <div ref={containerRef} className="w-full h-full cursor-grab active:cursor-grabbing touch-none" />
 
             {/* Empty Overlay */}
             {!parsedModel && !loadingIfc && (

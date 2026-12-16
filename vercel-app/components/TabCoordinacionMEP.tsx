@@ -238,7 +238,7 @@ export default function TabCoordinacionMEP({
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x14191e);
+    scene.background = new THREE.Color(0x0a0a0a);
     sceneRef.current = scene;
 
     const width = container.clientWidth || 720;
@@ -271,16 +271,16 @@ export default function TabCoordinacionMEP({
     controls.addEventListener("start", stopAnim);
 
     // Engineering studio lighting
-    scene.add(new THREE.AmbientLight(0xdbeafe, 0.78));
-    scene.add(new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.58));
+    scene.add(new THREE.AmbientLight(0xfafafa, 0.72));
+    scene.add(new THREE.HemisphereLight(0xfafafa, 0x18181b, 0.58));
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.08);
     keyLight.position.set(11, 16, 10);
     scene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.48);
+    const fillLight = new THREE.DirectionalLight(0xa1a1aa, 0.45);
     fillLight.position.set(-10, 7, -9);
     scene.add(fillLight);
 
-    const grid = new THREE.GridHelper(18, 18, 0x334155, 0x1e293b);
+    const grid = new THREE.GridHelper(18, 18, 0x1f2e28, 0x18181b);
     grid.position.y = -0.02;
     scene.add(grid);
 
@@ -857,29 +857,29 @@ export default function TabCoordinacionMEP({
       <div className="bento-card flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-800 border border-emerald-500/30">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
               <ScanSearch className="w-3 h-3" />
               {L(
                 "NAVISWORKS WORKFLOW • MEP INTEGRAL + APARATOS 3D",
                 "NAVISWORKS WORKFLOW • FULL MEP + 3D FIXTURES"
               )}
             </span>
-            <span className="text-[10px] font-mono text-slate-500">
+            <span className="text-[10px] font-medium text-zinc-500">
               RETIE · NTC 2050 · RETILAP · NTC 1500/RAS · ASHRAE 62.1/90.1 · NSR-10 J/K · NTC 2505
             </span>
             {isDemo && (
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200">
                 {L("Simulación Interactiva Libre", "Interactive Sandbox")}
               </span>
             )}
           </div>
-          <h2 className="text-base sm:text-lg font-bold text-slate-900 mt-1">
+          <h2 className="text-base sm:text-lg font-bold tracking-tight text-zinc-950 mt-1">
             {L(
               "Coordinación BIM MEP, Muebles Conectados y Cumplimiento Normativo",
               "MEP BIM Coordination, Connected Fixtures & Code Compliance"
             )}
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-zinc-500 mt-0.5">
             {L(
               "5 especialidades (HVAC, Hidrosanitaria, Eléctrica/RETILAP, Gas Natural y PCI) con muebles sanitarios, cocina, luminarias y equipos conectados en 3D + Clash Detective real.",
               "5 disciplines (HVAC, Plumbing, Electrical/RETILAP, Natural Gas & Fire PCI) with connected 3D fixtures, appliances & real-time AABB Clash Detective."
@@ -900,7 +900,7 @@ export default function TabCoordinacionMEP({
             type="button"
             onClick={handleResolveAll}
             disabled={stats.active === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 disabled:opacity-45 text-white transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 disabled:opacity-45 text-white transition-colors"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>{L("Auto-Coordinar Todo (0 Clashes)", "Auto-Coordinate All (0 Clashes)")}</span>
@@ -908,7 +908,7 @@ export default function TabCoordinacionMEP({
           <button
             type="button"
             onClick={handleResetPreBim}
-            className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-zinc-100 text-zinc-700 border border-zinc-200 transition-colors"
             title={L("Volver al estado inicial sin coordinar (Pre-BIM)", "Reset to Pre-BIM uncoordinated state")}
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -921,7 +921,7 @@ export default function TabCoordinacionMEP({
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
         <div className="bento-card">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
               {L("Interferencias Activas", "Active Clashes")}
             </span>
             {stats.active === 0 ? (
@@ -930,7 +930,7 @@ export default function TabCoordinacionMEP({
               <AlertOctagon className="w-4 h-4 text-rose-500" />
             )}
           </div>
-          <div className="flex items-baseline gap-2 mt-1">
+          <div className="flex items-baseline gap-2 mt-1.5">
             <span
               className={`text-2xl font-bold kpi-num ${
                 stats.active === 0 ? "text-emerald-600" : "text-rose-600"
@@ -938,59 +938,59 @@ export default function TabCoordinacionMEP({
             >
               {stats.active}
             </span>
-            <span className="text-xs font-medium text-slate-400">
+            <span className="text-xs font-medium text-zinc-400 tabular-nums">
               / {stats.total} {L("detectadas", "detected")}
             </span>
           </div>
-          <div className="mt-2 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+          <div className="mt-2 h-1.5 w-full rounded-full bg-zinc-100 overflow-hidden">
             <div
               className="h-full bg-emerald-500 transition-all duration-300"
               style={{ width: `${stats.pctCoordinated}%` }}
             />
           </div>
-          <div className="text-[11px] text-slate-500 mt-1 flex items-center justify-between">
+          <div className="text-[11px] text-zinc-500 mt-1 flex items-center justify-between tabular-nums">
             <span>
               {stats.active === 0
                 ? L("Modelo 100% libre de choques", "100% Clash-Free Model")
                 : `${stats.pctCoordinated}% ${L("coordinado", "coordinated")}`}
             </span>
-            <span className="font-mono text-[10px]">{lastScanAt}</span>
+            <span className="text-[10px]">{lastScanAt}</span>
           </div>
         </div>
 
         <div className="bento-card">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
               {L("Críticas (STR / GAS-RETIE)", "Critical (STR / GAS-RETIE)")}
             </span>
-            <Box className="w-4 h-4 text-slate-500" />
+            <Box className="w-4 h-4 text-zinc-500" />
           </div>
-          <div className="flex items-baseline gap-2 mt-1">
-            <span className="text-2xl font-bold kpi-num text-slate-900">{stats.criticalOpen}</span>
-            <span className="text-xs text-slate-500">NSR-10 · NTC 2505 · RETIE</span>
+          <div className="flex items-baseline gap-2 mt-1.5">
+            <span className="text-2xl font-bold kpi-num text-zinc-950">{stats.criticalOpen}</span>
+            <span className="text-xs text-zinc-500">NSR-10 · NTC 2505 · RETIE</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-2">
+          <p className="text-[11px] text-zinc-500 mt-2">
             {stats.maxPenMm > 0
               ? `${L("Penetración máxima activa:", "Max active penetration:")} `
               : L("Sin invasión a estructura ni gas-electricidad", "Zero structural or gas-electric conflicts")}
             {stats.maxPenMm > 0 && (
-              <span className="font-mono font-bold text-rose-600">{stats.maxPenMm} mm</span>
+              <span className="tabular-nums font-bold text-rose-600">{stats.maxPenMm} mm</span>
             )}
           </p>
         </div>
 
         <div className="bento-card">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
               {L("Conflictos MEP vs. MEP", "MEP vs. MEP Clashes")}
             </span>
-            <Zap className="w-4 h-4 text-amber-500" />
+            <Zap className="w-4 h-4 text-emerald-600" />
           </div>
-          <div className="flex items-baseline gap-2 mt-1">
-            <span className="text-2xl font-bold kpi-num text-slate-900">{stats.mepVsMepOpen}</span>
-            <span className="text-xs text-slate-500">HVAC · PLU · ELEC · GAS · PCI</span>
+          <div className="flex items-baseline gap-2 mt-1.5">
+            <span className="text-2xl font-bold kpi-num text-zinc-950">{stats.mepVsMepOpen}</span>
+            <span className="text-xs text-zinc-500">HVAC · PLU · ELEC · GAS · PCI</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-2">
+          <p className="text-[11px] text-zinc-500 mt-2">
             {L(
               `${PORTICO_2N_FIXTURES.length} grupos de muebles y equipos conectados en 3D.`,
               `${PORTICO_2N_FIXTURES.length} connected 3D fixture & appliance assemblies.`
@@ -1000,17 +1000,17 @@ export default function TabCoordinacionMEP({
 
         <div className="bento-card">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
               {L("Ahorro Retrabajos Evitados", "Avoided Rework Savings")}
             </span>
             <Wrench className="w-4 h-4 text-emerald-600" />
           </div>
-          <div className="text-2xl font-bold kpi-num text-emerald-600 mt-1">
+          <div className="text-2xl font-bold kpi-num text-emerald-600 mt-1.5">
             {formatMoney(stats.realizedSavings)}
           </div>
-          <p className="text-[11px] text-slate-500 mt-2">
+          <p className="text-[11px] text-zinc-500 mt-2">
             {L("Potencial total coordinado:", "Total coordination potential:")}{" "}
-            <span className="font-mono font-semibold text-slate-700">
+            <span className="tabular-nums font-semibold text-zinc-800">
               {formatMoney(stats.totalPotentialSavings)}
             </span>
           </p>
@@ -1022,9 +1022,9 @@ export default function TabCoordinacionMEP({
         {/* LEFT 7 COLS: 3D MODEL VIEWPORT + SELECTION TREE */}
         <div className="xl:col-span-7 bento-card p-3 sm:p-4 space-y-3">
           {/* Navisworks Selection Tree & 5-Discipline Toggles */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-zinc-200/80">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-0.5">
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mr-0.5">
                 <Layers className="w-3.5 h-3.5" />
                 {L("Árbol:", "Tree:")}
               </span>
@@ -1036,11 +1036,11 @@ export default function TabCoordinacionMEP({
                 }
                 className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
                   strMode === "hidden"
-                    ? "bg-slate-100 text-slate-400 border-slate-200"
-                    : "bg-[#181E24] text-white border-[#181E24]"
+                    ? "bg-zinc-100 text-zinc-400 border-zinc-200"
+                    : "bg-[#0A0A0A] text-white border-[#0A0A0A]"
                 }`}
               >
-                <span className="w-2 h-2 rounded-full bg-slate-400" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 <span>
                   STR:{" "}
                   {strMode === "xray"
@@ -1058,11 +1058,11 @@ export default function TabCoordinacionMEP({
                 }
                 className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
                   arqMode === "hidden"
-                    ? "bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100"
-                    : "bg-slate-700 text-white border-slate-700"
+                    ? "bg-zinc-50 text-zinc-500 border-zinc-200 hover:bg-zinc-100"
+                    : "bg-[#0A0A0A] text-white border-[#0A0A0A]"
                 }`}
               >
-                {arqMode === "hidden" ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                {arqMode === "hidden" ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3 text-emerald-400" />}
                 <span>
                   ARQ:{" "}
                   {arqMode === "hidden"
@@ -1079,31 +1079,31 @@ export default function TabCoordinacionMEP({
                     key: "HVAC",
                     label: "HVAC",
                     dot: "bg-cyan-400",
-                    activeCls: "bg-cyan-500/15 text-cyan-800 border-cyan-500/40",
+                    activeCls: "bg-white text-zinc-800 border-zinc-300",
                   },
                   {
                     key: "PLU",
                     label: L("Hidrosan.", "Plumb"),
                     dot: "bg-blue-500",
-                    activeCls: "bg-blue-500/15 text-blue-800 border-blue-500/40",
+                    activeCls: "bg-white text-zinc-800 border-zinc-300",
                   },
                   {
                     key: "ELEC",
                     label: L("Eléc./LED", "Elec/LED"),
                     dot: "bg-red-500",
-                    activeCls: "bg-rose-500/15 text-rose-800 border-rose-500/40",
+                    activeCls: "bg-white text-zinc-800 border-zinc-300",
                   },
                   {
                     key: "GAS",
                     label: "Gas",
                     dot: "bg-yellow-400",
-                    activeCls: "bg-yellow-400/20 text-amber-900 border-yellow-500/50",
+                    activeCls: "bg-white text-zinc-800 border-zinc-300",
                   },
                   {
                     key: "PCI",
                     label: "PCI",
                     dot: "bg-rose-600",
-                    activeCls: "bg-pink-500/15 text-rose-800 border-rose-500/40",
+                    activeCls: "bg-white text-zinc-800 border-zinc-300",
                   },
                 ] as const
               ).map((d) => {
@@ -1113,11 +1113,11 @@ export default function TabCoordinacionMEP({
                     key={d.key}
                     type="button"
                     onClick={() => setVisibleMep((prev) => ({ ...prev, [d.key]: !prev[d.key] }))}
-                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
-                      on ? d.activeCls : "bg-slate-50 text-slate-400 border-slate-200 line-through"
+                    className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+                      on ? d.activeCls : "bg-zinc-50 text-zinc-400 border-zinc-200 line-through"
                     }`}
                   >
-                    <span className={`w-2 h-2 rounded-full ${on ? d.dot : "bg-slate-300"}`} />
+                    <span className={`w-2 h-2 rounded-full ${on ? d.dot : "bg-zinc-300"}`} />
                     <span>{d.label}</span>
                   </button>
                 );
@@ -1128,8 +1128,8 @@ export default function TabCoordinacionMEP({
                 onClick={() => setShowFixtures((v) => !v)}
                 className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
                   showFixtures
-                    ? "bg-emerald-500/15 text-emerald-800 border-emerald-500/40"
-                    : "bg-slate-50 text-slate-400 border-slate-200 line-through"
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                    : "bg-zinc-50 text-zinc-400 border-zinc-200 line-through"
                 }`}
               >
                 <span>{L("Muebles 3D", "3D Fixtures")}</span>
@@ -1140,10 +1140,10 @@ export default function TabCoordinacionMEP({
               <button
                 type="button"
                 onClick={() => setShowClashMarkers((v) => !v)}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border ${
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
                   showClashMarkers
-                    ? "bg-rose-500/15 text-rose-700 border-rose-500/30"
-                    : "bg-slate-50 text-slate-500 border-slate-200"
+                    ? "bg-rose-50 text-rose-700 border-rose-200"
+                    : "bg-zinc-50 text-zinc-500 border-zinc-200"
                 }`}
               >
                 <Crosshair className="w-3 h-3" />
@@ -1152,10 +1152,10 @@ export default function TabCoordinacionMEP({
               <button
                 type="button"
                 onClick={() => setDimOthersOnFocus((v) => !v)}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border ${
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
                   dimOthersOnFocus
-                    ? "bg-emerald-500/15 text-emerald-800 border-emerald-500/35"
-                    : "bg-slate-50 text-slate-500 border-slate-200"
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                    : "bg-zinc-50 text-zinc-500 border-zinc-200"
                 }`}
                 title={L("Atenuar elementos no involucrados (estilo Navisworks Dim Other)", "Dim unrelated elements")}
               >
@@ -1166,8 +1166,8 @@ export default function TabCoordinacionMEP({
           </div>
 
           {/* 3D WebGL Canvas */}
-          <div className="relative rounded-xl overflow-hidden border border-[#242E38] bg-[#14191E]">
-            <div ref={containerRef} className="w-full h-[460px] sm:h-[520px] cursor-grab active:cursor-grabbing" />
+          <div className="relative rounded-xl overflow-hidden border border-white/25 bg-[#0A0A0A]">
+            <div ref={containerRef} className="w-full h-[460px] sm:h-[520px] cursor-grab active:cursor-grabbing touch-none" />
 
             {/* Top-left floating camera presets (including Bathrooms & Kitchen close-ups!) */}
             <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 max-w-[92%]">
@@ -1189,7 +1189,7 @@ export default function TabCoordinacionMEP({
                     setSelectedFixtureId(null);
                     flyCameraTo(preset.pos, preset.target);
                   }}
-                  className="px-2 py-1 rounded-md text-[10px] font-semibold bg-[#181E24]/85 hover:bg-[#232C35] text-slate-200 border border-emerald-400/20 backdrop-blur-sm transition-colors"
+                  className="px-2.5 py-1 rounded-md text-[10px] font-medium bg-[#0A0A0A]/85 hover:bg-emerald-500/20 hover:border-emerald-500/40 text-zinc-200 border border-white/15 backdrop-blur-md transition-colors"
                 >
                   {preset.label}
                 </button>
@@ -1197,7 +1197,7 @@ export default function TabCoordinacionMEP({
             </div>
 
             {/* Bottom HUD Legend inside 3D Viewport */}
-            <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#14191E]/90 border border-emerald-400/20 backdrop-blur-sm text-[10.5px] text-slate-300">
+            <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0A0A0A]/90 border border-white/10 backdrop-blur-md text-[10.5px] text-zinc-300">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1">
                   <span className="w-2.5 h-2.5 rounded-sm bg-rose-500" />
@@ -1233,7 +1233,7 @@ export default function TabCoordinacionMEP({
                 </span>
               </div>
               {selectedClash && (
-                <div className="font-mono text-[10px] text-amber-300">
+                <div className="tabular-nums font-medium text-[10px] text-emerald-400">
                   {selectedClash.id} · X:{selectedClash.point[0].toFixed(2)} Y:
                   {selectedClash.point[1].toFixed(2)} Z:{selectedClash.point[2].toFixed(2)} m
                 </div>
@@ -1244,13 +1244,13 @@ export default function TabCoordinacionMEP({
           {/* Navisworks / OpenBIM Interoperability Bar */}
           <div className="steel-subcard rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="text-xs font-bold text-slate-900">
+              <div className="text-xs font-semibold text-zinc-950">
                 {L(
                   "Interoperabilidad Navisworks Manage & OpenBIM (XML / CSV / BCF)",
                   "Navisworks Manage & OpenBIM Bridge (XML / CSV / BCF)"
                 )}
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-zinc-500">
                 {L(
                   "Exporta reportes compatibles con Navisworks Clash Detective o importa un .xml real exportado desde Navisworks.",
                   "Export Navisworks Clash Detective reports or upload a real .xml exported from Navisworks Manage."
@@ -1261,7 +1261,7 @@ export default function TabCoordinacionMEP({
               <button
                 type="button"
                 onClick={handleExportNavisworksXml}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white hover:bg-zinc-100 text-zinc-800 border border-zinc-200 transition-colors"
               >
                 <FileCode2 className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Navisworks .XML</span>
@@ -1269,7 +1269,7 @@ export default function TabCoordinacionMEP({
               <button
                 type="button"
                 onClick={handleExportCsv}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white hover:bg-zinc-100 text-zinc-800 border border-zinc-200 transition-colors"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Excel .CSV</span>
@@ -1277,7 +1277,7 @@ export default function TabCoordinacionMEP({
               <button
                 type="button"
                 onClick={handleExportBcf}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white hover:bg-zinc-100 text-zinc-800 border border-zinc-200 transition-colors"
               >
                 <Download className="w-3.5 h-3.5 text-emerald-600" />
                 <span>BCF .JSON</span>
@@ -1285,7 +1285,7 @@ export default function TabCoordinacionMEP({
               <button
                 type="button"
                 onClick={() => xmlInputRef.current?.click()}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#181E24] hover:bg-emerald-700 text-white transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#0A0A0A] hover:bg-emerald-600 text-white transition-colors"
               >
                 <Upload className="w-3.5 h-3.5" />
                 <span>{L("Importar .XML", "Import .XML")}</span>
@@ -1312,9 +1312,9 @@ export default function TabCoordinacionMEP({
 
         {/* RIGHT 5 COLS: CLASH DETECTIVE MATRIX + ENGINEERING INSPECTOR */}
         <div className="xl:col-span-5 bento-card p-3 sm:p-4 space-y-3">
-          <div className="space-y-2.5 pb-2.5 border-b border-slate-200/80">
+          <div className="space-y-2.5 pb-2.5 border-b border-zinc-200/80">
             <div className="flex items-center justify-between gap-2">
-              <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+              <div className="text-xs font-bold text-zinc-950 flex items-center gap-1.5">
                 <ScanSearch className="w-4 h-4 text-emerald-600" />
                 <span>
                   {L(
@@ -1324,15 +1324,15 @@ export default function TabCoordinacionMEP({
                 </span>
               </div>
               <div className="flex items-center gap-2 text-[11px]">
-                <span className="text-slate-500">{L("Tolerancia:", "Tolerance:")}</span>
-                <span className="font-mono font-bold text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">
+                <span className="text-zinc-500">{L("Tolerancia:", "Tolerance:")}</span>
+                <span className="tabular-nums font-semibold text-zinc-950 bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">
                   {toleranceMm} mm
                 </span>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="text-[10px] text-slate-500 shrink-0">0 mm (Hard)</span>
+              <span className="text-[10px] text-zinc-500 shrink-0 tabular-nums">0 mm (Hard)</span>
               <input
                 type="range"
                 min={0}
@@ -1340,9 +1340,9 @@ export default function TabCoordinacionMEP({
                 step={5}
                 value={toleranceMm}
                 onChange={(e) => setToleranceMm(Number(e.target.value))}
-                className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900"
+                className="w-full h-1.5 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
               />
-              <span className="text-[10px] text-slate-500 shrink-0">
+              <span className="text-[10px] text-zinc-500 shrink-0 tabular-nums">
                 {L("60 mm (Holgura)", "60 mm (Clear.)")}
               </span>
             </div>
@@ -1363,8 +1363,8 @@ export default function TabCoordinacionMEP({
                   onClick={() => setFilterMode(f.id)}
                   className={`px-2 py-1 rounded-md text-[11px] font-semibold transition-colors ${
                     filterMode === f.id
-                      ? "bg-[#181E24] text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-[#0A0A0A] text-white"
+                      : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"
                   }`}
                 >
                   {f.label}
@@ -1376,7 +1376,7 @@ export default function TabCoordinacionMEP({
           {/* Clash Results Scrollable List */}
           <div className="space-y-2 max-h-[280px] overflow-y-auto pr-1">
             {filteredClashes.length === 0 ? (
-              <div className="text-center py-8 text-xs text-slate-500">
+              <div className="text-center py-8 text-xs text-zinc-500">
                 {L("No hay interferencias en este filtro.", "No clashes match this filter.")}
               </div>
             ) : (
@@ -1389,20 +1389,20 @@ export default function TabCoordinacionMEP({
                     onClick={() => handleSelectClash(c)}
                     className={`w-full text-left rounded-xl p-2.5 border transition-all ${
                       selected
-                        ? "border-[#181E24] bg-[#181E24]/5 ring-1 ring-emerald-500/30"
-                        : "border-slate-200 hover:border-slate-300 bg-white"
+                        ? "border-[#0A0A0A] bg-zinc-50 ring-1 ring-emerald-500/30"
+                        : "border-zinc-200 hover:border-zinc-300 bg-white"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="font-mono text-[11px] font-bold text-slate-900">
+                        <span className="tabular-nums text-[11px] font-bold text-zinc-950">
                           {c.id}
                         </span>
                         {severityBadge(c.severity)}
                         {statusBadge(c.status)}
                       </div>
                       <span
-                        className={`font-mono text-[11px] font-bold shrink-0 ${
+                        className={`tabular-nums text-[11px] font-bold shrink-0 ${
                           c.penetrationMm > 0 ? "text-rose-600" : "text-emerald-600"
                         }`}
                       >
@@ -1410,16 +1410,16 @@ export default function TabCoordinacionMEP({
                       </span>
                     </div>
 
-                    <div className="text-xs font-semibold text-slate-900 mt-1 line-clamp-1">
+                    <div className="text-xs font-semibold text-zinc-900 mt-1 line-clamp-1">
                       {isEn ? c.titleEn : c.titleEs}
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 text-[10px] text-slate-500 mt-1">
+                    <div className="flex items-center justify-between gap-2 text-[10px] text-zinc-500 mt-1">
                       <span className="truncate">
-                        <strong className="text-slate-700">{c.elementAId}</strong> ({c.disciplineA}) ↔{" "}
-                        <strong className="text-slate-700">{c.elementBId}</strong> ({c.disciplineB})
+                        <strong className="text-zinc-700">{c.elementAId}</strong> ({c.disciplineA}) ↔{" "}
+                        <strong className="text-zinc-700">{c.elementBId}</strong> ({c.disciplineB})
                       </span>
-                      <span className="font-mono shrink-0">{c.gridRef}</span>
+                      <span className="tabular-nums shrink-0">{c.gridRef}</span>
                     </div>
                   </button>
                 );
@@ -1429,64 +1429,64 @@ export default function TabCoordinacionMEP({
 
           {/* Active Clash Engineering Resolution Card */}
           {selectedClash && (
-            <div className="steel-subcard rounded-xl p-3 space-y-2.5 border border-slate-200">
+            <div className="steel-subcard rounded-xl p-3 space-y-2.5 border border-zinc-200">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="font-mono text-xs font-bold text-slate-900">
+                    <span className="tabular-nums text-xs font-bold text-zinc-950">
                       {selectedClash.id}
                     </span>
-                    <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-700">
+                    <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-zinc-200/80 text-zinc-700">
                       {selectedClash.testSet} · {selectedClash.gridRef}
                     </span>
                   </div>
-                  <h3 className="text-xs font-bold text-slate-900 mt-1">
+                  <h3 className="text-xs font-bold text-zinc-950 mt-1">
                     {isEn ? selectedClash.titleEn : selectedClash.titleEs}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => focusOnClash(selectedClash)}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shrink-0"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-semibold bg-white hover:bg-zinc-100 text-zinc-700 border border-zinc-200 shrink-0"
                 >
-                  <Crosshair className="w-3 h-3" />
+                  <Crosshair className="w-3 h-3 text-emerald-600" />
                   <span>{L("Enfocar", "Focus")}</span>
                 </button>
               </div>
 
               <div className="grid grid-cols-2 gap-2 text-[11px]">
-                <div className="bg-white rounded-lg p-2 border border-slate-200/80">
+                <div className="bg-white rounded-lg p-2 border border-zinc-200">
                   <div className="text-[9.5px] font-bold uppercase text-rose-600">
                     {L("Elemento A", "Item A")} · {selectedClash.disciplineA}
                   </div>
-                  <div className="font-semibold text-slate-800 mt-0.5 leading-snug">
+                  <div className="font-semibold text-zinc-800 mt-0.5 leading-snug">
                     {isEn ? selectedClash.elementANameEn : selectedClash.elementANameEs}
                   </div>
                 </div>
-                <div className="bg-white rounded-lg p-2 border border-slate-200/80">
+                <div className="bg-white rounded-lg p-2 border border-zinc-200">
                   <div className="text-[9.5px] font-bold uppercase text-emerald-600">
                     {L("Elemento B", "Item B")} · {selectedClash.disciplineB}
                   </div>
-                  <div className="font-semibold text-slate-800 mt-0.5 leading-snug">
+                  <div className="font-semibold text-zinc-800 mt-0.5 leading-snug">
                     {isEn ? selectedClash.elementBNameEn : selectedClash.elementBNameEs}
                   </div>
                 </div>
               </div>
 
               <div className="space-y-1 text-[11px] leading-relaxed">
-                <p className="text-slate-600">
-                  <strong className="text-slate-800">{L("Diagnóstico:", "Diagnosis:")}</strong>{" "}
+                <p className="text-zinc-600">
+                  <strong className="text-zinc-900">{L("Diagnóstico:", "Diagnosis:")}</strong>{" "}
                   {isEn ? selectedClash.causeEn : selectedClash.causeEs}
                 </p>
-                <p className="text-emerald-800 bg-emerald-50/90 border border-emerald-200/80 rounded-lg px-2.5 py-1.5">
+                <p className="text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5">
                   <strong>{L("Solución BIM 3D:", "3D BIM Fix:")}</strong>{" "}
                   {isEn ? selectedClash.solutionEn : selectedClash.solutionEs}
                 </p>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500 pt-0.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-zinc-500 pt-0.5">
                   <span>
                     <strong>{L("Norma:", "Code:")}</strong> {selectedClash.normRef}
                   </span>
-                  <span className="font-mono font-bold text-emerald-700">
+                  <span className="tabular-nums font-bold text-emerald-700">
                     {L("Ahorro:", "Savings:")} {formatMoney(selectedClash.reworkSavingsCop)}
                   </span>
                 </div>
@@ -1498,8 +1498,8 @@ export default function TabCoordinacionMEP({
                   onClick={() => handleToggleResolve(selectedClash.id)}
                   className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
                     selectedClash.status === "resolved"
-                      ? "bg-slate-200 hover:bg-slate-300 text-slate-800"
-                      : "bg-emerald-600 hover:bg-emerald-700 text-white"
+                      ? "bg-zinc-200 hover:bg-zinc-300 text-zinc-800"
+                      : "bg-emerald-600 hover:bg-emerald-500 text-white"
                   }`}
                 >
                   {selectedClash.status === "resolved" ? (
@@ -1521,7 +1521,7 @@ export default function TabCoordinacionMEP({
                   <button
                     type="button"
                     onClick={() => handleToggleReview(selectedClash.id)}
-                    className="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 transition-colors"
                   >
                     <span>
                       {selectedClash.status === "review"
@@ -1538,9 +1538,9 @@ export default function TabCoordinacionMEP({
 
       {/* REGULATORY COMPLIANCE MATRIX & CONNECTED 3D FIXTURES CATALOG */}
       <div className="bento-card space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-zinc-200/80">
           <div>
-            <div className="flex items-center gap-1.5 text-sm font-bold text-slate-900">
+            <div className="flex items-center gap-1.5 text-sm font-bold text-zinc-950">
               <BookCheck className="w-4 h-4 text-emerald-600" />
               <span>
                 {L(
@@ -1549,7 +1549,7 @@ export default function TabCoordinacionMEP({
                 )}
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-zinc-500 mt-0.5">
               {L(
                 "Haz clic en cualquier normativa o aparato sanitario/eléctrico/gas/PCI para enfocar la cámara 3D directo a su conexión.",
                 "Click any regulatory card or connected fixture to fly the 3D camera straight to its pipe/conduit connection."
@@ -1557,14 +1557,14 @@ export default function TabCoordinacionMEP({
             </p>
           </div>
 
-          <div className="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-semibold shrink-0">
+          <div className="inline-flex rounded-lg bg-zinc-100 p-0.5 border border-zinc-200 text-xs font-semibold shrink-0">
             <button
               type="button"
               onClick={() => setCatalogView("standards")}
               className={`px-3 py-1.5 rounded-md transition-colors ${
                 catalogView === "standards"
-                  ? "bg-slate-900 text-white"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#0A0A0A] text-white"
+                  : "text-zinc-600 hover:text-zinc-950"
               }`}
             >
               {L("Normativa Aplicada (6)", "Applied Codes (6)")}
@@ -1574,8 +1574,8 @@ export default function TabCoordinacionMEP({
               onClick={() => setCatalogView("fixtures")}
               className={`px-3 py-1.5 rounded-md transition-colors ${
                 catalogView === "fixtures"
-                  ? "bg-slate-900 text-white"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#0A0A0A] text-white"
+                  : "text-zinc-600 hover:text-zinc-950"
               }`}
             >
               {L(
@@ -1666,8 +1666,8 @@ export default function TabCoordinacionMEP({
                   onClick={() => setFixtureDisciplineFilter(f.id)}
                   className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors ${
                     fixtureDisciplineFilter === f.id
-                      ? "bg-[#181E24] text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-[#0A0A0A] text-white"
+                      : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"
                   }`}
                 >
                   {f.label}
@@ -1709,7 +1709,7 @@ export default function TabCoordinacionMEP({
                           {isEn ? fix.connectedToEn : fix.connectedToEs}
                         </td>
                         <td className="py-2 pr-3 whitespace-nowrap">
-                          <span className="inline-flex px-2 py-0.5 rounded text-[10px] font-bold bg-[#181E24] text-emerald-300">
+                          <span className="inline-flex px-2 py-0.5 rounded text-[10px] font-semibold bg-[#0A0A0A] text-emerald-400">
                             {fix.normCode}
                           </span>
                         </td>
