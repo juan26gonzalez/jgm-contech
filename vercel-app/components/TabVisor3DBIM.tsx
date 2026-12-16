@@ -463,7 +463,7 @@ export default function TabVisor3DBIM({
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x14191e);
+    scene.background = new THREE.Color(0x0a0a0a);
 
     const width = container.clientWidth || 720;
     const height = container.clientHeight || 480;
@@ -481,16 +481,16 @@ export default function TabVisor3DBIM({
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
 
-    const hemi = new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 1.05);
+    const hemi = new THREE.HemisphereLight(0xfafafa, 0x18181b, 1.05);
     scene.add(hemi);
     const dir1 = new THREE.DirectionalLight(0xffffff, 1.15);
     dir1.position.set(18, 28, 16);
     scene.add(dir1);
-    const dir2 = new THREE.DirectionalLight(0x94a3b8, 0.55);
+    const dir2 = new THREE.DirectionalLight(0xa1a1aa, 0.55);
     dir2.position.set(-16, 12, -14);
     scene.add(dir2);
 
-    const grid = new THREE.GridHelper(36, 36, 0x334155, 0x1e293b);
+    const grid = new THREE.GridHelper(36, 36, 0x1f2e28, 0x18181b);
     scene.add(grid);
 
     const modelGroup = new THREE.Group();
@@ -944,15 +944,15 @@ export default function TabVisor3DBIM({
       {/* Header & IFC Controls */}
       <div className="bento-card flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-            <Box className="w-4 h-4 text-slate-800 shrink-0" />
+          <h2 className="text-base font-bold tracking-tight text-zinc-950 flex items-center gap-2">
+            <Box className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>
               {isEn
                 ? "Reactive 3D BIM Digital Twin (.IFC OpenBIM / Revit)"
                 : "Visor 3D BIM Reactivo (.IFC Autodesk Revit)"}
             </span>
           </h2>
-          <p className="text-xs text-slate-600 mt-0.5">
+          <p className="text-xs text-zinc-500 mt-0.5">
             {isEn ? (
               <>
                 The 3D twin updates live from <b>Cloud Field Logs</b>, highlights <b>5D BOQ</b> items, and projects your <b>Cashflow Simulator</b> directly onto building zones.
@@ -967,8 +967,8 @@ export default function TabVisor3DBIM({
 
         <div className="flex flex-wrap items-center gap-2">
           {parsedModel && (
-            <span className="px-2.5 py-1.5 rounded-lg bg-slate-200/80 border border-slate-300 text-[11px] font-bold text-slate-800 inline-flex items-center gap-1.5">
-              <Package className="w-3.5 h-3.5 text-slate-600" />
+            <span className="px-2.5 py-1.5 rounded-lg bg-zinc-100 border border-zinc-200 text-[11px] font-semibold text-zinc-700 tabular-nums inline-flex items-center gap-1.5">
+              <Package className="w-3.5 h-3.5 text-zinc-500" />
               <span>
                 {parsedModel.filename} ({(parsedModel.sizeBytes / 1024).toFixed(0)} KB •{" "}
                 {parsedModel.elements.length} {isEn ? "elem." : "elem."})
@@ -979,13 +979,13 @@ export default function TabVisor3DBIM({
           <button
             type="button"
             onClick={() => onNavigateTab("coordinacion_mep")}
-            className="px-3.5 py-2 rounded-xl text-xs font-extrabold border border-emerald-500/35 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-800 inline-flex items-center gap-1.5 transition-colors"
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-500/30 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 inline-flex items-center gap-1.5 transition-colors"
           >
             <ScanSearch className="w-3.5 h-3.5 text-emerald-600" />
             <span>{isEn ? "MEP & Clash (Navisworks)" : "MEP & Clash (Navisworks)"}</span>
           </button>
 
-          <label className="cursor-pointer steel-btn-primary px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+          <label className="cursor-pointer steel-btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5">
             {loadingIfc ? (
               <>
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1014,7 +1014,7 @@ export default function TabVisor3DBIM({
             <button
               type="button"
               onClick={handleClearIfcModel}
-              className="px-3 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white hover:bg-rose-50 hover:text-rose-700 text-slate-700 inline-flex items-center gap-1.5"
+              className="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-zinc-200 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-zinc-600 inline-flex items-center gap-1.5 transition-colors"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>{isEn ? "Remove" : "Quitar"}</span>
@@ -1025,16 +1025,16 @@ export default function TabVisor3DBIM({
 
       {/* Live Field Log Banner */}
       {latestBitacoraEntry && (
-        <div className="steel-panel-dark rounded-2xl px-4 py-2.5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="steel-panel-dark rounded-xl px-4 py-2.5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="text-xs flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-400/30">
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 font-semibold border border-emerald-500/30">
               <Radio className="w-3 h-3" />
               <span>{isEn ? "Latest Field Progress" : "Último Avance en Vivo"}</span>
             </span>
-            <span className="font-semibold text-slate-100">
+            <span className="font-medium text-zinc-100">
               {formatLocalizedActivityTag(latestBitacoraEntry.actividad, lang)}
             </span>
-            <span className="font-mono text-emerald-300">
+            <span className="tabular-nums font-semibold text-emerald-400">
               ({formatQty(latestBitacoraEntry.cantidad, latestBitacoraEntry.unidad || "m²", 1)}{" "}
               {unitLabel(latestBitacoraEntry.unidad || "m²")})
             </span>
@@ -1044,7 +1044,7 @@ export default function TabVisor3DBIM({
               type="button"
               onClick={handleIluminarUltimoAvance}
               disabled={!parsedModel}
-              className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold disabled:opacity-40 transition inline-flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-semibold disabled:opacity-40 transition inline-flex items-center gap-1.5"
             >
               <Zap className="w-3.5 h-3.5" />
               <span>{isEn ? "Highlight in 3D" : "Iluminar en 3D"}</span>
@@ -1053,7 +1053,7 @@ export default function TabVisor3DBIM({
               href={BITACORA_APP_URL}
               target="_blank"
               rel="noreferrer"
-              className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition inline-flex items-center gap-1"
+              className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-zinc-100 text-xs font-semibold transition inline-flex items-center gap-1"
             >
               <span>{isEn ? "Field App" : "Abrir Bitácora"}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1075,7 +1075,7 @@ export default function TabVisor3DBIM({
         <div className="xl:col-span-8 space-y-3">
           {/* Minimalist 2-band Toolbar */}
           <div className="bento-card !p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="inline-flex flex-wrap items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200/80">
+            <div className="inline-flex flex-wrap items-center gap-1 bg-zinc-100 p-0.5 rounded-lg border border-zinc-200">
               {[
                 {
                   key: "semaforo" as const,
@@ -1110,8 +1110,8 @@ export default function TabVisor3DBIM({
                   }}
                   className={`px-2.5 py-1 rounded-md font-semibold transition inline-flex items-center gap-1.5 text-[11px] ${
                     viewerMode === m.key
-                      ? "bg-[#181E24] text-white shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "bg-[#0A0A0A] text-white shadow-sm"
+                      : "text-zinc-600 hover:text-zinc-950"
                   }`}
                 >
                   {m.icon}
@@ -1127,7 +1127,7 @@ export default function TabVisor3DBIM({
                   type="button"
                   disabled={!parsedModel}
                   onClick={() => setCameraPreset(preset)}
-                  className="px-2 py-1 rounded-md border border-slate-200 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-600 disabled:opacity-40"
+                  className="px-2 py-1 rounded-md border border-zinc-200 bg-white hover:bg-zinc-100 text-[11px] font-semibold text-zinc-600 disabled:opacity-40 transition-colors"
                 >
                   {preset === "iso"
                     ? "Iso"
@@ -1145,13 +1145,13 @@ export default function TabVisor3DBIM({
                 </button>
               ))}
 
-              <label className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-slate-200 bg-white text-[11px] font-semibold text-slate-600 cursor-pointer">
+              <label className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-zinc-200 bg-white text-[11px] font-semibold text-zinc-600 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={clipEnabled}
                   disabled={!parsedModel}
                   onChange={(e) => setClipEnabled(e.target.checked)}
-                  className="accent-slate-900"
+                  className="accent-emerald-600"
                 />
                 {isEn ? "Section Z" : "Corte Z"}
               </label>
@@ -1165,14 +1165,14 @@ export default function TabVisor3DBIM({
                     step={0.05}
                     value={clipHeight}
                     onChange={(e) => setClipHeight(Number(e.target.value))}
-                    className="w-20 accent-slate-900"
+                    className="w-20 accent-emerald-600"
                     title={
                       isEn
                         ? `Section elevation: ${clipDisplayLabel}`
                         : `Altura de corte: ${clipDisplayLabel}`
                     }
                   />
-                  <span className="font-mono text-[10px] font-semibold text-slate-500">
+                  <span className="tabular-nums text-[10px] font-semibold text-zinc-500">
                     {clipDisplayLabel}
                   </span>
                 </div>
@@ -1181,15 +1181,15 @@ export default function TabVisor3DBIM({
 
             {/* Structural Steel / X-Ray Toolbar Row */}
             {rebarSummary.hasRebar && (
-              <div className="w-full pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div className="w-full pt-2 border-t border-zinc-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => setShowRebar((v) => !v)}
                     className={`px-2.5 py-1 rounded-md font-semibold transition inline-flex items-center gap-1.5 border ${
                       showRebar
-                        ? "bg-[#181E24] text-white border-[#181E24]"
-                        : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                        ? "bg-[#0A0A0A] text-white border-[#0A0A0A]"
+                        : "bg-white text-zinc-600 border-zinc-200 hover:bg-zinc-50"
                     }`}
                   >
                     <Layers className="w-3.5 h-3.5 text-emerald-400" />
@@ -1200,7 +1200,7 @@ export default function TabVisor3DBIM({
                     </span>
                   </button>
 
-                  <div className="inline-flex rounded-md bg-slate-100 p-0.5 border border-slate-200/80">
+                  <div className="inline-flex rounded-md bg-zinc-100 p-0.5 border border-zinc-200">
                     {(
                       [
                         {
@@ -1223,11 +1223,11 @@ export default function TabVisor3DBIM({
                         onClick={() => setXrayMode(opt.key)}
                         className={`px-2 py-0.5 rounded font-semibold transition inline-flex items-center gap-1 ${
                           xrayMode === opt.key
-                            ? "bg-white text-slate-900 shadow-sm"
-                            : "text-slate-500 hover:text-slate-900"
+                            ? "bg-white text-zinc-950 shadow-sm"
+                            : "text-zinc-500 hover:text-zinc-950"
                         }`}
                       >
-                        {opt.key === "xray" && <Eye className="w-3 h-3" />}
+                        {opt.key === "xray" && <Eye className="w-3 h-3 text-emerald-600" />}
                         <span>{opt.label}</span>
                       </button>
                     ))}
@@ -1239,7 +1239,7 @@ export default function TabVisor3DBIM({
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>NSR-10 Tít. C + ACI 318-19</span>
                   </span>
-                  <span className="font-mono font-semibold text-slate-600 px-2 py-0.5 rounded bg-slate-100 border border-slate-200">
+                  <span className="tabular-nums font-semibold text-zinc-700 px-2 py-0.5 rounded-md bg-zinc-100 border border-zinc-200">
                     {unitSystem === "imperial"
                       ? `${Math.round(rebarSummary.totalKg * 2.20462).toLocaleString()} lb (${rebarSummary.totalKg.toFixed(0)} kg)`
                       : `${rebarSummary.totalKg.toFixed(0)} kg (${Math.round(
@@ -1266,31 +1266,31 @@ export default function TabVisor3DBIM({
                 handleLoadIfcFile(file);
               }
             }}
-            className={`relative rounded-2xl overflow-hidden border transition-all h-[500px] ${
-              isDragOver ? "border-emerald-400 ring-4 ring-emerald-400/30" : "border-slate-700/70"
+            className={`relative rounded-2xl overflow-hidden border bg-[#0A0A0A] transition-all h-[500px] ${
+              isDragOver ? "border-emerald-400 ring-4 ring-emerald-400/25" : "border-white/25"
             }`}
           >
             <div ref={containerRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
             {/* Empty Overlay */}
             {!parsedModel && !loadingIfc && (
-              <div className="absolute inset-0 bg-[#14191E]/95 backdrop-blur-sm flex items-center justify-center p-6 text-center">
+              <div className="absolute inset-0 bg-[#0A0A0A]/95 backdrop-blur-sm flex items-center justify-center p-6 text-center">
                 <div className="max-w-lg space-y-4">
-                  <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1E262E] border border-emerald-400/25 text-emerald-400">
+                  <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#111113] border border-emerald-500/25 text-emerald-400">
                     <Box className="w-7 h-7" />
                   </div>
-                  <h3 className="text-lg font-extrabold text-white">
+                  <h3 className="text-lg font-bold tracking-tight text-white">
                     {isEn
                       ? `Drag & drop your .IFC model for ${proyecto.nombre}`
                       : `Arrastra aquí tu modelo .IFC de ${proyecto.nombre}`}
                   </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-zinc-400 leading-relaxed">
                     {isEn
                       ? "Your IFC file runs 100% locally in your browser and stays cached in IndexedDB for instant reopening."
                       : "Tu modelo se procesará 100% en tu navegador y quedará guardado en caché local (IndexedDB) para abrir instantáneamente."}
                   </p>
-                  <div className="rounded-xl bg-[#1B222A]/95 border border-emerald-400/20 p-3 text-left text-[11px] text-slate-300 space-y-1">
-                    <div className="font-bold text-emerald-300 flex items-center gap-1.5">
+                  <div className="rounded-xl bg-[#111113] border border-white/10 p-3 text-left text-[11px] text-zinc-300 space-y-1">
+                    <div className="font-semibold text-emerald-400 flex items-center gap-1.5">
                       <Lightbulb className="w-3.5 h-3.5 shrink-0" />
                       <span>
                         {isEn
@@ -1309,7 +1309,7 @@ export default function TabVisor3DBIM({
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center justify-center gap-2.5">
-                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-5 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg transition">
+                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-5 py-2.5 text-xs font-bold text-zinc-950 shadow-lg transition">
                       <FolderOpen className="w-4 h-4" />
                       <span>{isEn ? "Select .IFC File" : "Seleccionar Archivo .IFC"}</span>
                       <input
@@ -1326,9 +1326,9 @@ export default function TabVisor3DBIM({
                     <button
                       type="button"
                       onClick={handleLoadShowcaseModel}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500 px-4 py-2.5 text-xs font-extrabold text-white shadow-lg transition"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#18181B] hover:bg-zinc-800 border border-white/15 px-4 py-2.5 text-xs font-semibold text-white transition"
                     >
-                      <Building2 className="w-4 h-4" />
+                      <Building2 className="w-4 h-4 text-emerald-400" />
                       <span>
                         {isEn
                           ? "Load OpenBIM 3D Demo Twin"
@@ -1343,37 +1343,37 @@ export default function TabVisor3DBIM({
             {/* Floating Legend */}
             {parsedModel && (
               <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2 rounded-xl bg-[#14191E]/90 backdrop-blur px-3 py-1.5 text-[10px] font-bold text-slate-200 border border-emerald-400/20">
+                <div className="flex flex-wrap items-center gap-2 rounded-xl bg-[#0A0A0A]/90 backdrop-blur-md px-3 py-1.5 text-[10px] font-medium text-zinc-200 border border-white/10 tabular-nums">
                   <span className="inline-flex items-center gap-1">
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
                     {isEn ? "100% Built" : "100% Ejec."} ({statsSemaforo.done})
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+                    <span className="h-2 w-2 rounded-full bg-amber-400" />
                     {isEn ? "In Progress" : "En Curso"} ({statsSemaforo.partial})
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                    <span className="h-2 w-2 rounded-full bg-zinc-400" />
                     {isEn ? "Pending" : "Pendiente"} ({statsSemaforo.pending})
                   </span>
                   {rebarSummary.hasRebar && showRebar && (
                     <>
-                      <span className="text-slate-600">|</span>
+                      <span className="text-zinc-600">|</span>
                       <span className="inline-flex items-center gap-1">
-                        <span className="h-2.5 w-2.5 rounded-full bg-orange-500" />
+                        <span className="h-2 w-2 rounded-full bg-orange-500" />
                         {isEn ? "Main Bars #4/#5" : "Acero Long. #4/#5"}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+                        <span className="h-2 w-2 rounded-full bg-yellow-400" />
                         {isEn ? "Seismic Lo (135°)" : "Confinam. Lo (135°)"}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <span className="h-2.5 w-2.5 rounded-full bg-sky-400" />
+                        <span className="h-2 w-2 rounded-full bg-sky-400" />
                         {isEn ? "Ties/Dowels/Mesh #3" : "Estribos/Arranques/Malla"}
                       </span>
                     </>
                   )}
-                  <span className="text-slate-400">
+                  <span className="text-zinc-400">
                     {isEn
                       ? "• Drag: orbit | Wheel: zoom | Click rebar/element"
                       : "• Arrastra: rotar | Rueda: zoom | Clic: inspeccionar"}
@@ -1387,7 +1387,7 @@ export default function TabVisor3DBIM({
           {rebarSummary.hasRebar && (
             <div className="bento-card !p-3 space-y-2 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
+                <div className="font-semibold text-zinc-950 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>
                     {isEn
@@ -1395,7 +1395,7 @@ export default function TabVisor3DBIM({
                       : "Despiece Acero Estructural — Norma Dual Colombia (NSR-10 / NTC 2289) & EE.UU. (ACI 318-19 / ASTM A706)"}
                   </span>
                 </div>
-                <span className="font-mono text-[11px] font-bold text-slate-600">
+                <span className="tabular-nums text-[11px] font-semibold text-zinc-500">
                   fy = 420 MPa (60,000 PSI) • {isEn ? "Hooks 135°/90°" : "Ganchos 135°/90°"}
                 </span>
               </div>
@@ -1452,10 +1452,10 @@ export default function TabVisor3DBIM({
                       key={chip.q}
                       type="button"
                       onClick={() => setSearchQuery(isActiveFilter ? "" : chip.q)}
-                      className={`px-2 py-1 rounded-lg border font-bold transition ${
+                      className={`px-2 py-1 rounded-lg border font-medium tabular-nums transition ${
                         isActiveFilter
-                          ? "bg-orange-600 text-white border-orange-500"
-                          : "steel-subcard text-slate-700 hover:bg-white"
+                          ? "bg-[#0A0A0A] text-emerald-400 border-[#0A0A0A]"
+                          : "steel-subcard text-zinc-700 hover:bg-white hover:border-zinc-300"
                       }`}
                     >
                       {chip.label}
@@ -1466,7 +1466,7 @@ export default function TabVisor3DBIM({
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    className="px-2 py-1 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold hover:bg-slate-100"
+                    className="px-2 py-1 rounded-lg border border-zinc-200 bg-white text-zinc-700 font-semibold hover:bg-zinc-100"
                   >
                     {isEn ? "Show All" : "Ver Todo"}
                   </button>
@@ -1478,12 +1478,12 @@ export default function TabVisor3DBIM({
 
         {/* REACTIVE SIDE INSPECTOR */}
         <div className="xl:col-span-4 bento-card !p-4 flex flex-col gap-3 max-h-[675px]">
-          <div className="grid grid-cols-3 gap-1 bg-slate-200/70 p-1 rounded-xl text-[11px] font-bold">
+          <div className="grid grid-cols-3 gap-1 bg-zinc-100 p-1 rounded-xl border border-zinc-200 text-[11px] font-semibold">
             <button
               type="button"
               onClick={() => setInspectorTab("actividades")}
               className={`py-1.5 rounded-lg transition inline-flex items-center justify-center gap-1 ${
-                inspectorTab === "actividades" ? "steel-btn-primary text-white" : "text-slate-700"
+                inspectorTab === "actividades" ? "bg-[#0A0A0A] text-white shadow-sm" : "text-zinc-600 hover:text-zinc-950"
               }`}
             >
               <DollarSign className="w-3.5 h-3.5" />
@@ -1493,7 +1493,7 @@ export default function TabVisor3DBIM({
               type="button"
               onClick={() => setInspectorTab("habitaciones")}
               className={`py-1.5 rounded-lg transition inline-flex items-center justify-center gap-1 ${
-                inspectorTab === "habitaciones" ? "steel-btn-primary text-white" : "text-slate-700"
+                inspectorTab === "habitaciones" ? "bg-[#0A0A0A] text-white shadow-sm" : "text-zinc-600 hover:text-zinc-950"
               }`}
             >
               <Home className="w-3.5 h-3.5" />
@@ -1503,7 +1503,7 @@ export default function TabVisor3DBIM({
               type="button"
               onClick={() => setInspectorTab("elemento")}
               className={`py-1.5 rounded-lg transition inline-flex items-center justify-center gap-1 ${
-                inspectorTab === "elemento" ? "steel-btn-primary text-white" : "text-slate-700"
+                inspectorTab === "elemento" ? "bg-[#0A0A0A] text-white shadow-sm" : "text-zinc-600 hover:text-zinc-950"
               }`}
             >
               <Search className="w-3.5 h-3.5" />
@@ -1512,7 +1512,7 @@ export default function TabVisor3DBIM({
           </div>
 
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" />
+            <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-2" />
             <input
               type="text"
               value={searchQuery}
@@ -1522,7 +1522,7 @@ export default function TabVisor3DBIM({
                   ? "Filter in 3D (e.g. Slab, Wall, Roof)..."
                   : "Filtrar en 3D (ej. Porcelanato, Principal, Muro)..."
               }
-              className="w-full rounded-lg border border-slate-300 bg-white pl-8 pr-2.5 py-1.5 text-xs text-slate-900"
+              className="w-full rounded-lg border border-zinc-200 bg-white pl-8 pr-2.5 py-1.5 text-xs text-zinc-900 focus:outline-none focus:border-emerald-500"
             />
           </div>
 
@@ -1538,28 +1538,29 @@ export default function TabVisor3DBIM({
                     onClick={() => handleSelectBudgetActivity(row.Item)}
                     className={`w-full text-left rounded-xl p-2.5 border transition text-xs ${
                       active
-                        ? "bg-[#181E24] text-white border-[#181E24] shadow-md"
-                        : "steel-subcard hover:bg-white text-slate-800"
+                        ? "bg-[#0A0A0A] text-white border-[#0A0A0A] shadow-sm"
+                        : "steel-subcard hover:bg-white hover:border-zinc-300 text-zinc-800"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="font-extrabold leading-snug">
-                        {row.Item}. {localizeActivity(row.Actividad, lang)}
+                      <span className="font-semibold leading-snug">
+                        <span className={`tabular-nums mr-1 ${active ? "text-emerald-400" : "text-zinc-500"}`}>{row.Item}.</span>
+                        {localizeActivity(row.Actividad, lang)}
                       </span>
                       <span
-                        className={`px-1.5 py-0.5 rounded font-mono text-[10px] shrink-0 ${
-                          active ? "bg-emerald-500 text-slate-950 font-extrabold" : "bg-slate-200 text-slate-700"
+                        className={`px-1.5 py-0.5 rounded-md tabular-nums text-[10px] shrink-0 font-semibold ${
+                          active ? "bg-emerald-500 text-zinc-950" : "bg-zinc-200/80 text-zinc-700"
                         }`}
                       >
                         {count3d} 3D
                       </span>
                     </div>
-                    <div className="mt-1.5 flex items-center justify-between text-[11px] opacity-90">
-                      <span className="font-mono">
+                    <div className="mt-1.5 flex items-center justify-between text-[11px] opacity-90 tabular-nums">
+                      <span className={active ? "text-zinc-300" : "text-zinc-500"}>
                         {formatQty(row.Cantidad_Ejecutada, row.Unidad, 1)} /{" "}
                         {formatQty(row.Cantidad_Contratada, row.Unidad, 1)} {unitLabel(row.Unidad)}
                       </span>
-                      <span className="font-bold">{row["Avance_%"].toFixed(1)}%</span>
+                      <span className={`font-semibold ${active ? "text-emerald-400" : "text-zinc-900"}`}>{row["Avance_%"].toFixed(1)}%</span>
                     </div>
                   </button>
                 );
@@ -1569,8 +1570,8 @@ export default function TabVisor3DBIM({
               <>
                 <div className="steel-subcard rounded-xl p-2.5 space-y-2">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-bold text-slate-700 inline-flex items-center gap-1.5">
-                      <Wallet className="w-3.5 h-3.5 text-emerald-700" />
+                    <span className="font-semibold text-zinc-700 inline-flex items-center gap-1.5">
+                      <Wallet className="w-3.5 h-3.5 text-emerald-600" />
                       <span>
                         {isEn ? `Cash today (${currency}):` : `Caja hoy (${currency}):`}
                       </span>
@@ -1584,14 +1585,14 @@ export default function TabVisor3DBIM({
                         const val = Math.max(0, Number(e.target.value) || 0);
                         setCashBudget(fxRate > 0 ? val * fxRate : val);
                       }}
-                      className="w-32 rounded border border-slate-300 bg-white px-2 py-1 text-right font-mono font-bold text-slate-900"
+                      className="w-32 rounded-lg border border-zinc-200 bg-white px-2 py-1 text-right tabular-nums font-semibold text-zinc-950"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={handleAutoSugerirCaja3D}
                     disabled={groupedRooms.length === 0}
-                    className="w-full steel-btn-primary py-1.5 rounded-lg text-xs font-extrabold disabled:opacity-40 inline-flex items-center justify-center gap-1.5"
+                    className="w-full steel-btn-primary py-1.5 rounded-lg text-xs font-semibold disabled:opacity-40 inline-flex items-center justify-center gap-1.5"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>
@@ -1603,12 +1604,12 @@ export default function TabVisor3DBIM({
                 </div>
 
                 {groupedRooms.length === 0 ? (
-                  <div className="text-center py-6 text-xs text-slate-500">
+                  <div className="text-center py-6 text-xs text-zinc-500">
                     {isEn ? "No zones configured yet. Import them in " : "Este proyecto aún no tiene habitaciones configuradas. Puedes importarlas en "}
                     <button
                       type="button"
                       onClick={() => onNavigateTab("habitaciones")}
-                      className="font-bold text-slate-800 underline"
+                      className="font-semibold text-emerald-700 underline"
                     >
                       {isEn ? "Zones & Cashflow" : "Habitaciones & Caja"}
                     </button>
@@ -1624,20 +1625,20 @@ export default function TabVisor3DBIM({
                         onClick={() => handleSelectRoom(grp.room)}
                         className={`w-full text-left rounded-xl p-2.5 border transition text-xs ${
                           active
-                            ? "bg-[#181E24] text-white border-[#181E24] shadow-md"
-                            : "steel-subcard hover:bg-white text-slate-800"
+                            ? "bg-[#0A0A0A] text-white border-[#0A0A0A] shadow-sm"
+                            : "steel-subcard hover:bg-white hover:border-zinc-300 text-zinc-800"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-extrabold inline-flex items-center gap-1.5">
-                            <DoorOpen className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                          <span className="font-semibold inline-flex items-center gap-1.5">
+                            <DoorOpen className={`w-3.5 h-3.5 shrink-0 ${active ? "text-emerald-400" : "text-zinc-500"}`} />
                             <span>{localizeRoomName(grp.room, lang)}</span>
                           </span>
-                          <span className="font-mono font-bold">
+                          <span className={`tabular-nums font-semibold ${active ? "text-emerald-400" : "text-zinc-950"}`}>
                             {formatMoney(grp.totalAiu, moneyDecimals)}
                           </span>
                         </div>
-                        <div className="mt-1 text-[10px] opacity-80">
+                        <div className="mt-1 text-[10px] opacity-80 tabular-nums">
                           {grp.items
                             .map(
                               (it) =>
@@ -1659,31 +1660,31 @@ export default function TabVisor3DBIM({
             {inspectorTab === "elemento" && (
               <>
                 {!selectedElement ? (
-                  <div className="steel-subcard rounded-xl p-6 text-center text-xs text-slate-500">
+                  <div className="steel-subcard rounded-xl p-6 text-center text-xs text-zinc-500">
                     {isEn
                       ? "Click any slab, wall, ceiling, column, roof, or beam in the 3D viewport to inspect its OpenBIM IFC parameters and 5D BOQ execution state."
                       : "Haz clic sobre cualquier piso, muro, cielo raso, columna o viga en el visor 3D para inspeccionar sus parámetros IFC de Revit y su estado en el Presupuesto 5D."}
                   </div>
                 ) : (
                   <div className="steel-subcard rounded-xl p-3 space-y-2.5 text-xs">
-                    <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-                      <span className="font-extrabold text-slate-900">
+                    <div className="flex items-center justify-between border-b border-zinc-200 pb-2">
+                      <span className="font-bold text-zinc-950 tabular-nums">
                         #{selectedElement.expressID} • {selectedElement.meta.ifcType}
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-semibold tabular-nums ${
                           selectedElementMatch?.status === "done"
-                            ? "bg-emerald-100 text-emerald-800"
+                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                             : selectedElementMatch?.status === "partial"
-                            ? "bg-amber-100 text-amber-800"
-                            : "bg-slate-200 text-slate-700"
+                            ? "bg-amber-50 text-amber-800 border border-amber-200"
+                            : "bg-zinc-200 text-zinc-700"
                         }`}
                       >
                         {selectedElementMatch?.executionPct ?? 0}% {isEn ? "built" : "ejec."}
                       </span>
                     </div>
 
-                    <div className="space-y-1 text-[11px]">
+                    <div className="space-y-1 text-[11px] text-zinc-700">
                       <div>
                         <b>{isEn ? "Name:" : "Nombre:"}</b> {selectedElement.meta.name || "—"}
                       </div>
@@ -1693,7 +1694,7 @@ export default function TabVisor3DBIM({
                       </div>
                       <div>
                         <b>{isEn ? "Comments (Revit):" : "Comments (Revit):"}</b>{" "}
-                        <span className="font-mono text-emerald-800 font-bold">
+                        <span className="text-emerald-700 font-semibold">
                           {selectedElement.meta.comments
                             ? localizeTerm(selectedElement.meta.comments, lang)
                             : isEn
@@ -1735,15 +1736,15 @@ export default function TabVisor3DBIM({
                       const coverIn = (rs.clearCoverMm / 25.4).toFixed(1);
                       const steelLb = (rs.estimatedSteelKg * 2.20462).toFixed(1);
                       return (
-                        <div className="pt-2.5 border-t border-slate-200 space-y-2">
+                        <div className="pt-2.5 border-t border-zinc-200 space-y-2">
                           <div className="flex flex-wrap items-center justify-between gap-1.5">
-                            <span className="font-extrabold text-slate-900 inline-flex items-center gap-1">
+                            <span className="font-bold text-zinc-950 inline-flex items-center gap-1">
                               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                               <span>
                                 {isEn ? "Structural Rebar Spec" : "Acero de Refuerzo Normativo"}
                               </span>
                             </span>
-                            <div className="inline-flex rounded-md bg-slate-200/80 p-0.5 text-[10px] font-bold">
+                            <div className="inline-flex rounded-md bg-zinc-200/70 p-0.5 text-[10px] font-semibold">
                               {(
                                 [
                                   { id: "dual" as const, lbl: "Dual" },
@@ -1757,8 +1758,8 @@ export default function TabVisor3DBIM({
                                   onClick={() => setNormFilter(nf.id)}
                                   className={`px-1.5 py-0.5 rounded transition ${
                                     normFilter === nf.id
-                                      ? "steel-btn-primary text-white"
-                                      : "text-slate-700"
+                                      ? "bg-[#0A0A0A] text-white"
+                                      : "text-zinc-600 hover:text-zinc-950"
                                   }`}
                                 >
                                   {nf.lbl}
@@ -1767,7 +1768,7 @@ export default function TabVisor3DBIM({
                             </div>
                           </div>
 
-                          <div className="rounded-lg border border-slate-200 border-l-4 border-l-orange-500 bg-slate-50 p-2 space-y-1 text-[11px]">
+                          <div className="rounded-lg border border-zinc-200 border-l-2 border-l-emerald-500 bg-white p-2.5 space-y-1 text-[11px] tabular-nums">
                             <div>
                               <b>{isEn ? "Steel Grade:" : "Calidad Acero:"}</b>{" "}
                               {isEn ? rs.steelGradeEn : rs.steelGradeEs}
@@ -1786,19 +1787,19 @@ export default function TabVisor3DBIM({
                             </div>
                             <div>
                               <b>{isEn ? "Main Bars:" : "Acero Longitudinal / Parrilla:"}</b>{" "}
-                              <span className="font-mono font-bold text-slate-900">
+                              <span className="font-semibold text-zinc-950">
                                 {isEn ? rs.longitudinalEn : rs.longitudinalEs}
                               </span>
                             </div>
                             <div>
                               <b>{isEn ? "Stirrups / Confinement:" : "Estribos / Confinamiento:"}</b>{" "}
-                              <span className="font-mono font-bold text-slate-900">
+                              <span className="font-semibold text-zinc-950">
                                 {isEn ? rs.transverseEn : rs.transverseEs}
                               </span>
                             </div>
                             <div>
                               <b>{isEn ? "Rebar Mass:" : "Peso Acero Calculado:"}</b>{" "}
-                              <span className="font-mono font-extrabold text-emerald-700">
+                              <span className="font-bold text-emerald-700">
                                 {unitSystem === "imperial"
                                   ? `${steelLb} lb (${rs.estimatedSteelKg.toFixed(1)} kg)`
                                   : `${rs.estimatedSteelKg.toFixed(1)} kg (${steelLb} lb)`}
@@ -1807,7 +1808,7 @@ export default function TabVisor3DBIM({
                           </div>
 
                           <div className="space-y-1">
-                            <div className="text-[10px] font-bold uppercase text-slate-500">
+                            <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                               {isEn
                                 ? "Code Compliance Audit (CO & USA)"
                                 : "Auditoría Normativa (NSR-10 & ACI 318-19)"}
@@ -1815,18 +1816,18 @@ export default function TabVisor3DBIM({
                             {rs.normativeChecks.map((chk, idx) => (
                               <div
                                 key={`${chk.clauseCol}-${idx}`}
-                                className="flex items-start gap-1.5 rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px]"
+                                className="flex items-start gap-1.5 rounded-md border border-zinc-200 bg-white px-2 py-1 text-[10px]"
                               >
                                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                                 <div className="min-w-0">
-                                  <div className="font-mono font-extrabold text-emerald-800">
+                                  <div className="font-semibold text-emerald-700 tabular-nums">
                                     {normFilter === "co"
                                       ? chk.clauseCol
                                       : normFilter === "us"
                                       ? chk.clauseUs
                                       : `${chk.clauseCol} | ${chk.clauseUs}`}
                                   </div>
-                                  <div className="text-slate-700 leading-snug">
+                                  <div className="text-zinc-600 leading-snug">
                                     {isEn ? chk.labelEn : chk.labelEs}
                                   </div>
                                 </div>
@@ -1838,11 +1839,11 @@ export default function TabVisor3DBIM({
                     })()}
 
                     {Object.keys(selectedElement.meta.rawProps).length > 0 && (
-                      <div className="pt-2 border-t border-slate-200">
-                        <div className="text-[10px] font-bold uppercase text-slate-500 mb-1">
+                      <div className="pt-2 border-t border-zinc-200">
+                        <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 mb-1">
                           {isEn ? "Detected IFC Properties" : "Propiedades IFC detectadas"}
                         </div>
-                        <div className="max-h-36 overflow-y-auto space-y-0.5 font-mono text-[10px] text-slate-600">
+                        <div className="max-h-36 overflow-y-auto space-y-0.5 tabular-nums text-[10px] text-zinc-600">
                           {Object.entries(selectedElement.meta.rawProps)
                             .slice(0, 18)
                             .map(([k, v]) => (
