@@ -236,16 +236,16 @@ export default function TabContratosPDF({
       {/* Sub-navigation */}
       <div className="flex flex-wrap items-center justify-between gap-3 bento-card">
         <div className="flex items-start gap-3">
-          <span className="p-2.5 rounded-xl bg-[#181E24] text-emerald-300 border border-emerald-400/25 shrink-0">
+          <span className="p-2.5 rounded-xl bg-[#0A0A0A] text-emerald-400 border border-white/10 shrink-0">
             <FileSignature className="w-5 h-5" />
           </span>
           <div>
-            <h2 className="text-base font-extrabold text-slate-900">
+            <h2 className="text-base font-bold tracking-tight text-zinc-950">
               {isEn
                 ? "Construction Legal & Subcontracting Hub (PDF Engine)"
                 : "Centro de Contratación Legal Civil Colombiana"}
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-zinc-500">
               {isEn
                 ? `Automated bilingual PDF contracts tailored to active currency (${currency}) and Imperial US units (${effectiveDemo ? "privacy protected in Demo" : "digital stamp enabled"}).`
                 : `Generación automática de Contratos PDF con membrete oficial (${currency} • ${effectiveDemo ? "firma privada omitida en Demo" : "con respaldo documental"}).`}
@@ -253,14 +253,14 @@ export default function TabContratosPDF({
           </div>
         </div>
 
-        <div className="flex gap-2 bg-slate-100 p-1 rounded-xl">
+        <div className="flex gap-1.5 bg-zinc-100 p-1 rounded-xl border border-zinc-200">
           <button
             type="button"
             onClick={() => setSubTab("cliente")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               subTab === "cliente"
-                ? "steel-btn-primary text-white shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-[#0A0A0A] text-white shadow-sm"
+                : "text-zinc-600 hover:text-zinc-950"
             }`}
           >
             <Building2 className="w-3.5 h-3.5" />
@@ -271,10 +271,10 @@ export default function TabContratosPDF({
           <button
             type="button"
             onClick={() => setSubTab("oficial")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               subTab === "oficial"
-                ? "steel-btn-primary text-white shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-[#0A0A0A] text-white shadow-sm"
+                : "text-zinc-600 hover:text-zinc-950"
             }`}
           >
             <HardHat className="w-3.5 h-3.5" />
@@ -437,12 +437,12 @@ export default function TabContratosPDF({
 
           <div className="steel-subcard rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="text-[11px] font-bold uppercase text-slate-600">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                 {isEn
                   ? `Total Contract Sum to Export (${currency} • Imperial)`
                   : `Valor Total del Contrato a Imprimir (${currency})`}
               </div>
-              <div className="text-2xl font-extrabold font-mono text-slate-900">
+              <div className="text-2xl font-bold kpi-num text-zinc-950 mt-0.5">
                 {formatMoney(totalContratoCli)}
               </div>
             </div>
@@ -450,7 +450,7 @@ export default function TabContratosPDF({
               type="button"
               onClick={handleDownloadCliente}
               disabled={loading}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl steel-btn-primary font-extrabold"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg steel-btn-primary font-semibold"
             >
               <Download className="w-4 h-4" />
               <span>
@@ -556,15 +556,15 @@ export default function TabContratosPDF({
             </div>
           </div>
 
-          <div className="border border-slate-200 rounded-xl overflow-hidden">
-            <div className="bg-slate-100 px-3 py-2 font-bold text-slate-800">
+          <div className="border border-zinc-200 rounded-xl overflow-hidden">
+            <div className="bg-[#0A0A0A] px-3 py-2 font-semibold text-white">
               {isEn
                 ? `Piecework Labor Schedule & Unit Rates (${currency} per ${isEn ? "Imperial Unit" : "Metric Unit"})`
                 : `Actividades a Destajo y Tarifa Unitaria de Mano de Obra (${currency})`}
             </div>
             <div className="overflow-x-auto max-h-64">
               <table className="w-full text-left border-collapse">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold sticky top-0">
+                <thead className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 font-semibold sticky top-0">
                   <tr>
                     <th className="p-2 w-10 text-center">{isEn ? "Inc." : "Inc."}</th>
                     <th className="p-2 w-14">{isEn ? "Item" : "Ítem"}</th>
@@ -577,7 +577,7 @@ export default function TabContratosPDF({
                     <th className="p-2 w-28 text-right">{isEn ? "Subtotal" : "Subtotal"}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-zinc-100">
                   {subItems.map((it, idx) => {
                     const checked = Boolean(selectedMap[it.Item]);
                     const convFactor = isEn ? unitConversionFactor(it.Unidad) : 1;
@@ -595,7 +595,7 @@ export default function TabContratosPDF({
                     const rowSubtotal = it.Cantidad_Contratada * it.Tarifa_Mano_Obra;
 
                     return (
-                      <tr key={it.Item} className={checked ? "bg-slate-200/45" : ""}>
+                      <tr key={it.Item} className={checked ? "bg-emerald-50/40" : ""}>
                         <td className="p-2 text-center">
                           <input
                             type="checkbox"
@@ -606,17 +606,17 @@ export default function TabContratosPDF({
                                 [it.Item]: e.target.checked,
                               }))
                             }
-                            className="accent-slate-800"
+                            className="accent-emerald-600"
                           />
                         </td>
-                        <td className="p-2 font-mono font-bold">{it.Item}</td>
-                        <td className="p-2 font-semibold">
+                        <td className="p-2 tabular-nums font-semibold text-zinc-600">{it.Item}</td>
+                        <td className="p-2 font-semibold text-zinc-900">
                           {localizeActivity(it.Actividad, lang)}
                         </td>
-                        <td className="p-2 text-center font-mono">
+                        <td className="p-2 text-center tabular-nums text-zinc-500">
                           {unitLabel(it.Unidad)}
                         </td>
-                        <td className="p-2 text-right font-mono">
+                        <td className="p-2 text-right tabular-nums text-zinc-700">
                           {formatQty(it.Cantidad_Contratada, it.Unidad)}
                         </td>
                         <td className="p-1.5">
@@ -635,10 +635,10 @@ export default function TabContratosPDF({
                                 )
                               );
                             }}
-                            className="w-full border border-slate-300 rounded px-2 py-1 text-right font-mono font-bold"
+                            className="w-full border border-zinc-200 rounded px-2 py-1 text-right tabular-nums font-semibold text-zinc-900"
                           />
                         </td>
-                        <td className="p-2 text-right font-mono font-bold text-slate-900 whitespace-nowrap">
+                        <td className="p-2 text-right tabular-nums font-bold text-zinc-950 whitespace-nowrap">
                           {formatConvertedMoney(
                             rowSubtotal / fx,
                             currency === "COP" ? 0 : 2
@@ -652,14 +652,14 @@ export default function TabContratosPDF({
             </div>
           </div>
 
-          <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="steel-panel-dark rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 text-white">
             <div>
-              <div className="text-[11px] font-bold uppercase text-emerald-700">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
                 {isEn
                   ? `Total Piecework Subcontract (${itemsActivosSub.length} items selected)`
                   : `Total Subcontrato M.O. (${itemsActivosSub.length} ítems seleccionados)`}
               </div>
-              <div className="text-2xl font-extrabold font-mono text-emerald-900">
+              <div className="text-2xl font-bold kpi-num text-emerald-400 mt-0.5">
                 {formatConvertedMoney(
                   totalMOSub / fx,
                   currency === "COP" ? 0 : 2
@@ -670,7 +670,7 @@ export default function TabContratosPDF({
               type="button"
               onClick={handleDownloadSub}
               disabled={loading}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-md"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold transition-colors"
             >
               <Download className="w-4 h-4" />
               <span>

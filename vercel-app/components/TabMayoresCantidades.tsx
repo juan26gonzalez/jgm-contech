@@ -24,16 +24,16 @@ export default function TabMayoresCantidades({
   return (
     <div className="space-y-5">
       <div className="bento-card flex items-start gap-3">
-        <span className="p-2.5 rounded-xl bg-amber-100 text-amber-800 shrink-0">
+        <span className="p-2.5 rounded-xl bg-[#0A0A0A] text-emerald-400 border border-white/10 shrink-0">
           <AlertTriangle className="w-5 h-5" />
         </span>
         <div>
-          <h2 className="text-base font-extrabold text-slate-900">
+          <h2 className="text-base font-bold tracking-tight text-zinc-950">
             {isEn
               ? "Change Orders, Quantity Overruns & Estimate at Completion (EAC)"
               : "Control de Mayores Cantidades, Obras Adicionales & Desviación (EAC)"}
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-zinc-500 mt-0.5">
             {isEn
               ? "Early detection of work packages exceeding 100% baseline scope and projected Estimate at Completion (EAC)."
               : "Detección temprana de actividades que superaron el 100% contratado y proyección de Costo Estimado al Cierre (EAC)."}
@@ -42,30 +42,33 @@ export default function TabMayoresCantidades({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bento-card border-l-4 border-l-slate-800">
-          <div className="text-[11px] font-bold uppercase text-slate-500">
+        <div className="bento-card !p-4">
+          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
+            <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
             {isEn ? "Budget at Completion (BAC)" : "Presupuesto Inicial (BAC)"}
           </div>
-          <div className="kpi-num text-xl font-extrabold text-slate-900 mt-1">
+          <div className="kpi-num text-xl font-bold text-zinc-950 mt-1.5">
             {formatMoney(bac)}
           </div>
         </div>
-        <div className="bento-card border-l-4 border-l-red-500">
-          <div className="text-[11px] font-bold uppercase text-slate-500">
+        <div className="bento-card !p-4">
+          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
+            <span className={`w-1.5 h-1.5 rounded-full ${sobrecosto > 0 ? "bg-rose-500" : "bg-emerald-500"}`} />
             {isEn ? "Quantity Overrun Cost" : "Sobrecosto por Excedentes"}
           </div>
-          <div className="kpi-num text-xl font-extrabold text-red-600 mt-1">
+          <div className={`kpi-num text-xl font-bold mt-1.5 ${sobrecosto > 0 ? "text-rose-600" : "text-emerald-700"}`}>
             {formatMoney(sobrecosto)}
           </div>
         </div>
-        <div className="bento-card border-l-4 border-l-amber-500">
-          <div className="text-[11px] font-bold uppercase text-slate-500">
+        <div className="bento-card !p-4">
+          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0A0A0A]" />
             {isEn ? "Estimate at Completion (EAC)" : "Proyección al Cierre (EAC)"}
           </div>
-          <div className="kpi-num text-xl font-extrabold text-slate-900 mt-1">
+          <div className="kpi-num text-xl font-bold text-zinc-950 mt-1.5">
             {formatMoney(eac)}
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">
+          <div className="text-[11px] text-zinc-500 mt-0.5 tabular-nums">
             {isEn
               ? `${mayores.length} item(s) require Change Order approval`
               : `${mayores.length} ítem(s) requieren Otrosí / Acta Adicional`}
@@ -79,12 +82,12 @@ export default function TabMayoresCantidades({
             <div className="flex justify-center">
               <CheckCircle2 className="w-10 h-10 text-emerald-600" />
             </div>
-            <div className="text-sm font-extrabold text-emerald-700">
+            <div className="text-sm font-bold text-emerald-700">
               {isEn
                 ? "Zero Quantity Overrun Deviations"
                 : "Cero Desviaciones por Mayor Cantidad"}
             </div>
-            <p className="text-xs text-slate-500 max-w-md mx-auto">
+            <p className="text-xs text-zinc-500 max-w-md mx-auto">
               {isEn
                 ? "All executed activities remain strictly within baseline contractual quantities."
                 : "Todas las actividades ejecutadas se mantienen dentro de las cantidades contratadas en el presupuesto oficial."}
@@ -93,14 +96,14 @@ export default function TabMayoresCantidades({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
-              <thead className="bg-red-50 text-red-900 font-bold border-b border-red-200">
+              <thead className="bg-[#0A0A0A] text-white font-semibold">
                 <tr>
                   <th className="p-2.5">{isEn ? "Item" : "Ítem"}</th>
                   <th className="p-2.5">{isEn ? "Work Activity" : "Actividad"}</th>
                   <th className="p-2.5 text-center">{isEn ? "Unit" : "Und"}</th>
                   <th className="p-2.5 text-right">{isEn ? "Contracted" : "Contratado"}</th>
                   <th className="p-2.5 text-right">{isEn ? "Executed" : "Ejecutado"}</th>
-                  <th className="p-2.5 text-right text-red-700">
+                  <th className="p-2.5 text-right text-rose-400">
                     {isEn ? "Overrun Qty" : "Mayor Cantidad"}
                   </th>
                   <th className="p-2.5 text-right">
@@ -108,26 +111,26 @@ export default function TabMayoresCantidades({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-zinc-100">
                 {mayores.map((r) => (
-                  <tr key={r.Item} className="hover:bg-red-50/30">
-                    <td className="p-2.5 font-mono font-bold">{r.Item}</td>
-                    <td className="p-2.5 font-semibold">
+                  <tr key={r.Item} className="hover:bg-rose-50/40">
+                    <td className="p-2.5 tabular-nums font-semibold text-zinc-700">{r.Item}</td>
+                    <td className="p-2.5 font-semibold text-zinc-900">
                       {localizeActivity(r.Actividad, lang)}
                     </td>
-                    <td className="p-2.5 text-center font-mono">
+                    <td className="p-2.5 text-center tabular-nums text-zinc-500">
                       {unitLabel(r.Unidad)}
                     </td>
-                    <td className="p-2.5 text-right font-mono">
+                    <td className="p-2.5 text-right tabular-nums text-zinc-600">
                       {formatQty(r.Cantidad_Contratada, r.Unidad)}
                     </td>
-                    <td className="p-2.5 text-right font-mono font-bold">
+                    <td className="p-2.5 text-right tabular-nums font-semibold text-zinc-900">
                       {formatQty(r.Cantidad_Ejecutada, r.Unidad)}
                     </td>
-                    <td className="p-2.5 text-right font-mono font-extrabold text-red-600">
+                    <td className="p-2.5 text-right tabular-nums font-bold text-rose-600">
                       + {formatQty(r.Mayor_Cantidad, r.Unidad)}
                     </td>
-                    <td className="p-2.5 text-right font-mono font-extrabold text-red-700">
+                    <td className="p-2.5 text-right tabular-nums font-bold text-rose-700">
                       {formatMoney(r.Mayor_Cantidad * r.Precio_Unitario)}
                     </td>
                   </tr>

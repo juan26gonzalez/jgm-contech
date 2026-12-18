@@ -390,16 +390,16 @@ export default function TabPresupuestoAPU({
       {/* Toolbar Header */}
       <div className="bento-card flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <span className="p-2.5 rounded-xl bg-[#181E24] text-emerald-300 border border-emerald-400/25 shrink-0">
+          <span className="p-2.5 rounded-xl bg-[#0A0A0A] text-emerald-400 border border-white/10 shrink-0">
             <DollarSign className="w-5 h-5" />
           </span>
           <div>
-            <h2 className="text-base font-extrabold text-slate-900">
+            <h2 className="text-base font-bold tracking-tight text-zinc-950">
               {isEn
                 ? "5D Economic Control, Unit Rates (APU) & PDF Estimate Export"
                 : "Control Económico 5D, APU y Emisión de Presupuesto PDF"}
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-zinc-500 mt-0.5">
               {isEn
                 ? `Edit quantities and unit rates live, configure consulting fees, and export official contractual BOQ PDFs (${currency} • Imperial).`
                 : `Edita cantidades y precios unitarios en vivo, configura honorarios de consultoría y genera el documento contractual en PDF (${currency}).`}
@@ -411,9 +411,9 @@ export default function TabPresupuestoAPU({
           <button
             type="button"
             onClick={() => setShowEditItems((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white hover:bg-slate-50 text-slate-800"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-800 transition-colors"
           >
-            <Pencil className="w-3.5 h-3.5" />
+            <Pencil className="w-3.5 h-3.5 text-zinc-500" />
             <span>
               {showEditItems
                 ? isEn
@@ -427,17 +427,17 @@ export default function TabPresupuestoAPU({
           <button
             type="button"
             onClick={() => setShowEditSigners((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white hover:bg-slate-50 text-slate-800"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-800 transition-colors"
           >
-            <IdCard className="w-3.5 h-3.5" />
+            <IdCard className="w-3.5 h-3.5 text-zinc-500" />
             <span>{isEn ? "Signers & Project Info" : "Firmantes & Cédulas"}</span>
           </button>
           {!effectiveDemo && (
             <label
-              className={`cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-colors ${
+              className={`cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                 contractorSigB64
-                  ? "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
-                  : "border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100"
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                  : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"
               }`}
               title={
                 contractorSigB64
@@ -474,20 +474,20 @@ export default function TabPresupuestoAPU({
           <button
             type="button"
             onClick={() => setShowCobroConfig((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
               showCobroConfig
-                ? "border-emerald-500 bg-emerald-50 text-emerald-800"
-                : "border-emerald-300 bg-white hover:bg-emerald-50 text-emerald-800"
+                ? "border-emerald-500 bg-emerald-50 text-emerald-700"
+                : "border-emerald-200 bg-white hover:bg-emerald-50 text-emerald-700"
             }`}
           >
-            <ReceiptText className="w-3.5 h-3.5 text-emerald-700" />
+            <ReceiptText className="w-3.5 h-3.5 text-emerald-600" />
             <span>{isEn ? "Payment Request PDF" : "Cuenta de Cobro PDF"}</span>
           </button>
           <button
             type="button"
             onClick={handleDownloadPdf}
             disabled={downloadingPdf}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold steel-btn-primary disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold steel-btn-primary disabled:opacity-60"
           >
             <Download className="w-3.5 h-3.5" />
             <span>
@@ -503,20 +503,20 @@ export default function TabPresupuestoAPU({
         </div>
       </div>
 
-      {/* Cuenta de Cobro Minimalista (Grafito + Menta + Nu/Bre-B) */}
+      {/* Cuenta de Cobro Minimalista (Obsidian + Emerald + Nu/Bre-B) */}
       {showCobroConfig && (
-        <div className="bento-card border-2 border-emerald-400/50 space-y-3 text-xs">
+        <div className="bento-card border border-emerald-500/40 space-y-3 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 font-extrabold text-slate-900">
-              <ReceiptText className="w-4 h-4 text-emerald-700" />
+            <div className="flex items-center gap-2 font-bold text-zinc-950">
+              <ReceiptText className="w-4 h-4 text-emerald-600" />
               <span>
                 {isEn
-                  ? "Minimalist Payment Request PDF (Graphite + Mint • Bank / Bre-B)"
-                  : "Emisión de Cuenta de Cobro PDF (Grafito + Menta • Nu / Bre-B)"}
+                  ? "Minimalist Payment Request PDF (Obsidian + Emerald • Bank / Bre-B)"
+                  : "Emisión de Cuenta de Cobro PDF (Obsidian + Emerald • Nu / Bre-B)"}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-lg bg-[#181E24] text-emerald-300 font-mono font-extrabold text-[11px]">
+              <span className="px-2.5 py-1 rounded-lg bg-[#0A0A0A] text-emerald-400 tabular-nums font-bold text-[11px]">
                 {isEn ? "Net Due:" : "Neto a Cobrar:"}{" "}
                 {formatMoney(hon.incluir ? totalHon : totalDirecto)}
               </span>
@@ -579,7 +579,7 @@ export default function TabPresupuestoAPU({
                   updateBilling({ ...billing, llave_cuenta: e.target.value })
                 }
                 placeholder="@TuLlaveBreB"
-                className="w-full rounded-lg border border-slate-300 px-3 py-1.5 bg-white font-mono font-bold text-purple-800 disabled:bg-slate-100"
+                className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 bg-white tabular-nums font-semibold text-emerald-700 disabled:bg-zinc-100"
               />
             </div>
             <div>
@@ -1045,7 +1045,7 @@ export default function TabPresupuestoAPU({
                     type="button"
                     disabled={calcQty <= 0 || draftItems.length === 0}
                     onClick={() => applyToRow("replace")}
-                    className="px-2.5 py-1 rounded-lg bg-[#181E24] hover:bg-emerald-700 text-white font-bold text-[11px] disabled:opacity-40"
+                    className="px-2.5 py-1 rounded-lg bg-[#0A0A0A] hover:bg-emerald-600 text-white font-semibold text-[11px] disabled:opacity-40"
                   >
                     {isEn ? "Set Row Qty" : "Asignar al Ítem"}
                   </button>
@@ -1190,29 +1190,29 @@ export default function TabPresupuestoAPU({
       )}
 
       {/* Honorarios por Consultoría Técnica */}
-      <div className="bento-card border-l-4 border-l-slate-800 space-y-4">
+      <div className="bento-card border-l-2 border-l-emerald-500 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-start gap-2.5">
-            <Briefcase className="w-4 h-4 text-slate-800 mt-0.5 shrink-0" />
+            <Briefcase className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
             <div>
-              <h3 className="text-sm font-extrabold text-slate-900">
+              <h3 className="text-sm font-bold text-zinc-950">
                 {isEn
                   ? "Technical Consulting Honorarium (BOQ & APU)"
                   : "Honorarios por Consultoría Técnica (Presupuesto y APU)"}
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-zinc-500">
                 {isEn
                   ? "Bill the cost-engineering study if third-party executes work, or rebate 100% upon construction contract award."
                   : "Cobra el estudio de costos si el cliente ejecuta con un tercero, o bonifícalo al 100% si te adjudica la obra."}
               </p>
             </div>
           </div>
-          <label className="inline-flex items-center gap-2 cursor-pointer bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold">
+          <label className="inline-flex items-center gap-2 cursor-pointer bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-800">
             <input
               type="checkbox"
               checked={hon.incluir}
               onChange={(e) => handleSaveHon({ ...hon, incluir: e.target.checked })}
-              className="accent-slate-800 w-4 h-4"
+              className="accent-emerald-600 w-4 h-4"
             />
             <span>
               {isEn
@@ -1399,37 +1399,37 @@ export default function TabPresupuestoAPU({
               </div>
             </div>
 
-            <div className="steel-subcard rounded-xl p-4 flex flex-col justify-center space-y-2">
-              <div className="text-[11px] font-bold uppercase text-slate-500">
+            <div className="steel-subcard rounded-xl p-4 flex flex-col justify-center space-y-2 tabular-nums">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                 {isEn ? "Consulting Settlement Preview" : "Vista Previa Liquidación Consultoría"}
               </div>
               <div className="flex justify-between">
                 <span>{isEn ? "Reference Direct Cost:" : "Costo Directo Referencia:"}</span>
-                <span className="font-mono font-bold">{formatMoney(totalDirecto)}</span>
+                <span className="font-semibold text-zinc-900">{formatMoney(totalDirecto)}</span>
               </div>
               <div className="flex justify-between">
                 <span>{isEn ? "Base Consulting Fee:" : "Honorarios Tarifa Base:"}</span>
-                <span className="font-mono font-bold text-slate-900">
+                <span className="font-semibold text-zinc-950">
                   {formatMoney(valHonBruto)}
                 </span>
               </div>
               {descPctHon > 0 && (
-                <div className="flex justify-between text-emerald-700 font-bold">
+                <div className="flex justify-between text-emerald-700 font-semibold">
                   <span>
                     {isEn ? `(-) Discount (${descPctHon}%):` : `(-) Descuento (${descPctHon}%):`}
                   </span>
-                  <span className="font-mono">-{formatMoney(valDescHon)}</span>
+                  <span>-{formatMoney(valDescHon)}</span>
                 </div>
               )}
               {hon.incluir_iva_hon && (
                 <div className="flex justify-between">
                   <span>{isEn ? "19% VAT on Fee:" : "IVA 19% Consultoría:"}</span>
-                  <span className="font-mono">{formatMoney(ivaHon)}</span>
+                  <span>{formatMoney(ivaHon)}</span>
                 </div>
               )}
-              <div className="flex justify-between pt-2 border-t border-slate-300 text-sm font-extrabold text-slate-900">
+              <div className="flex justify-between pt-2 border-t border-zinc-200 text-sm font-bold text-zinc-950">
                 <span>{isEn ? "Total Payable:" : "Total a Cobrar:"}</span>
-                <span className="font-mono">{formatMoney(totalHon)}</span>
+                <span className="text-emerald-700">{formatMoney(totalHon)}</span>
               </div>
             </div>
           </div>
@@ -1468,12 +1468,12 @@ export default function TabPresupuestoAPU({
           <div className="bento-card space-y-3.5">
             {/* Sumatoria ejecutiva por capítulo/actividad */}
             {grouped.length > 0 && (
-              <div className="space-y-2 pb-3 border-b border-slate-200/80">
+              <div className="space-y-2 pb-3 border-b border-zinc-200/80">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
                     {isEn ? "Subtotal by Activity / Chapter" : "Sumatoria por Actividad / Capítulo"}
                   </span>
-                  <span className="text-xs font-mono font-extrabold text-[#181E24] bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg">
+                  <span className="text-xs tabular-nums font-bold text-zinc-950 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg">
                     {isEn ? "Total:" : "Total General:"} {formatMoney(filteredTotalPpto)}
                   </span>
                 </div>
@@ -1484,17 +1484,17 @@ export default function TabPresupuestoAPU({
                     return (
                       <div
                         key={g.capitulo}
-                        className="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 flex items-center justify-between gap-3"
+                        className="rounded-xl border border-zinc-200 bg-zinc-50/70 px-3.5 py-2.5 flex items-center justify-between gap-3"
                       >
                         <div className="min-w-0">
-                          <div className="text-[11px] font-extrabold text-slate-800 truncate">
+                          <div className="text-[11px] font-semibold text-zinc-900 truncate">
                             {localizeChapter(g.capitulo, lang)}
                           </div>
-                          <div className="text-[10px] text-slate-500">
+                          <div className="text-[10px] text-zinc-500 tabular-nums">
                             {g.rows.length} {isEn ? "item(s)" : "ítem(s)"} · {pct.toFixed(1)}%
                           </div>
                         </div>
-                        <div className="text-sm font-extrabold font-mono text-emerald-700 whitespace-nowrap">
+                        <div className="text-sm font-bold tabular-nums text-emerald-700 whitespace-nowrap">
                           {formatMoney(g.subtotalPpto)}
                         </div>
                       </div>
@@ -1505,8 +1505,8 @@ export default function TabPresupuestoAPU({
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 font-extrabold text-sm text-slate-900">
-                <Table2 className="w-4 h-4 text-emerald-700" />
+              <div className="flex items-center gap-2 font-bold text-sm text-zinc-950">
+                <Table2 className="w-4 h-4 text-emerald-600" />
                 <span>
                   {isEn
                     ? `Official 5D Budget Matrix (${filteredRows.length} items • Imperial / ${currency})`
@@ -1517,7 +1517,7 @@ export default function TabPresupuestoAPU({
                 <select
                   value={filterCap}
                   onChange={(e) => setFilterCap(e.target.value)}
-                  className="rounded-lg border border-slate-300 px-3 py-1.5 bg-slate-50 font-semibold"
+                  className="rounded-lg border border-zinc-200 px-3 py-1.5 bg-zinc-50 font-semibold text-zinc-800"
                 >
                   {capitulos.map((c) => (
                     <option key={c} value={c}>
@@ -1529,7 +1529,7 @@ export default function TabPresupuestoAPU({
                 <select
                   value={filterEstado}
                   onChange={(e) => setFilterEstado(e.target.value)}
-                  className="rounded-lg border border-slate-300 px-3 py-1.5 bg-slate-50 font-semibold"
+                  className="rounded-lg border border-zinc-200 px-3 py-1.5 bg-zinc-50 font-semibold text-zinc-800"
                 >
                   {estados.map((s) => (
                     <option key={s} value={s}>
@@ -1541,9 +1541,9 @@ export default function TabPresupuestoAPU({
               </div>
             </div>
 
-            <div className="overflow-x-auto border border-slate-200 rounded-xl">
+            <div className="overflow-x-auto border border-zinc-200 rounded-xl">
               <table className="w-full text-xs text-left border-collapse">
-                <thead className="bg-[#181E24] text-white font-bold">
+                <thead className="bg-[#0A0A0A] text-white font-semibold">
                   <tr>
                     <th className="py-2.5 px-2.5">{isEn ? "Item" : "Ítem"}</th>
                     <th className="py-2.5 px-2.5">{isEn ? "WBS Chapter" : "Capítulo"}</th>
@@ -1560,39 +1560,39 @@ export default function TabPresupuestoAPU({
                     <th className="py-2.5 px-2.5">{isEn ? "Status" : "Estado"}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-zinc-100">
                   {grouped.map((g) => (
                     <React.Fragment key={g.capitulo}>
                       {g.rows.map((r) => (
-                        <tr key={`${r.Item}-${r.Actividad}`} className="hover:bg-slate-50">
-                          <td className="py-2 px-2.5 font-mono font-bold text-slate-700">
+                        <tr key={`${r.Item}-${r.Actividad}`} className="hover:bg-zinc-50">
+                          <td className="py-2 px-2.5 tabular-nums font-semibold text-zinc-600">
                             {r.Item}
                           </td>
-                          <td className="py-2 px-2.5 text-[11px] font-semibold text-slate-500">
+                          <td className="py-2 px-2.5 text-[11px] font-medium text-zinc-500">
                             {localizeChapter(r.Capitulo, lang)}
                           </td>
-                          <td className="py-2 px-2.5 font-semibold text-slate-900">
+                          <td className="py-2 px-2.5 font-semibold text-zinc-900">
                             {localizeActivity(r.Actividad, lang)}
                           </td>
-                          <td className="py-2 px-2 text-center font-mono">
+                          <td className="py-2 px-2 text-center tabular-nums text-zinc-500">
                             {unitLabel(r.Unidad)}
                           </td>
-                          <td className="py-2 px-2 text-right font-mono">
+                          <td className="py-2 px-2 text-right tabular-nums text-zinc-700">
                             {formatQty(r.Cantidad_Contratada, r.Unidad)}
                           </td>
-                          <td className="py-2 px-2 text-right font-mono text-slate-900 font-bold">
+                          <td className="py-2 px-2 text-right tabular-nums text-zinc-950 font-semibold">
                             {formatQty(r.Cantidad_Ejecutada, r.Unidad)}
                           </td>
-                          <td className="py-2 px-2 text-right font-mono whitespace-nowrap">
+                          <td className="py-2 px-2 text-right tabular-nums text-zinc-700 whitespace-nowrap">
                             {formatUnitMoney(r.Precio_Unitario, r.Unidad)}
                           </td>
-                          <td className="py-2 px-2 text-right font-mono font-semibold whitespace-nowrap">
+                          <td className="py-2 px-2 text-right tabular-nums font-semibold text-zinc-950 whitespace-nowrap">
                             {formatMoney(r.Presupuesto_Total)}
                           </td>
-                          <td className="py-2 px-2 text-right font-mono font-bold text-emerald-700 whitespace-nowrap">
+                          <td className="py-2 px-2 text-right tabular-nums font-bold text-emerald-700 whitespace-nowrap">
                             {formatMoney(r.Costo_Ejecutado)}
                           </td>
-                          <td className="py-2 px-2 text-right font-mono font-bold">
+                          <td className="py-2 px-2 text-right tabular-nums font-semibold text-zinc-900">
                             {r["Avance_%"].toFixed(1)}%
                           </td>
                           <td className="py-2 px-2.5">
@@ -1601,20 +1601,20 @@ export default function TabPresupuestoAPU({
                         </tr>
                       ))}
                       {/* Fila de Subtotal por Actividad / Capítulo */}
-                      <tr className="bg-emerald-50/70 border-t border-b border-emerald-200/80 font-extrabold">
+                      <tr className="bg-emerald-50/60 border-t border-b border-emerald-200/70 font-bold">
                         <td
                           colSpan={7}
                           className="py-2 px-3 text-right text-[11px] uppercase tracking-wide text-emerald-950"
                         >
                           {isEn ? "Subtotal" : "Subtotal"} {localizeChapter(g.capitulo, lang)}
                         </td>
-                        <td className="py-2 px-2 text-right font-mono text-emerald-800 whitespace-nowrap">
+                        <td className="py-2 px-2 text-right tabular-nums text-emerald-800 whitespace-nowrap">
                           {formatMoney(g.subtotalPpto)}
                         </td>
-                        <td className="py-2 px-2 text-right font-mono text-emerald-700 whitespace-nowrap">
+                        <td className="py-2 px-2 text-right tabular-nums text-emerald-700 whitespace-nowrap">
                           {formatMoney(g.subtotalEjec)}
                         </td>
-                        <td colSpan={2} className="py-2 px-2.5 text-right text-[10.5px] font-mono text-slate-500">
+                        <td colSpan={2} className="py-2 px-2.5 text-right text-[10.5px] tabular-nums text-zinc-500">
                           {filteredTotalPpto > 0
                             ? `${((g.subtotalPpto / filteredTotalPpto) * 100).toFixed(1)}%`
                             : "0.0%"}
@@ -1625,17 +1625,17 @@ export default function TabPresupuestoAPU({
                 </tbody>
                 {grouped.length > 0 && (
                   <tfoot>
-                    <tr className="bg-[#181E24] text-white font-extrabold">
+                    <tr className="bg-[#0A0A0A] text-white font-bold">
                       <td colSpan={7} className="py-2.5 px-3 text-right uppercase tracking-wider text-[11px]">
                         {isEn ? "GRAND TOTAL DIRECT COST" : "TOTAL GENERAL PRESUPUESTO"}
                       </td>
-                      <td className="py-2.5 px-2 text-right font-mono text-emerald-300 whitespace-nowrap">
+                      <td className="py-2.5 px-2 text-right kpi-num text-emerald-400 whitespace-nowrap">
                         {formatMoney(filteredTotalPpto)}
                       </td>
-                      <td className="py-2.5 px-2 text-right font-mono text-emerald-300 whitespace-nowrap">
+                      <td className="py-2.5 px-2 text-right kpi-num text-emerald-400 whitespace-nowrap">
                         {formatMoney(filteredTotalEjec)}
                       </td>
-                      <td colSpan={2} className="py-2.5 px-2.5 text-right font-mono text-[11px]">
+                      <td colSpan={2} className="py-2.5 px-2.5 text-right tabular-nums text-[11px]">
                         100.0%
                       </td>
                     </tr>

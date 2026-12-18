@@ -738,15 +738,15 @@ export default function TabHabitacionesBIM({
       {/* Header & Revit importer */}
       <div className="bento-card flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-            <Building2 className="w-4 h-4 text-slate-800 shrink-0" />
+          <h2 className="text-base font-bold tracking-tight text-zinc-950 flex items-center gap-2">
+            <Building2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>
               {isEn
                 ? "Zone & Room Breakdown (Revit Comments) & Cashflow Simulator"
                 : "Desglose por Habitaciones (Revit Comments) & Simulador de Caja"}
             </span>
           </h2>
-          <p className="text-xs text-slate-600 mt-0.5">
+          <p className="text-xs text-zinc-500 mt-0.5">
             {isEn ? (
               <>
                 Evaluate per-zone costs activity by activity (<b>Screeds</b>, <b>Tile</b>, <b>Ceilings</b>) and prioritize execution phases to fit available liquidity.
@@ -760,17 +760,17 @@ export default function TabHabitacionesBIM({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 bg-slate-200/70 border border-slate-300 px-2.5 py-1.5 rounded-lg cursor-pointer">
+          <label className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-zinc-700 bg-zinc-100 border border-zinc-200 px-2.5 py-1.5 rounded-lg cursor-pointer">
             <input
               type="checkbox"
               checked={mergeOnImport}
               onChange={(e) => setMergeOnImport(e.target.checked)}
-              className="accent-slate-800"
+              className="accent-emerald-600"
             />
             {isEn ? "Merge on import" : "Combinar al importar"}
           </label>
 
-          <label className="cursor-pointer steel-btn-primary px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+          <label className="cursor-pointer steel-btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5">
             {importingRevit ? (
               <>
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -798,9 +798,9 @@ export default function TabHabitacionesBIM({
           <button
             type="button"
             onClick={() => setShowPricePanel((v) => !v)}
-            className="px-3 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 inline-flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-800 inline-flex items-center gap-1.5 transition-colors"
           >
-            <DollarSign className="w-3.5 h-3.5" />
+            <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
             <span>{isEn ? "Unit Prices" : "Precios Unitarios"}</span>
           </button>
 
@@ -808,7 +808,7 @@ export default function TabHabitacionesBIM({
             <button
               type="button"
               onClick={handleRestoreBase}
-              className="px-3 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 inline-flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 inline-flex items-center gap-1.5 transition-colors"
               title={
                 proyecto.id === "casa_mendoza"
                   ? isEn
@@ -925,26 +925,26 @@ export default function TabHabitacionesBIM({
 
       {/* Summary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
-        <div className="bento-card border-l-4 border-l-slate-800">
-          <div className="text-[11px] font-bold uppercase text-slate-500 flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-slate-600" />
+        <div className="bento-card !p-4">
+          <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500 flex items-center gap-1.5">
+            <Layers className="w-3.5 h-3.5 text-zinc-500" />
             <span>{isEn ? "Concrete Floor Screeds" : "Total Plantillas 7cm"}</span>
           </div>
-          <div className="kpi-num text-xl font-extrabold text-slate-900 mt-1">
+          <div className="kpi-num text-xl font-bold text-zinc-950 mt-1.5">
             {formatMoney(resumenGlobalPorActividad.byKey.plantilla.valor * aiuFactor, decimalsMoney)}
           </div>
-          <div className="text-[11px] text-slate-600 font-mono mt-0.5">
+          <div className="text-[11px] text-zinc-500 tabular-nums mt-0.5">
             {formatQty(resumenGlobalPorActividad.byKey.plantilla.m2, "m²", 1)} {displayAreaUnit}{" "}
             {isEn ? "cumulative" : "acumulados"}
           </div>
         </div>
 
-        <div className="bento-card border-l-4 border-l-slate-700">
-          <div className="text-[11px] font-bold uppercase text-slate-500 flex items-center gap-1.5">
-            <SquareStack className="w-3.5 h-3.5 text-slate-600" />
+        <div className="bento-card !p-4">
+          <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500 flex items-center gap-1.5">
+            <SquareStack className="w-3.5 h-3.5 text-zinc-500" />
             <span>{isEn ? "Total Tiling (Floor + Wall)" : "Total Enchape (Piso + Pared)"}</span>
           </div>
-          <div className="kpi-num text-xl font-extrabold text-slate-900 mt-1">
+          <div className="kpi-num text-xl font-bold text-zinc-950 mt-1.5">
             {formatMoney(
               (resumenGlobalPorActividad.byKey.enchape.valor +
                 resumenGlobalPorActividad.byKey.enchape_pared.valor) *
@@ -952,7 +952,7 @@ export default function TabHabitacionesBIM({
               decimalsMoney
             )}
           </div>
-          <div className="text-[11px] text-slate-600 font-mono mt-0.5">
+          <div className="text-[11px] text-zinc-500 tabular-nums mt-0.5">
             {isEn ? "Floor:" : "Piso:"}{" "}
             {formatQty(resumenGlobalPorActividad.byKey.enchape.m2, "m²", 1)} {displayAreaUnit}
             {resumenGlobalPorActividad.byKey.enchape_pared.m2 > 0
@@ -965,12 +965,12 @@ export default function TabHabitacionesBIM({
           </div>
         </div>
 
-        <div className="bento-card border-l-4 border-l-slate-600">
-          <div className="text-[11px] font-bold uppercase text-slate-500 flex items-center gap-1.5">
-            <CloudCog className="w-3.5 h-3.5 text-slate-600" />
+        <div className="bento-card !p-4">
+          <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500 flex items-center gap-1.5">
+            <CloudCog className="w-3.5 h-3.5 text-zinc-500" />
             <span>{isEn ? "Ceilings + Fiberglass" : "Cielos Rasos + Frescasa Eco"}</span>
           </div>
-          <div className="kpi-num text-xl font-extrabold text-slate-900 mt-1">
+          <div className="kpi-num text-xl font-bold text-zinc-950 mt-1.5">
             {formatMoney(
               (resumenGlobalPorActividad.byKey.cielorraso.valor +
                 resumenGlobalPorActividad.byKey.frescasa.valor) *
@@ -978,7 +978,7 @@ export default function TabHabitacionesBIM({
               decimalsMoney
             )}
           </div>
-          <div className="text-[11px] text-slate-600 font-mono mt-0.5">
+          <div className="text-[11px] text-zinc-500 tabular-nums mt-0.5">
             {isEn ? "Ceiling:" : "Cielo:"}{" "}
             {formatQty(resumenGlobalPorActividad.byKey.cielorraso.m2, "m²", 1)} {displayAreaUnit}
             {resumenGlobalPorActividad.byKey.frescasa.m2 > 0
@@ -994,8 +994,8 @@ export default function TabHabitacionesBIM({
         </div>
 
         <div className="steel-panel-dark rounded-2xl p-4 text-white">
-          <div className="text-[11px] font-bold uppercase text-slate-300 flex items-center gap-1.5">
-            <Gem className="w-3.5 h-3.5 text-emerald-300" />
+          <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-400 flex items-center gap-1.5">
+            <Gem className="w-3.5 h-3.5 text-emerald-400" />
             <span>
               {isEn ? "Total Zone Scope" : "Total Priorizado"}{" "}
               {incluirAiu
@@ -1007,34 +1007,34 @@ export default function TabHabitacionesBIM({
                 : "(Costo Directo)"}
             </span>
           </div>
-          <div className="kpi-num text-xl font-extrabold text-emerald-300 mt-1">
+          <div className="kpi-num text-xl font-bold text-emerald-400 mt-1.5">
             {formatMoney(resumenGlobalPorActividad.totalDirecto * aiuFactor, decimalsMoney)}
           </div>
-          <div className="text-[11px] text-slate-300 mt-0.5">
+          <div className="text-[11px] text-zinc-400 mt-0.5 tabular-nums">
             {roomsGrouped.length} {isEn ? "zones / rooms loaded" : "zonas / habitaciones cargadas"}
           </div>
         </div>
       </div>
 
       {/* AVAILABLE CASH SIMULATOR */}
-      <div className="bento-card border-l-4 border-l-emerald-600 space-y-4">
+      <div className="bento-card border-l-2 border-l-emerald-500 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-2 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-extrabold text-slate-900 inline-flex items-center gap-1.5">
-                <Wallet className="w-4 h-4 text-emerald-700" />
+              <span className="text-sm font-bold text-zinc-950 inline-flex items-center gap-1.5">
+                <Wallet className="w-4 h-4 text-emerald-600" />
                 <span>
                   {isEn
                     ? "Cashflow Intervention Simulator"
                     : "Simulador de Intervención por Dinero Disponible"}
                 </span>
               </span>
-              <label className="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-200/80 border border-slate-300 px-2.5 py-1 rounded-full cursor-pointer text-slate-800">
+              <label className="inline-flex items-center gap-1.5 text-xs font-semibold bg-zinc-100 border border-zinc-200 px-2.5 py-1 rounded-full cursor-pointer text-zinc-700">
                 <input
                   type="checkbox"
                   checked={incluirAiu}
                   onChange={(e) => setIncluirAiu(e.target.checked)}
-                  className="accent-slate-800"
+                  className="accent-emerald-600"
                 />
                 {isEn
                   ? `Include AIU Indirects (${pctAiuTotal.toFixed(1)}%)`
@@ -1044,7 +1044,7 @@ export default function TabHabitacionesBIM({
 
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <span className="text-[11px] font-bold text-slate-500 block mb-1">
+                <span className="text-[11px] font-semibold text-zinc-500 block mb-1">
                   {isEn
                     ? `Available cash today (${currency})`
                     : `¿Con cuánto dinero cuentas hoy? (${currency})`}
@@ -1058,7 +1058,7 @@ export default function TabHabitacionesBIM({
                     const disp = Math.max(0, Number(e.target.value) || 0);
                     setDineroDisponible(fxRate > 0 ? disp * fxRate : disp);
                   }}
-                  className="w-52 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-extrabold font-mono text-slate-900"
+                  className="w-52 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm font-bold tabular-nums text-zinc-950"
                 />
               </div>
 
@@ -1071,10 +1071,10 @@ export default function TabHabitacionesBIM({
                       key={val}
                       type="button"
                       onClick={() => setDineroDisponible(copTarget)}
-                      className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${
+                      className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold tabular-nums border transition ${
                         isActive
-                          ? "steel-btn-primary text-white"
-                          : "bg-white border-slate-300 text-slate-700 hover:bg-slate-100"
+                          ? "bg-[#0A0A0A] text-white border-[#0A0A0A]"
+                          : "bg-white border-zinc-200 text-zinc-700 hover:bg-zinc-100"
                       }`}
                     >
                       {currency === "COP"
@@ -1089,15 +1089,15 @@ export default function TabHabitacionesBIM({
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 shrink-0">
             <div className="steel-subcard rounded-xl px-3.5 py-2.5">
-              <div className="text-[10px] font-bold uppercase text-slate-500">
+              <div className="text-[10px] font-semibold uppercase text-zinc-500">
                 {isEn
                   ? `Selection Cost (${selectedItems.length} items)`
                   : `Costo Selección (${selectedItems.length} ítems)`}
               </div>
-              <div className="text-base font-extrabold font-mono text-slate-900 mt-0.5">
+              <div className="text-base font-bold kpi-num text-zinc-950 mt-0.5">
                 {formatMoney(seleccionStats.totalPagar, decimalsMoney)}
               </div>
-              <div className="text-[10px] text-slate-500 font-mono">
+              <div className="text-[10px] text-zinc-500 tabular-nums">
                 {formatQty(seleccionStats.m2Total, "m²", 1)} {displayAreaUnit} •{" "}
                 {seleccionStats.roomsCount} {isEn ? "zones" : "hab."}
               </div>
@@ -1106,11 +1106,11 @@ export default function TabHabitacionesBIM({
             <div
               className={`rounded-xl px-3.5 py-2.5 border ${
                 seleccionStats.diferencia >= 0
-                  ? "bg-emerald-50 border-emerald-300 text-emerald-900"
-                  : "bg-rose-50 border-rose-300 text-rose-900"
+                  ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+                  : "bg-rose-50 border-rose-200 text-rose-900"
               }`}
             >
-              <div className="text-[10px] font-bold uppercase opacity-80 flex items-center gap-1">
+              <div className="text-[10px] font-semibold uppercase opacity-80 flex items-center gap-1">
                 {seleccionStats.diferencia >= 0 ? (
                   <CheckCircle2 className="w-3 h-3" />
                 ) : (
@@ -1126,11 +1126,11 @@ export default function TabHabitacionesBIM({
                     : "Falta Presupuesto"}
                 </span>
               </div>
-              <div className="text-base font-extrabold font-mono mt-0.5">
+              <div className="text-base font-bold kpi-num mt-0.5">
                 {seleccionStats.diferencia >= 0 ? "+" : "-"}
                 {formatMoney(Math.abs(seleccionStats.diferencia), decimalsMoney)}
               </div>
-              <div className="text-[10px] font-semibold">
+              <div className="text-[10px] font-medium">
                 {seleccionStats.diferencia >= 0
                   ? isEn
                     ? "Fits current cash"
@@ -1145,7 +1145,7 @@ export default function TabHabitacionesBIM({
               <button
                 type="button"
                 onClick={handleAutoSugerirPorCaja}
-                className="steel-btn-primary px-3 py-2 rounded-xl text-xs font-extrabold text-center inline-flex items-center justify-center gap-1.5"
+                className="steel-btn-primary px-3 py-2 rounded-lg text-xs font-semibold text-center inline-flex items-center justify-center gap-1.5"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{isEn ? "Auto-Fit Cash" : "Sugerir qué cabe"}</span>
@@ -1154,7 +1154,7 @@ export default function TabHabitacionesBIM({
                 type="button"
                 onClick={handleExportPdfInsumos}
                 disabled={selectedItems.length === 0 || exportingPdf}
-                className="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-50 inline-flex items-center justify-center gap-1.5 shadow-sm transition"
+                className="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-50 inline-flex items-center justify-center gap-1.5 transition"
               >
                 {exportingPdf ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1175,9 +1175,9 @@ export default function TabHabitacionesBIM({
                 type="button"
                 onClick={handleExportCsvSelection}
                 disabled={selectedItems.length === 0}
-                className="px-3 py-1.5 rounded-xl text-[11px] font-bold border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 disabled:opacity-50 inline-flex items-center justify-center gap-1.5"
+                className="px-3 py-1.5 rounded-lg text-[11px] font-semibold border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-800 disabled:opacity-50 inline-flex items-center justify-center gap-1.5 transition"
               >
-                <FileSpreadsheet className="w-3.5 h-3.5" />
+                <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" />
                 <span>{isEn ? "Export Selection CSV" : "Exportar Selección CSV"}</span>
               </button>
             </div>
@@ -1371,28 +1371,28 @@ export default function TabHabitacionesBIM({
               <div
                 key={grp.room}
                 className={`bento-card !p-4 space-y-3 transition-all ${
-                  someChecked ? "ring-2 ring-slate-800/80" : ""
+                  someChecked ? "border-emerald-500/60 ring-1 ring-emerald-500/25" : ""
                 }`}
               >
-                <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-200">
+                <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-zinc-200">
                   <label className="flex items-center gap-2.5 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={allChecked}
                       onChange={() => toggleRoomAll(grp.items)}
-                      className="accent-slate-900 w-4 h-4 rounded"
+                      className="accent-emerald-600 w-4 h-4 rounded"
                     />
                     <div>
-                      <div className="text-sm font-extrabold text-slate-900 leading-tight flex items-center gap-1.5">
-                        <DoorOpen className="w-4 h-4 text-slate-700 shrink-0" />
+                      <div className="text-sm font-bold text-zinc-950 leading-tight flex items-center gap-1.5">
+                        <DoorOpen className="w-4 h-4 text-emerald-600 shrink-0" />
                         <span>{localizeRoomName(grp.room, lang)}</span>
                       </div>
-                      <div className="text-[11px] text-slate-500 font-medium mt-0.5">
+                      <div className="text-[11px] text-zinc-500 font-medium tabular-nums mt-0.5">
                         {grp.items.length} {isEn ? "activities" : "actividades"} •{" "}
                         {formatQty(grp.totalArea, "m²", 1)} {displayAreaUnit}{" "}
                         {isEn ? "area" : "acumulados"}
                         {grp.pctEjec > 0 && (
-                          <span className="ml-2 inline-block px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">
+                          <span className="ml-2 inline-block px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold text-[10px]">
                             {grp.pctEjec.toFixed(0)}% {isEn ? "completed" : "ejecutado"}
                           </span>
                         )}
@@ -1401,7 +1401,7 @@ export default function TabHabitacionesBIM({
                   </label>
 
                   <div className="text-right shrink-0">
-                    <div className="text-[10px] font-bold uppercase text-slate-500">
+                    <div className="text-[10px] font-semibold uppercase text-zinc-500">
                       {incluirAiu
                         ? isEn
                           ? "Total w/ Indirects"
@@ -1410,7 +1410,7 @@ export default function TabHabitacionesBIM({
                         ? "Direct Cost"
                         : "Costo Directo"}
                     </div>
-                    <div className="text-base font-extrabold font-mono text-slate-900">
+                    <div className="text-base font-bold kpi-num text-zinc-950">
                       {formatMoney(grp.totalConAiu, decimalsMoney)}
                     </div>
                   </div>
@@ -1440,30 +1440,30 @@ export default function TabHabitacionesBIM({
                         const dispQty = convertQty(it.quantity, it.unit, lang);
                         const dispUnit = unitLabel(it.unit);
                         return (
-                          <tr key={it.id} className={checked ? "bg-slate-200/45" : ""}>
+                          <tr key={it.id} className={checked ? "bg-emerald-50/40" : ""}>
                             <td className="py-2 pr-1 align-top">
                               <input
                                 type="checkbox"
                                 checked={checked}
                                 onChange={() => toggleItem(it.id)}
-                                className="accent-slate-900 mt-0.5"
+                                className="accent-emerald-600 mt-0.5"
                               />
                             </td>
                             <td className="py-2 pr-2">
-                              <div className="font-bold text-slate-900 leading-snug">
+                              <div className="font-semibold text-zinc-900 leading-snug">
                                 {localizeActivity(it.activityLabel, lang)}
                               </div>
-                              <div className="text-[10px] font-mono text-slate-500">
+                              <div className="text-[10px] text-zinc-500 tabular-nums">
                                 {localizeTerm(it.sourceComment, lang)}
                                 {execQty > 0 && (
-                                  <span className="ml-1.5 text-emerald-700 font-bold">
+                                  <span className="ml-1.5 text-emerald-700 font-semibold">
                                     • {isEn ? "Exec:" : "Ejec:"} {formatQty(execQty, it.unit, 1)}{" "}
                                     {dispUnit}
                                   </span>
                                 )}
                               </div>
                               {it.pendingVerify && it.quantity === 0 && (
-                                <span className="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[9px]">
+                                <span className="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold text-[9px]">
                                   {isEn
                                     ? `Cut in scroll — enter ${dispUnit} or upload .txt`
                                     : "Cortado en scroll — digita m² o sube .txt"}
@@ -1480,15 +1480,15 @@ export default function TabHabitacionesBIM({
                                   onChange={(e) =>
                                     handleUpdateQtyDisplay(it.id, it.unit, e.target.value)
                                   }
-                                  className="w-16 text-right rounded border border-slate-300 bg-white px-1 py-0.5 font-mono font-bold text-slate-900 text-xs"
+                                  className="w-16 text-right rounded border border-zinc-200 bg-white px-1 py-0.5 tabular-nums font-semibold text-zinc-900 text-xs"
                                 />
-                                <span className="text-[10px] text-slate-500">{dispUnit}</span>
+                                <span className="text-[10px] text-zinc-500">{dispUnit}</span>
                               </div>
                             </td>
-                            <td className="py-2 text-right font-mono text-slate-600 align-top">
+                            <td className="py-2 text-right tabular-nums text-zinc-600 align-top">
                               {formatUnitMoney(pu, it.unit)}
                             </td>
-                            <td className="py-2 text-right font-mono font-extrabold text-slate-900 align-top">
+                            <td className="py-2 text-right tabular-nums font-bold text-zinc-950 align-top">
                               {formatMoney(subtotal, decimalsMoney)}
                             </td>
                           </tr>
@@ -1585,7 +1585,7 @@ export default function TabHabitacionesBIM({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
-              <thead className="bg-[#181E24] text-white font-bold">
+              <thead className="bg-[#0A0A0A] text-white font-semibold">
                 <tr>
                   <th className="p-2.5">
                     {isEn ? "Material / Technical Specification" : "Insumo / Especificación Técnica"}
@@ -1605,7 +1605,7 @@ export default function TabHabitacionesBIM({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-zinc-100">
                 {materialesSeleccion.map((mat) => {
                   const key = `${mat.insumo}||${mat.unidad}`;
                   const puCop = matPriceOverrides[key] ?? mat.precioUnitRef;
@@ -1618,22 +1618,22 @@ export default function TabHabitacionesBIM({
                       ? Math.round(buyDisp).toLocaleString(isEn ? "en-US" : "es-CO")
                       : buyDisp.toFixed(2);
                   return (
-                    <tr key={`${mat.insumo}-${mat.unidad}`} className="hover:bg-slate-100/60">
+                    <tr key={`${mat.insumo}-${mat.unidad}`} className="hover:bg-zinc-50">
                       <td className="p-2.5">
-                        <div className="font-bold text-slate-900">
+                        <div className="font-semibold text-zinc-900">
                           {localizeRoomMaterialName(mat.insumo, lang)}
                         </div>
-                        <span className="inline-block mt-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+                        <span className="inline-block mt-0.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-600 border border-zinc-200">
                           {isEn ? ROOM_CATEGORY_EN[mat.categoria] || mat.categoria : mat.categoria}
                         </span>
                       </td>
-                      <td className="p-2.5 text-center font-mono text-slate-600">
+                      <td className="p-2.5 text-center tabular-nums text-zinc-600">
                         {localizeRoomMaterialUnit(mat.unidad, lang)}
                       </td>
-                      <td className="p-2.5 text-right font-mono text-slate-600">
+                      <td className="p-2.5 text-right tabular-nums text-zinc-600">
                         {formatQty(mat.cantidad, mat.unidad, 2)}
                       </td>
-                      <td className="p-2.5 text-right font-mono font-extrabold text-emerald-700">
+                      <td className="p-2.5 text-right tabular-nums font-bold text-emerald-700">
                         {buyFormatted}
                       </td>
                       <td className="p-2.5 text-right">
@@ -1647,10 +1647,10 @@ export default function TabHabitacionesBIM({
                             const nextCop = val * fxRate * factor;
                             setMatPriceOverrides((prev) => ({ ...prev, [key]: nextCop }));
                           }}
-                          className="w-24 text-right rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono font-bold text-slate-900 text-xs"
+                          className="w-24 text-right rounded border border-zinc-200 bg-white px-1.5 py-0.5 tabular-nums font-semibold text-zinc-900 text-xs"
                         />
                       </td>
-                      <td className="p-2.5 text-right font-mono font-extrabold text-slate-900">
+                      <td className="p-2.5 text-right tabular-nums font-bold text-zinc-950">
                         {formatMoney(subtotalCop, decimalsMoney)}
                       </td>
                     </tr>
@@ -1658,13 +1658,13 @@ export default function TabHabitacionesBIM({
                 })}
               </tbody>
               <tfoot>
-                <tr className="bg-[#181E24] text-white">
-                  <td colSpan={5} className="p-3 font-extrabold text-xs uppercase tracking-wide">
+                <tr className="bg-[#0A0A0A] text-white">
+                  <td colSpan={5} className="p-3 font-semibold text-xs uppercase tracking-wide">
                     {isEn
                       ? "Total Estimated Material Purchase Budget (Hardware Store Ref.)"
                       : "Total Estimado Presupuesto de Insumos (Compra en Ferretería)"}
                   </td>
-                  <td className="p-3 text-right font-mono font-extrabold text-sm text-emerald-300">
+                  <td className="p-3 text-right kpi-num font-bold text-sm text-emerald-400">
                     {formatMoney(totalMaterialesRefCop, decimalsMoney)}
                   </td>
                 </tr>

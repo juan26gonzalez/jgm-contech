@@ -694,8 +694,13 @@ export default function GerenciaBim5DPage() {
           />
         )}
 
-        <footer className="pt-4 pb-2 text-center text-[11px] text-slate-600 font-semibold">
-          JGM ConTech • {tr.appSlogan} • ISO 19650 • BIM 3D / 4D / 5D • Engineering Platform
+        <footer className="pt-5 pb-3 border-t border-neutral-200/80 text-center space-y-1">
+          <p className="text-[11px] font-bold text-neutral-700">
+            © 2026 Juan González Mendoza · JGM ConTech · Todos los derechos reservados.
+          </p>
+          <p className="text-[10.5px] text-neutral-500 font-medium">
+            Gerencia BIM 5D · ISO 19650 · {tr.appSlogan}
+          </p>
         </footer>
       </main>
 

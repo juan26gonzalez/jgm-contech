@@ -180,16 +180,16 @@ export default function TabActasCorte({
     <div className="space-y-5">
       <div className="bento-card flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <span className="p-2.5 rounded-xl bg-[#181E24] text-emerald-300 border border-emerald-400/25 shrink-0">
+          <span className="p-2.5 rounded-xl bg-[#0A0A0A] text-emerald-400 border border-white/10 shrink-0">
             <FileSpreadsheet className="w-5 h-5" />
           </span>
           <div>
-            <h2 className="text-base font-extrabold text-slate-900">
+            <h2 className="text-base font-bold tracking-tight text-zinc-950">
               {isEn
                 ? "Progress Payment Certificates & Contractual Billing"
                 : "Actas de Corte de Obra & Liquidación de Facturación"}
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-zinc-500">
               {isEn
                 ? `Automated certificate settlement with Indirects (AIU), advance amortization, retainage & 19% VAT on profit fee (${currency} • Imperial).`
                 : `Liquidación contractual automática con AIU, amortización de anticipo, retención en garantía e IVA sobre Utilidad (${currency}).`}
@@ -198,19 +198,19 @@ export default function TabActasCorte({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <label className="font-bold text-slate-700">
+          <label className="font-semibold text-zinc-700">
             {isEn ? "Cert. No." : "Acta No."}
           </label>
           <input
             value={numeroActa}
             onChange={(e) => setNumeroActa(e.target.value)}
-            className="w-16 rounded-lg border border-slate-300 px-2.5 py-2 font-mono font-bold text-center"
+            className="w-16 rounded-lg border border-zinc-200 px-2.5 py-2 tabular-nums font-bold text-center text-zinc-950"
           />
           <button
             type="button"
             onClick={handleDownloadCuentaCobroPdf}
             disabled={loadingPdf}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl steel-btn-primary font-extrabold shadow-sm disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg steel-btn-primary font-semibold disabled:opacity-60"
           >
             <ReceiptText className="w-3.5 h-3.5" />
             <span>
@@ -227,7 +227,7 @@ export default function TabActasCorte({
             type="button"
             onClick={handleDownloadExcel}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-sm disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold disabled:opacity-60 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             <span>
@@ -262,39 +262,43 @@ export default function TabActasCorte({
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="bento-card border-l-4 border-l-slate-700">
-          <div className="text-[11px] font-bold uppercase text-slate-500">
+        <div className="bento-card !p-4">
+          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
+            <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
             {isEn ? "Direct Earned Subtotal" : "Subtotal Costo Directo"}
           </div>
-          <div className="kpi-num text-xl font-extrabold text-slate-900 mt-1">
+          <div className="kpi-num text-xl font-bold text-zinc-950 mt-1.5">
             {formatMoney(cd)}
           </div>
         </div>
-        <div className="bento-card border-l-4 border-l-slate-800">
-          <div className="text-[11px] font-bold uppercase text-slate-500">
+        <div className="bento-card !p-4">
+          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0A0A0A]" />
             {isEn
               ? `Gross Certified (+ AIU ${(params.pct_a + params.pct_i + params.pct_u).toFixed(1)}%)`
               : `Valor Bruto (+ AIU ${(params.pct_a + params.pct_i + params.pct_u).toFixed(1)}%)`}
           </div>
-          <div className="kpi-num text-xl font-extrabold text-slate-900 mt-1">
+          <div className="kpi-num text-xl font-bold text-zinc-950 mt-1.5">
             {formatMoney(bruto)}
           </div>
         </div>
-        <div className="bento-card border-l-4 border-l-amber-500">
-          <div className="text-[11px] font-bold uppercase text-slate-500">
+        <div className="bento-card !p-4">
+          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
+            <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
             {isEn
               ? "Deductions (Advance + Retainage)"
               : "Deducciones (Anticipo + Ret.)"}
           </div>
-          <div className="kpi-num text-xl font-extrabold text-amber-700 mt-1">
+          <div className="kpi-num text-xl font-bold text-rose-600 mt-1.5">
             - {formatMoney(dedAnt + dedGar)}
           </div>
         </div>
-        <div className="bento-card border-l-4 border-l-emerald-500 bg-emerald-50/40">
-          <div className="text-[11px] font-bold uppercase text-emerald-700">
+        <div className="steel-panel-dark rounded-2xl p-4 text-white">
+          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
             {isEn ? "Net Amount Payable (+ VAT)" : "Valor Neto a Pagar (+ IVA U)"}
           </div>
-          <div className="kpi-num text-xl font-extrabold text-emerald-800 mt-1">
+          <div className="kpi-num text-xl font-bold text-emerald-400 mt-1.5">
             {formatMoney(netoPagar)}
           </div>
         </div>
@@ -303,90 +307,90 @@ export default function TabActasCorte({
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
         <div className="xl:col-span-5 bento-card">
           <div className="flex items-center gap-2 mb-3">
-            <ReceiptText className="w-4 h-4 text-emerald-700" />
-            <h3 className="text-sm font-extrabold text-slate-900">
+            <ReceiptText className="w-4 h-4 text-emerald-600" />
+            <h3 className="text-sm font-bold text-zinc-950">
               {isEn
                 ? "Financial Liquidation Breakdown"
                 : "Desglose de Liquidación Económica"}
             </h3>
           </div>
           <table className="w-full text-xs border-collapse">
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-zinc-100">
               <tr>
-                <td className="py-2 font-semibold">
+                <td className="py-2 font-semibold text-zinc-900">
                   {isEn ? "Direct Earned Cost Subtotal" : "Subtotal Costo Directo"}
                 </td>
-                <td className="py-2 text-right font-mono font-bold">
+                <td className="py-2 text-right tabular-nums font-bold text-zinc-950">
                   {formatMoney(cd)}
                 </td>
               </tr>
               <tr>
-                <td className="py-2 text-slate-600">
+                <td className="py-2 text-zinc-600">
                   {isEn
                     ? `(+) Administration (${params.pct_a}%)`
                     : `(+) Administración (${params.pct_a}%)`}
                 </td>
-                <td className="py-2 text-right font-mono">{formatMoney(valA)}</td>
+                <td className="py-2 text-right tabular-nums text-zinc-800">{formatMoney(valA)}</td>
               </tr>
               <tr>
-                <td className="py-2 text-slate-600">
+                <td className="py-2 text-zinc-600">
                   {isEn
                     ? `(+) Contingencies (${params.pct_i}%)`
                     : `(+) Imprevistos (${params.pct_i}%)`}
                 </td>
-                <td className="py-2 text-right font-mono">{formatMoney(valI)}</td>
+                <td className="py-2 text-right tabular-nums text-zinc-800">{formatMoney(valI)}</td>
               </tr>
               <tr>
-                <td className="py-2 text-slate-600">
+                <td className="py-2 text-zinc-600">
                   {isEn
                     ? `(+) Profit Fee (${params.pct_u}%)`
                     : `(+) Utilidad (${params.pct_u}%)`}
                 </td>
-                <td className="py-2 text-right font-mono">{formatMoney(valU)}</td>
+                <td className="py-2 text-right tabular-nums text-zinc-800">{formatMoney(valU)}</td>
               </tr>
-              <tr className="bg-slate-50 font-bold">
+              <tr className="bg-zinc-50 font-semibold text-zinc-950">
                 <td className="py-2 px-2">
                   {isEn
                     ? `(=) Gross Cert No. ${numeroActa}`
                     : `(=) Valor Bruto Acta No. ${numeroActa}`}
                 </td>
-                <td className="py-2 px-2 text-right font-mono">
+                <td className="py-2 px-2 text-right tabular-nums">
                   {formatMoney(bruto)}
                 </td>
               </tr>
               <tr>
-                <td className="py-2 text-red-600">
+                <td className="py-2 text-rose-600">
                   {isEn
                     ? `(-) Advance Amortization (${params.pct_anticipo}%)`
                     : `(-) Amortización Anticipo (${params.pct_anticipo}%)`}
                 </td>
-                <td className="py-2 text-right font-mono text-red-600">
+                <td className="py-2 text-right tabular-nums text-rose-600">
                   - {formatMoney(dedAnt)}
                 </td>
               </tr>
               <tr>
-                <td className="py-2 text-red-600">
+                <td className="py-2 text-rose-600">
                   {isEn
                     ? `(-) Warranty Retainage (${params.pct_garantia}%)`
                     : `(-) Retención Garantía (${params.pct_garantia}%)`}
                 </td>
-                <td className="py-2 text-right font-mono text-red-600">
+                <td className="py-2 text-right tabular-nums text-rose-600">
                   - {formatMoney(dedGar)}
                 </td>
               </tr>
               <tr>
-                <td className="py-2 text-slate-600">
+                <td className="py-2 text-zinc-600">
                   {isEn
                     ? "(+) 19% VAT on Profit Fee"
                     : "(+) IVA 19% sobre Utilidad"}
                 </td>
-                <td className="py-2 text-right font-mono">{formatMoney(ivaU)}</td>
+                <td className="py-2 text-right tabular-nums text-zinc-800">{formatMoney(ivaU)}</td>
               </tr>
-              <tr className="bg-emerald-50 text-emerald-900 font-extrabold text-sm">
-                <td className="py-2.5 px-2">
+              <tr className="bg-[#0A0A0A] text-white font-bold text-sm">
+                <td className="py-2.5 px-2.5 rounded-bl-lg">
                   {isEn ? "(=) NET INVOICEABLE AMOUNT" : "(=) NETO A FACTURAR"}
                 </td>
-                <td className="py-2.5 px-2 text-right font-mono">
+                <td className="py-2.5 px-2.5 text-right kpi-num text-emerald-400 rounded-br-lg">
                   {formatMoney(netoPagar)}
                 </td>
               </tr>
@@ -396,15 +400,15 @@ export default function TabActasCorte({
 
         <div className="xl:col-span-7 bento-card overflow-hidden">
           <div className="flex items-center gap-2 mb-3">
-            <ClipboardList className="w-4 h-4 text-emerald-700" />
-            <h3 className="text-sm font-extrabold text-slate-900">
+            <ClipboardList className="w-4 h-4 text-emerald-600" />
+            <h3 className="text-sm font-bold text-zinc-950">
               {isEn
                 ? `Executed Work Items Included (${ejecutados.length})`
                 : `Ítems Ejecutados Incluidos en el Corte (${ejecutados.length})`}
             </h3>
           </div>
           {ejecutados.length === 0 ? (
-            <div className="text-xs text-slate-500 py-8 text-center">
+            <div className="text-xs text-zinc-500 py-8 text-center">
               {isEn
                 ? "No executed quantities have been recorded for this project yet."
                 : "No hay cantidades ejecutadas registradas en Supabase para este proyecto aún."}
@@ -412,7 +416,7 @@ export default function TabActasCorte({
           ) : (
             <div className="overflow-x-auto max-h-80">
               <table className="w-full text-xs text-left border-collapse">
-                <thead className="bg-slate-100 text-slate-700 font-bold sticky top-0">
+                <thead className="bg-[#0A0A0A] text-white font-semibold sticky top-0">
                   <tr>
                     <th className="p-2">{isEn ? "Item" : "Ítem"}</th>
                     <th className="p-2">{isEn ? "Work Activity" : "Actividad"}</th>
@@ -424,18 +428,18 @@ export default function TabActasCorte({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-zinc-100">
                   {ejecutados.map((r) => (
-                    <tr key={r.Item}>
-                      <td className="p-2 font-mono font-bold">{r.Item}</td>
-                      <td className="p-2 font-semibold">
+                    <tr key={r.Item} className="hover:bg-zinc-50">
+                      <td className="p-2 tabular-nums font-semibold text-zinc-600">{r.Item}</td>
+                      <td className="p-2 font-semibold text-zinc-900">
                         {localizeActivity(r.Actividad, lang)}
                       </td>
-                      <td className="p-2 text-right font-mono whitespace-nowrap">
+                      <td className="p-2 text-right tabular-nums text-zinc-700 whitespace-nowrap">
                         {formatQty(r.Cantidad_Ejecutada, r.Unidad)}{" "}
                         {unitLabel(r.Unidad)}
                       </td>
-                      <td className="p-2 text-right font-mono font-bold text-emerald-700 whitespace-nowrap">
+                      <td className="p-2 text-right tabular-nums font-bold text-emerald-700 whitespace-nowrap">
                         {formatMoney(r.Costo_Ejecutado)}
                       </td>
                     </tr>

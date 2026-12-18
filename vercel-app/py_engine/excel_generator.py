@@ -27,7 +27,7 @@ def generar_plantilla_excel_presupuesto():
     for col_idx in range(1, 7):
         cell = ws.cell(row=1, column=col_idx)
         cell.font = Font(bold=True, color="FFFFFF")
-        cell.fill = PatternFill(start_color="181E24", end_color="181E24", fill_type="solid")
+        cell.fill = PatternFill(start_color="0A0A0A", end_color="0A0A0A", fill_type="solid")
         cell.alignment = Alignment(horizontal="center")
     buf = io.BytesIO()
     wb.save(buf)
@@ -102,19 +102,19 @@ def generar_acta_corte_excel(
 
     font_title = Font(name="Calibri", size=14, bold=True, color="FFFFFF")
     font_header = Font(name="Calibri", size=9, bold=True, color="FFFFFF")
-    font_bold = Font(name="Calibri", size=9, bold=True, color="0F172A")
-    font_normal = Font(name="Calibri", size=9, color="1E293B")
+    font_bold = Font(name="Calibri", size=9, bold=True, color="09090B")
+    font_normal = Font(name="Calibri", size=9, color="27272A")
 
-    fill_navy = PatternFill(start_color="181E24", end_color="181E24", fill_type="solid")
-    fill_blue = PatternFill(start_color="047857", end_color="047857", fill_type="solid")
-    fill_gray = PatternFill(start_color="F2F5F4", end_color="F2F5F4", fill_type="solid")
+    fill_navy = PatternFill(start_color="0A0A0A", end_color="0A0A0A", fill_type="solid")
+    fill_blue = PatternFill(start_color="059669", end_color="059669", fill_type="solid")
+    fill_gray = PatternFill(start_color="F4F4F5", end_color="F4F4F5", fill_type="solid")
     fill_highlight = PatternFill(start_color="ECFDF5", end_color="ECFDF5", fill_type="solid")
 
     border_thin = Border(
-        left=Side(style="thin", color="CBD5E1"),
-        right=Side(style="thin", color="CBD5E1"),
-        top=Side(style="thin", color="CBD5E1"),
-        bottom=Side(style="thin", color="CBD5E1"),
+        left=Side(style="thin", color="E4E4E7"),
+        right=Side(style="thin", color="E4E4E7"),
+        top=Side(style="thin", color="E4E4E7"),
+        bottom=Side(style="thin", color="E4E4E7"),
     )
 
     ws.merge_cells("A1:H1")

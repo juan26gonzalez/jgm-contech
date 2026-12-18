@@ -85,14 +85,14 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
 
   return (
     <main
-      className="min-h-screen relative overflow-hidden bg-[#0A0A0A] text-white flex items-center justify-center p-4 sm:p-6"
+      className="min-h-screen relative overflow-x-hidden bg-[#0A0A0A] text-white flex items-center justify-center p-3 sm:p-6"
       style={{
         backgroundImage:
           "radial-gradient(circle at 18% 18%, rgba(16, 185, 129, 0.11), transparent 46%), linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px)",
         backgroundSize: "100% 100%, 40px 40px, 40px 40px",
       }}
     >
-      <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 rounded-2xl overflow-hidden shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)] border border-white/10 bg-[#111113]/95 backdrop-blur-xl">
+      <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_32px_90px_-20px_rgba(0,0,0,0.95)] border border-white/10 bg-[#111113]/95 backdrop-blur-xl">
         {/* Left Minimalist Obsidian Brand Panel */}
         <div className="hidden md:flex md:col-span-6 flex-col justify-between p-9 bg-[#0D0D0F] border-r border-white/[0.08]">
           <div className="space-y-6">
@@ -210,30 +210,30 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
         </div>
 
         {/* Right Executive Access Panel */}
-        <div className="md:col-span-6 bg-white text-slate-900 p-6 sm:p-8 flex flex-col justify-center space-y-4">
+        <div className="md:col-span-6 bg-white text-neutral-900 p-5 sm:p-8 flex flex-col justify-center space-y-4">
           {/* Mobile-only compact header */}
-          <div className="flex md:hidden items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div className="flex md:hidden items-center justify-between gap-2 pb-3.5 border-b border-neutral-200/80">
             <div className="flex items-center gap-2.5 min-w-0">
               <img
                 src="/logo-mark.png"
                 alt="JGM ConTech"
-                className="w-10 h-10 rounded-xl shadow-sm shrink-0"
+                className="w-10 h-10 rounded-xl shadow-xs shrink-0 border border-neutral-200"
               />
               <div className="min-w-0">
-                <div className="text-[10px] font-extrabold tracking-widest uppercase text-emerald-700">
-                  JGM ConTech · 5D
+                <div className="text-[10px] font-bold tracking-[0.14em] uppercase text-emerald-700">
+                  JGM ConTech · ISO 19650
                 </div>
-                <h1 className="text-sm font-extrabold text-slate-900 truncate">
-                  {tr.login.subtitle}
+                <h1 className="text-base font-extrabold text-[#0A0A0A] leading-tight">
+                  Gerencia BIM 5D
                 </h1>
               </div>
             </div>
-            <div className="inline-flex items-center rounded-lg bg-slate-100 border border-slate-200 p-0.5 text-[10px] font-bold shrink-0">
+            <div className="inline-flex items-center rounded-xl bg-neutral-100 border border-neutral-200 p-0.5 text-[11px] font-bold shrink-0">
               <button
                 type="button"
                 onClick={() => setLang("es")}
-                className={`px-2 py-0.5 rounded-md ${
-                  lang === "es" ? "bg-[#181E24] text-white" : "text-slate-600"
+                className={`px-2.5 py-1.5 rounded-lg transition-colors ${
+                  lang === "es" ? "bg-[#0A0A0A] text-white" : "text-neutral-600"
                 }`}
               >
                 ES
@@ -241,8 +241,8 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
               <button
                 type="button"
                 onClick={() => setLang("en")}
-                className={`px-2 py-0.5 rounded-md ${
-                  lang === "en" ? "bg-[#181E24] text-white" : "text-slate-600"
+                className={`px-2.5 py-1.5 rounded-lg transition-colors ${
+                  lang === "en" ? "bg-[#0A0A0A] text-white" : "text-neutral-600"
                 }`}
               >
                 EN
@@ -251,10 +251,11 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
           </div>
 
           {/* Demo Showcase Primary CTA */}
-          <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200/90 p-4 space-y-2.5">
-            <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+          <div className="rounded-2xl bg-neutral-50 border border-neutral-200 p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-bold uppercase tracking-wider text-neutral-600">
               <span>{tr.login.demoDivider}</span>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 {isEn ? "Open Access" : "Acceso Libre"}
               </span>
             </div>
@@ -262,13 +263,13 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
             <button
               type="button"
               onClick={() => onAuthenticated(createDemoSession())}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 px-4 transition-colors shadow-sm"
+              className="w-full min-h-[46px] flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm py-3 px-4 transition-all shadow-xs"
             >
               <Compass className="w-4 h-4" />
               <span>{tr.login.demoBtn}</span>
             </button>
 
-            <p className="text-[11px] text-slate-600 text-center leading-relaxed">
+            <p className="text-[11.5px] text-neutral-600 text-center leading-relaxed">
               {tr.login.demoHint}
             </p>
           </div>
@@ -344,7 +345,7 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
                       placeholder="usuario@jgmcontech.com"
                       required
                       autoComplete="email"
-                      className="w-full rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none transition"
+                      className="w-full min-h-[44px] rounded-xl border border-neutral-300 bg-neutral-50 focus:bg-white pl-9 pr-3 py-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none transition"
                     />
                   </div>
                 </div>
@@ -367,7 +368,7 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
                         placeholder="••••••••"
                         required
                         autoComplete="current-password"
-                        className="w-full rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white pl-9 pr-9 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none transition"
+                        className="w-full min-h-[44px] rounded-xl border border-neutral-300 bg-neutral-50 focus:bg-white pl-9 pr-10 py-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none transition"
                       />
                       <button
                         type="button"
@@ -414,7 +415,7 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
                 <button
                   type="submit"
                   disabled={submitting || !HAS_SUPABASE_CONFIG}
-                  className="w-full rounded-xl bg-[#181E24] hover:bg-emerald-700 text-white py-2.5 text-xs font-extrabold flex items-center justify-center gap-2 transition shadow-sm disabled:opacity-50"
+                  className="w-full min-h-[46px] rounded-xl bg-[#0A0A0A] hover:bg-neutral-800 text-white py-3 text-sm font-bold flex items-center justify-center gap-2 transition active:scale-[0.99] shadow-xs disabled:opacity-50"
                 >
                   <span>
                     {submitting
@@ -445,31 +446,38 @@ export default function LoginGate({ onAuthenticated }: LoginGateProps) {
             </div>
           )}
 
-          <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-            <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              {tr.login.footerNote}
-            </span>
-            <div className="inline-flex items-center gap-3 shrink-0">
-              <a
-                href={BITACORA_APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-bold text-[#181E24] hover:text-emerald-700 transition-colors"
-              >
-                <Smartphone className="w-3.5 h-3.5 text-amber-600" />
-                <span>{isEn ? "Field Log" : "Bitácora"}</span>
-              </a>
-              <a
-                href={ACTAS_APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-bold text-[#181E24] hover:text-emerald-700 transition-colors"
-              >
-                <ClipboardCheck className="w-3.5 h-3.5 text-blue-600" />
-                <span>{isEn ? "Site Acts" : "Actas"}</span>
-              </a>
+          <div className="pt-3.5 border-t border-neutral-200/80 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-500">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                {tr.login.footerNote}
+              </span>
+              <div className="inline-flex items-center gap-3 shrink-0">
+                <a
+                  href={BITACORA_APP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-bold text-[#0A0A0A] hover:text-emerald-700 transition-colors"
+                >
+                  <Smartphone className="w-3.5 h-3.5 text-amber-500" />
+                  <span>{isEn ? "Field Log" : "Bitácora"}</span>
+                </a>
+                <a
+                  href={ACTAS_APP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-bold text-[#0A0A0A] hover:text-sky-600 transition-colors"
+                >
+                  <ClipboardCheck className="w-3.5 h-3.5 text-sky-500" />
+                  <span>{isEn ? "Site Acts" : "Actas"}</span>
+                </a>
+              </div>
             </div>
+            <p className="text-[10.5px] font-medium text-neutral-400 text-center">
+              {isEn
+                ? "© 2026 Juan González Mendoza · JGM ConTech. All rights reserved."
+                : "© 2026 Juan González Mendoza · JGM ConTech. Todos los derechos reservados."}
+            </p>
           </div>
         </div>
       </div>

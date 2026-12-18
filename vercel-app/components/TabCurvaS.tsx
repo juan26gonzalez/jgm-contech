@@ -938,10 +938,10 @@ export default function TabCurvaS({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#181E24] text-emerald-300">
+              <span className="text-[10px] font-semibold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#0A0A0A] text-emerald-400">
                 MS Project 4D · EVM Control
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                 {isCustomSchedule
                   ? isEn
                     ? "Imported MS Project Schedule"
@@ -951,26 +951,26 @@ export default function TabCurvaS({
                   : "Línea Base APU Auto-4D"}
               </span>
             </div>
-            <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-slate-800 shrink-0" />
+            <h3 className="text-lg font-bold tracking-tight text-zinc-950 flex items-center gap-2">
+              <TrendingUp className="w-5 h-5 text-emerald-600 shrink-0" />
               <span>
                 {isEn
                   ? "S-Curve, Earned Value Management (EVM) & MS Project 4D Gantt"
                   : "Curva S, Gestión del Valor Ganado (EVM) & Diagrama de Gantt MS Project"}
               </span>
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-zinc-500 mt-0.5">
               {isEn ? (
                 <>
                   Master schedule synchronized live with actual field progress from{" "}
-                  <span className="font-semibold text-slate-700">Cloud Field Log</span> for{" "}
-                  <span className="font-semibold text-slate-700">{proyecto.nombre}</span>.
+                  <span className="font-semibold text-zinc-700">Cloud Field Log</span> for{" "}
+                  <span className="font-semibold text-zinc-700">{proyecto.nombre}</span>.
                 </>
               ) : (
                 <>
                   Cronograma maestro sincronizado en vivo con la ejecución reportada en{" "}
-                  <span className="font-semibold text-slate-700">Bitácora Cloud</span> para{" "}
-                  <span className="font-semibold text-slate-700">{proyecto.nombre}</span>.
+                  <span className="font-semibold text-zinc-700">Bitácora Cloud</span> para{" "}
+                  <span className="font-semibold text-zinc-700">{proyecto.nombre}</span>.
                 </>
               )}
             </p>
@@ -978,15 +978,15 @@ export default function TabCurvaS({
             {/* Real-time MS Project sync status */}
             <div className="mt-2.5 flex flex-wrap items-center gap-2">
               {syncedMsProjectInfo ? (
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-[11px] font-bold text-emerald-800 shadow-sm">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                   </span>
                   <span>
                     {isEn ? "MS Project Pro 2021: Online" : "MS Project Profesional 2021: En Línea"}
                   </span>
-                  <span className="text-emerald-700 font-medium">
+                  <span className="text-emerald-700 font-medium tabular-nums">
                     ({syncedMsProjectInfo.count} {isEn ? "tasks" : "tareas"} •{" "}
                     {syncedMsProjectInfo.created_at
                       ? new Date(syncedMsProjectInfo.created_at).toLocaleTimeString([], {
@@ -998,8 +998,8 @@ export default function TabCurvaS({
                   </span>
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-300 text-[11px] font-semibold text-slate-700">
-                  <span className="h-2 w-2 rounded-full bg-slate-400"></span>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-[11px] font-semibold text-zinc-600">
+                  <span className="h-2 w-2 rounded-full bg-zinc-400"></span>
                   <span>
                     {isEn
                       ? "MS Project API: Ready to receive sync"
@@ -1012,7 +1012,7 @@ export default function TabCurvaS({
                   type="button"
                   onClick={handleManualLiveRefresh}
                   disabled={refreshingLive}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 transition"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-zinc-200 hover:bg-zinc-50 text-zinc-700 transition"
                   title={
                     isEn
                       ? "Check live updates from Supabase"
@@ -1038,14 +1038,14 @@ export default function TabCurvaS({
             <button
               type="button"
               onClick={() => setShowApiModal(true)}
-              className="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#181E24] hover:bg-emerald-700 text-white shadow-sm flex items-center gap-1.5 cursor-pointer transition"
+              className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#0A0A0A] hover:bg-emerald-600 text-white flex items-center gap-1.5 cursor-pointer transition"
               title={
                 isEn
                   ? "Real-time API for Microsoft Project Desktop 2021"
                   : "API en Tiempo Real para Microsoft Project Desktop 2021"
               }
             >
-              <Zap className="w-3.5 h-3.5" />
+              <Zap className="w-3.5 h-3.5 text-emerald-400" />
               <span>API MS Project 2021</span>
             </button>
             <input
@@ -1059,7 +1059,7 @@ export default function TabCurvaS({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={importing}
-              className="steel-btn-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+              className="steel-btn-primary px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
             >
               {importing ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1079,7 +1079,7 @@ export default function TabCurvaS({
             <button
               type="button"
               onClick={() => setShowAddForm((v) => !v)}
-              className="px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer inline-flex items-center gap-1.5"
+              className="px-3 py-2 rounded-lg text-xs font-semibold bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 cursor-pointer inline-flex items-center gap-1.5"
             >
               {showAddForm ? (
                 <>
@@ -1096,16 +1096,16 @@ export default function TabCurvaS({
             <button
               type="button"
               onClick={handleExportCsv}
-              className="px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer inline-flex items-center gap-1.5"
+              className="px-3 py-2 rounded-lg text-xs font-semibold bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 cursor-pointer inline-flex items-center gap-1.5"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" />
               <span>{isEn ? "Export CSV" : "Exportar CSV"}</span>
             </button>
             {isCustomSchedule && (
               <button
                 type="button"
                 onClick={handleResetDefaultGantt}
-                className="px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 cursor-pointer inline-flex items-center gap-1.5"
+                className="px-3 py-2 rounded-lg text-xs font-semibold bg-zinc-100 border border-zinc-200 text-zinc-700 hover:bg-zinc-200 cursor-pointer inline-flex items-center gap-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>{isEn ? "Restore Baseline" : "Restaurar Base"}</span>
@@ -1114,7 +1114,7 @@ export default function TabCurvaS({
             <button
               type="button"
               onClick={() => setShowMsProjectHelp((v) => !v)}
-              className="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer inline-flex items-center gap-1.5"
+              className="px-2.5 py-2 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-600 hover:bg-zinc-200 cursor-pointer inline-flex items-center gap-1.5"
               title={
                 isEn
                   ? "How to export from Microsoft Project"
@@ -1285,10 +1285,10 @@ export default function TabCurvaS({
         </div>
 
         {/* 4D Cutoff Interactive Slider */}
-        <div className="rounded-2xl border border-slate-200 bg-slate-50/90 px-4 py-3 flex flex-wrap items-center gap-4">
+        <div className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-slate-700" />
-            <span className="text-xs font-extrabold text-slate-800">
+            <Calendar className="w-4 h-4 text-emerald-600" />
+            <span className="text-xs font-bold text-zinc-900">
               {isEn ? "4D Cutoff / Simulator:" : "Corte / Simulador 4D:"}
             </span>
             <input
@@ -1297,19 +1297,19 @@ export default function TabCurvaS({
               onChange={(e) => {
                 if (e.target.value) setFechaCorte(e.target.value);
               }}
-              className="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800"
+              className="px-2.5 py-1 rounded-lg border border-zinc-200 bg-white text-xs font-semibold tabular-nums text-zinc-900"
             />
             <button
               type="button"
               onClick={() => setFechaCorte(getTodayIso())}
-              className="px-2.5 py-1 rounded-lg bg-[#181E24] text-white text-[11px] font-bold hover:bg-emerald-700 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-[#0A0A0A] text-white text-[11px] font-semibold hover:bg-emerald-600 transition cursor-pointer"
             >
               {isEn ? "Today" : "Hoy"}
             </button>
           </div>
 
           <div className="flex-1 min-w-[200px] flex items-center gap-3">
-            <span className="text-[11px] font-mono text-slate-500">
+            <span className="text-[11px] tabular-nums text-zinc-500">
               {formatShortDate(curvaSeries.startIso, lang)}
             </span>
             <input
@@ -1321,16 +1321,16 @@ export default function TabCurvaS({
                 const offset = Number(e.target.value) || 0;
                 setFechaCorte(addDaysIso(curvaSeries.startIso, offset));
               }}
-              className="flex-1 accent-slate-800 cursor-pointer"
+              className="flex-1 accent-emerald-600 cursor-pointer"
             />
-            <span className="text-[11px] font-mono text-slate-500">
+            <span className="text-[11px] tabular-nums text-zinc-500">
               {formatShortDate(curvaSeries.endIso, lang)}
             </span>
           </div>
 
-          <div className="text-xs text-slate-600 font-semibold">
+          <div className="text-xs text-zinc-500 font-medium tabular-nums">
             {isEn ? "Total duration:" : "Duración total:"}{" "}
-            <span className="text-slate-900 font-bold">
+            <span className="text-zinc-950 font-bold">
               {curvaSeries.totalDays} {isEn ? "days" : "días"}
             </span>
           </div>
@@ -1484,15 +1484,15 @@ export default function TabCurvaS({
       <div className="bento-card p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h4 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-slate-800 shrink-0" />
+            <h4 className="text-base font-bold tracking-tight text-zinc-950 flex items-center gap-2">
+              <BarChart3 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>
                 {isEn
                   ? "MS Project Gantt Diagram — 4D Schedule Control"
                   : "Diagrama de Gantt MS Project — Control de Plazo 4D"}
               </span>
             </h4>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-zinc-500">
               {isEn
                 ? "Click any task or bar to edit dates, manual % override, or critical path flag."
                 : "Haz clic sobre cualquier actividad o barra para editar fechas, % manual o ruta crítica."}
@@ -1502,18 +1502,18 @@ export default function TabCurvaS({
           <div className="flex flex-wrap items-center gap-2">
             {/* Search */}
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" />
+              <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-2" />
               <input
                 type="text"
                 placeholder={isEn ? "Filter WBS or task..." : "Filtrar EDT o tarea..."}
                 value={busqueda}
                 onChange={(e) => setBusqueda(e.target.value)}
-                className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-300 text-xs w-44 bg-white"
+                className="pl-8 pr-3 py-1.5 rounded-lg border border-zinc-200 text-xs w-44 bg-white"
               />
             </div>
 
             {/* Status filters */}
-            <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-[11px] font-bold">
+            <div className="flex items-center bg-zinc-100 p-0.5 rounded-lg border border-zinc-200 text-[11px] font-semibold">
               {(
                 [
                   {
@@ -1542,10 +1542,10 @@ export default function TabCurvaS({
                   key={item.key}
                   type="button"
                   onClick={() => setFiltroEstado(item.key)}
-                  className={`px-2.5 py-1 rounded-lg transition cursor-pointer inline-flex items-center gap-1 ${
+                  className={`px-2.5 py-1 rounded-md transition cursor-pointer inline-flex items-center gap-1 tabular-nums ${
                     filtroEstado === item.key
-                      ? "bg-[#181E24] text-white shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "bg-[#0A0A0A] text-white shadow-sm"
+                      : "text-zinc-600 hover:text-zinc-950"
                   }`}
                 >
                   {item.icon}
@@ -1555,14 +1555,14 @@ export default function TabCurvaS({
             </div>
 
             {/* Timescale */}
-            <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-[11px] font-bold">
+            <div className="flex items-center bg-zinc-100 p-0.5 rounded-lg border border-zinc-200 text-[11px] font-semibold">
               <button
                 type="button"
                 onClick={() => setEscala("week")}
-                className={`px-2.5 py-1 rounded-lg cursor-pointer ${
+                className={`px-2.5 py-1 rounded-md cursor-pointer ${
                   escala === "week"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-500"
+                    ? "bg-white text-zinc-950 shadow-sm"
+                    : "text-zinc-500"
                 }`}
               >
                 {isEn ? "Weeks" : "Semanas"}
@@ -1570,10 +1570,10 @@ export default function TabCurvaS({
               <button
                 type="button"
                 onClick={() => setEscala("day")}
-                className={`px-2.5 py-1 rounded-lg cursor-pointer ${
+                className={`px-2.5 py-1 rounded-md cursor-pointer ${
                   escala === "day"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-500"
+                    ? "bg-white text-zinc-950 shadow-sm"
+                    : "text-zinc-500"
                 }`}
               >
                 {isEn ? "Days" : "Días"}
@@ -1584,22 +1584,22 @@ export default function TabCurvaS({
             <button
               type="button"
               onClick={() => setMostrarDependencias((v) => !v)}
-              className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold border cursor-pointer inline-flex items-center gap-1 ${
+              className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border cursor-pointer inline-flex items-center gap-1 ${
                 mostrarDependencias
-                  ? "bg-[#181E24] text-white border-[#181E24]"
-                  : "bg-white text-slate-600 border-slate-300"
+                  ? "bg-[#0A0A0A] text-white border-[#0A0A0A]"
+                  : "bg-white text-zinc-600 border-zinc-200"
               }`}
             >
-              <Link2 className="w-3 h-3" />
+              <Link2 className="w-3 h-3 text-emerald-400" />
               <span>{isEn ? "FS Links" : "Enlaces FS"}</span>
             </button>
           </div>
         </div>
 
         {/* Visual Legend */}
-        <div className="flex flex-wrap items-center gap-4 text-[11px] font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2">
+        <div className="flex flex-wrap items-center gap-4 text-[11px] font-medium text-zinc-600 bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2 tabular-nums">
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-2.5 rounded-sm bg-slate-800 inline-block" />
+            <span className="w-3 h-2.5 rounded-sm bg-[#0A0A0A] inline-block" />
             {isEn ? "Chapter / Summary" : "Capítulo / Resumen"}
           </span>
           <span className="flex items-center gap-1.5">
@@ -1607,7 +1607,7 @@ export default function TabCurvaS({
             {isEn ? "Critical Path" : "Ruta Crítica"}
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-2.5 rounded-sm bg-[#181E24] inline-block" />
+            <span className="w-3 h-2.5 rounded-sm bg-zinc-700 inline-block" />
             {isEn ? "In Progress / Normal" : "En Ejecución / Normal"}
           </span>
           <span className="flex items-center gap-1.5">
@@ -1627,14 +1627,14 @@ export default function TabCurvaS({
         </div>
 
         {/* Dual-Pane Container */}
-        <div className="border border-slate-300 rounded-2xl overflow-hidden bg-white shadow-inner">
+        <div className="border border-zinc-200 rounded-xl overflow-hidden bg-white">
           <div className="overflow-x-auto max-h-[560px] overflow-y-auto relative">
             <div className="flex min-w-max">
               {/* LEFT STICKY PANE: WBS Table (compact on mobile so Gantt bars stay visible side-by-side) */}
-              <div className="w-[178px] min-w-[178px] sm:w-[260px] sm:min-w-[260px] lg:w-[495px] lg:min-w-[495px] sticky left-0 z-20 bg-white border-r-2 border-slate-300 shadow-[4px_0_12px_-4px_rgba(15,23,42,0.12)]">
+              <div className="w-[178px] min-w-[178px] sm:w-[260px] sm:min-w-[260px] lg:w-[495px] lg:min-w-[495px] sticky left-0 z-20 bg-white border-r border-zinc-200 shadow-[4px_0_12px_-4px_rgba(0,0,0,0.08)]">
                 <div
                   style={{ height: TIMELINE_HEADER_HEIGHT }}
-                  className="bg-[#181E24] text-slate-100 text-[10px] font-bold uppercase tracking-wider grid grid-cols-[26px_1fr_54px] sm:grid-cols-[34px_1fr_68px] lg:grid-cols-[44px_1fr_62px_62px_38px_52px_52px] items-center px-1.5 lg:px-2 border-b border-slate-700 sticky top-0 z-30"
+                  className="bg-[#0A0A0A] text-zinc-200 text-[10px] font-semibold uppercase tracking-wider grid grid-cols-[26px_1fr_54px] sm:grid-cols-[34px_1fr_68px] lg:grid-cols-[44px_1fr_62px_62px_38px_52px_52px] items-center px-1.5 lg:px-2 border-b border-white/10 sticky top-0 z-30"
                 >
                   <span>{isEn ? "WBS" : "EDT"}</span>
                   <span>{isEn ? "Task / Phase" : "Tarea / Fase"}</span>
@@ -1647,7 +1647,7 @@ export default function TabCurvaS({
 
                 <div>
                   {visibleTasks.length === 0 ? (
-                    <div className="p-6 text-xs text-slate-500 text-center">
+                    <div className="p-6 text-xs text-zinc-500 text-center">
                       {isEn
                         ? "No tasks match the current filter."
                         : "No hay tareas que coincidan con el filtro aplicado."}
@@ -1661,15 +1661,15 @@ export default function TabCurvaS({
                           key={t.id}
                           onClick={() => setSelectedTaskId(t.id)}
                           style={{ height: ROW_HEIGHT }}
-                          className={`grid grid-cols-[26px_1fr_54px] sm:grid-cols-[34px_1fr_68px] lg:grid-cols-[44px_1fr_62px_62px_38px_52px_52px] items-center px-1.5 lg:px-2 border-b border-slate-100 text-[10.5px] lg:text-[11px] cursor-pointer transition-colors ${
+                          className={`grid grid-cols-[26px_1fr_54px] sm:grid-cols-[34px_1fr_68px] lg:grid-cols-[44px_1fr_62px_62px_38px_52px_52px] items-center px-1.5 lg:px-2 border-b border-zinc-100 text-[10.5px] lg:text-[11px] cursor-pointer transition-colors ${
                             t.esResumen
-                              ? "bg-slate-100 font-extrabold text-slate-900"
+                              ? "bg-zinc-100/90 font-bold text-zinc-950"
                               : isSelected
-                              ? "bg-emerald-50 text-slate-900 ring-1 ring-inset ring-emerald-300"
-                              : "bg-white hover:bg-slate-50 text-slate-700"
+                              ? "bg-emerald-50 text-zinc-950 ring-1 ring-inset ring-emerald-400/50"
+                              : "bg-white hover:bg-zinc-50 text-zinc-700"
                           }`}
                         >
-                          <span className="font-mono text-[9.5px] lg:text-[10px] text-slate-500 truncate">
+                          <span className="tabular-nums text-[9.5px] lg:text-[10px] text-zinc-500 truncate">
                             {t.wbs}
                           </span>
                           <div className="flex items-center gap-1 lg:gap-1.5 min-w-0 pr-1 lg:pr-2">
@@ -1686,38 +1686,38 @@ export default function TabCurvaS({
                               {localizedTitle}
                             </span>
                           </div>
-                          <span className="hidden lg:inline text-center font-mono text-[10px] text-slate-500">
+                          <span className="hidden lg:inline text-center tabular-nums text-[10px] text-zinc-500">
                             {formatShortDate(t.inicio, lang)}
                           </span>
-                          <span className="hidden lg:inline text-center font-mono text-[10px] text-slate-500">
+                          <span className="hidden lg:inline text-center tabular-nums text-[10px] text-zinc-500">
                             {formatShortDate(t.fin, lang)}
                           </span>
-                          <span className="hidden lg:inline text-center font-mono text-[10px] text-slate-600">
+                          <span className="hidden lg:inline text-center tabular-nums text-[10px] text-zinc-600">
                             {t.esHito ? "0d" : `${t.duracionDias}d`}
                           </span>
                           <span
-                            className="hidden lg:inline text-right pr-1 font-mono text-[10px] font-semibold text-slate-500"
+                            className="hidden lg:inline text-right pr-1 tabular-nums text-[10px] font-medium text-zinc-500"
                             title={isEn ? "Scheduled % as of cutoff date" : "% Programado a fecha de corte"}
                           >
                             {formatNum(t.pctProgramado, 0)}%
                           </span>
                           <div className="text-right pr-0.5 lg:pr-1 leading-tight">
                             <span
-                              className={`inline-block px-1 lg:px-1.5 py-0.5 rounded text-[9.5px] lg:text-[10px] font-bold kpi-num ${
+                              className={`inline-block px-1 lg:px-1.5 py-0.5 rounded text-[9.5px] lg:text-[10px] font-semibold tabular-nums ${
                                 t.esResumen
-                                  ? "bg-slate-200 text-slate-800"
+                                  ? "bg-zinc-200 text-zinc-900"
                                   : t.pctReal >= 99.5
-                                  ? "bg-emerald-100 text-emerald-800"
+                                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                   : t.estado === "retrasada"
-                                  ? "bg-rose-100 text-rose-700"
+                                  ? "bg-rose-50 text-rose-700 border border-rose-200"
                                   : t.estado === "en_atencion"
-                                  ? "bg-amber-100 text-amber-800"
-                                  : "bg-slate-100 text-slate-700"
+                                  ? "bg-amber-50 text-amber-800 border border-amber-200"
+                                  : "bg-zinc-100 text-zinc-700"
                               }`}
                             >
                               {formatNum(t.pctReal, 0)}%
                             </span>
-                            <div className="lg:hidden text-[8.5px] font-mono text-slate-400">
+                            <div className="lg:hidden text-[8.5px] tabular-nums text-zinc-400">
                               {isEn ? "P:" : "H:"}
                               {formatNum(t.pctProgramado, 0)}%
                             </div>
@@ -1736,14 +1736,14 @@ export default function TabCurvaS({
               >
                 <div
                   style={{ height: TIMELINE_HEADER_HEIGHT }}
-                  className="sticky top-0 z-10 bg-[#181E24] text-slate-100 border-b border-slate-700 select-none"
+                  className="sticky top-0 z-10 bg-[#0A0A0A] text-zinc-200 border-b border-white/10 select-none"
                 >
-                  <div className="relative h-[22px] border-b border-slate-700/80">
+                  <div className="relative h-[22px] border-b border-white/10">
                     {timelineGeometry.months.map((m) => (
                       <div
                         key={m.key}
                         style={{ left: m.leftPx, width: m.widthPx }}
-                        className="absolute top-0 bottom-0 border-r border-slate-700/80 flex items-center px-2 text-[10px] font-extrabold tracking-wider text-slate-200 truncate"
+                        className="absolute top-0 bottom-0 border-r border-white/10 flex items-center px-2 text-[10px] font-semibold tracking-wider text-zinc-100 truncate"
                       >
                         {m.label}
                       </div>
@@ -1755,8 +1755,8 @@ export default function TabCurvaS({
                       <div
                         key={i}
                         style={{ left: tk.leftPx, width: tk.widthPx }}
-                        className={`absolute top-0 bottom-0 border-r border-slate-700/60 flex items-center justify-center text-[10px] font-mono ${
-                          tk.isWeekend ? "bg-slate-800/80 text-slate-400" : "text-slate-300"
+                        className={`absolute top-0 bottom-0 border-r border-white/10 flex items-center justify-center text-[10px] tabular-nums ${
+                          tk.isWeekend ? "bg-white/5 text-zinc-500" : "text-zinc-300"
                         }`}
                       >
                         {tk.label}
@@ -1775,8 +1775,8 @@ export default function TabCurvaS({
                     <div
                       key={i}
                       style={{ left: tk.leftPx, width: tk.widthPx }}
-                      className={`absolute top-0 bottom-0 border-r border-slate-100 pointer-events-none ${
-                        tk.isWeekend ? "bg-slate-100/60" : ""
+                      className={`absolute top-0 bottom-0 border-r border-zinc-100 pointer-events-none ${
+                        tk.isWeekend ? "bg-zinc-100/60" : ""
                       }`}
                     />
                   ))}
@@ -1785,11 +1785,11 @@ export default function TabCurvaS({
                     <div
                       key={`bg-${t.id}`}
                       style={{ top: idx * ROW_HEIGHT, height: ROW_HEIGHT }}
-                      className={`absolute left-0 right-0 border-b border-slate-100 pointer-events-none ${
+                      className={`absolute left-0 right-0 border-b border-zinc-100 pointer-events-none ${
                         t.esResumen
-                          ? "bg-slate-100/80"
+                          ? "bg-zinc-100/75"
                           : idx % 2 === 1
-                          ? "bg-slate-50/40"
+                          ? "bg-zinc-50/40"
                           : ""
                       }`}
                     />
@@ -1810,7 +1810,7 @@ export default function TabCurvaS({
                           refY="3"
                           orient="auto"
                         >
-                          <path d="M0,0 L6,3 L0,6 Z" fill="#64748b" />
+                          <path d="M0,0 L6,3 L0,6 Z" fill="#71717a" />
                         </marker>
                         <marker
                           id="gantt-arrow-crit"
@@ -1828,7 +1828,7 @@ export default function TabCurvaS({
                           key={lk.key}
                           d={lk.pathD}
                           fill="none"
-                          stroke={lk.critical ? "#f43f5e" : "#94a3b8"}
+                          stroke={lk.critical ? "#f43f5e" : "#a1a1aa"}
                           strokeWidth={lk.critical ? 1.4 : 1.1}
                           markerEnd={
                             lk.critical
@@ -1855,7 +1855,7 @@ export default function TabCurvaS({
                           title={`${taskName} (${task.inicio})`}
                         >
                           <div className="w-4 h-4 bg-amber-500 border-2 border-amber-700 rotate-45 shadow-sm group-hover:scale-110 transition-transform" />
-                          <span className="text-[10px] font-extrabold text-amber-800 whitespace-nowrap bg-amber-50/90 px-1.5 py-0.5 rounded border border-amber-200">
+                          <span className="text-[10px] font-semibold tabular-nums text-amber-800 whitespace-nowrap bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
                             {formatShortDate(task.inicio, lang)} · {taskName.replace("◆ ", "")}
                           </span>
                         </div>
@@ -1868,35 +1868,35 @@ export default function TabCurvaS({
                           key={task.id}
                           onClick={() => setSelectedTaskId(task.id)}
                           style={{ top: topRow + 14, left: startX, width: barW }}
-                          className="absolute h-3 bg-slate-800 rounded-t-sm z-[4] cursor-pointer"
+                          className="absolute h-3 bg-[#0A0A0A] rounded-t-sm z-[4] cursor-pointer"
                           title={`${taskName}: ${pctFill.toFixed(1)}%`}
                         >
                           <div
                             style={{ width: `${pctFill}%` }}
-                            className="h-full bg-emerald-400/90 rounded-tl-sm"
+                            className="h-full bg-emerald-500 rounded-tl-sm"
                           />
-                          <div className="absolute -bottom-1.5 left-0 w-1.5 h-2 bg-slate-800" />
-                          <div className="absolute -bottom-1.5 right-0 w-1.5 h-2 bg-slate-800" />
+                          <div className="absolute -bottom-1.5 left-0 w-1.5 h-2 bg-[#0A0A0A]" />
+                          <div className="absolute -bottom-1.5 right-0 w-1.5 h-2 bg-[#0A0A0A]" />
                         </div>
                       );
                     }
 
                     const trackClass = task.rutaCritica
-                      ? "bg-rose-100 border-rose-400"
-                      : "bg-slate-200/80 border-slate-400";
+                      ? "bg-rose-50 border-rose-300"
+                      : "bg-zinc-100 border-zinc-300";
                     const fillClass =
                       pctFill >= 99.5
                         ? "bg-emerald-500"
                         : task.rutaCritica
                         ? "bg-rose-500"
-                        : "bg-[#181E24]";
+                        : "bg-[#0A0A0A]";
 
                     return (
                       <div
                         key={task.id}
                         onClick={() => setSelectedTaskId(task.id)}
                         style={{ top: topRow + 9, left: startX, width: barW }}
-                        className={`absolute h-6 rounded-md border ${trackClass} z-[4] cursor-pointer shadow-sm hover:brightness-95 transition flex items-center overflow-visible`}
+                        className={`absolute h-6 rounded-md border ${trackClass} z-[4] cursor-pointer hover:brightness-95 transition flex items-center overflow-visible`}
                         title={`${task.wbs} · ${taskName}\n${
                           isEn ? "Start" : "Inicio"
                         }: ${task.inicio} | ${isEn ? "Finish" : "Fin"}: ${task.fin}\n${
@@ -1918,11 +1918,11 @@ export default function TabCurvaS({
 
                         <span
                           style={{ left: barW + 6 }}
-                          className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[10px] font-bold text-slate-700 pointer-events-none inline-flex items-center gap-1"
+                          className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[10px] font-semibold tabular-nums text-zinc-700 pointer-events-none inline-flex items-center gap-1"
                         >
                           <span>
                             {formatNum(pctFill, 0)}%{" "}
-                            <span className="font-normal text-slate-400">
+                            <span className="font-normal text-zinc-400">
                               ({isEn ? "Plan" : "Hoy"} {formatNum(task.pctProgramado, 0)}%)
                             </span>
                           </span>
@@ -1939,7 +1939,7 @@ export default function TabCurvaS({
                       style={{ left: timelineGeometry.corteX }}
                       className="absolute top-0 bottom-0 w-0.5 bg-rose-600 z-[8] pointer-events-none"
                     >
-                      <div className="sticky top-0 -translate-x-1/2 bg-rose-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-b shadow whitespace-nowrap">
+                      <div className="sticky top-0 -translate-x-1/2 bg-rose-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-b shadow whitespace-nowrap">
                         {isEn ? "4D CUTOFF" : "CORTE 4D"}
                       </div>
                     </div>
@@ -1953,29 +1953,29 @@ export default function TabCurvaS({
 
       {/* SELECTED TASK QUICK EDITOR */}
       {selectedTask && (
-        <div className="bento-card p-5 border-2 border-slate-900/15 bg-slate-50 space-y-4">
+        <div className="bento-card p-5 border border-zinc-300 bg-zinc-50 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded bg-[#181E24] text-emerald-300 text-[10px] font-mono font-bold">
+                <span className="px-2 py-0.5 rounded bg-[#0A0A0A] text-emerald-400 text-[10px] tabular-nums font-semibold">
                   {isEn ? "WBS" : "EDT"} {selectedTask.wbs}
                 </span>
-                <span className="text-xs font-bold text-slate-500">
+                <span className="text-xs font-semibold text-zinc-500">
                   {localizeChapter(selectedTask.capitulo || "General", lang)}
                 </span>
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
                     selectedTask.estado === "completada"
-                      ? "bg-emerald-100 text-emerald-800"
+                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                       : selectedTask.estado === "retrasada"
-                      ? "bg-rose-100 text-rose-700"
-                      : "bg-slate-200 text-slate-700"
+                      ? "bg-rose-50 text-rose-700 border border-rose-200"
+                      : "bg-zinc-200 text-zinc-700"
                   }`}
                 >
                   {localizeGanttStatus(selectedTask.estado, selectedTask.estadoLabel, lang)}
                 </span>
               </div>
-              <h5 className="text-sm font-extrabold text-slate-900 mt-1">
+              <h5 className="text-sm font-bold text-zinc-950 mt-1">
                 {localizeGanttTaskName(selectedTask, lang)}
               </h5>
             </div>
@@ -1984,7 +1984,7 @@ export default function TabCurvaS({
               <button
                 type="button"
                 onClick={() => handleDeleteTask(selectedTask.id)}
-                className="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100 cursor-pointer inline-flex items-center gap-1"
+                className="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold hover:bg-rose-100 cursor-pointer inline-flex items-center gap-1"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>{isEn ? "Delete" : "Eliminar"}</span>
@@ -1992,7 +1992,7 @@ export default function TabCurvaS({
               <button
                 type="button"
                 onClick={() => setSelectedTaskId(null)}
-                className="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100 cursor-pointer inline-flex items-center gap-1"
+                className="px-3 py-1.5 rounded-lg bg-white border border-zinc-200 text-zinc-700 text-xs font-semibold hover:bg-zinc-100 cursor-pointer inline-flex items-center gap-1"
               >
                 <span>{isEn ? "Close" : "Cerrar"}</span>
                 <X className="w-3.5 h-3.5" />
@@ -2002,7 +2002,7 @@ export default function TabCurvaS({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
             <div>
-              <label className="block text-[10px] font-bold uppercase text-slate-500 mb-1">
+              <label className="block text-[10px] font-semibold uppercase text-zinc-500 mb-1">
                 {isEn ? "Start Date" : "Fecha Comienzo"}
               </label>
               <input
@@ -2012,12 +2012,12 @@ export default function TabCurvaS({
                   if (e.target.value)
                     handleUpdateSelectedTask({ inicio: e.target.value });
                 }}
-                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold"
+                className="w-full px-2.5 py-1.5 rounded-lg border border-zinc-200 bg-white font-semibold tabular-nums"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-slate-500 mb-1">
+              <label className="block text-[10px] font-semibold uppercase text-zinc-500 mb-1">
                 {isEn ? "Finish Date" : "Fecha Fin"}
               </label>
               <input
@@ -2027,12 +2027,12 @@ export default function TabCurvaS({
                   if (e.target.value)
                     handleUpdateSelectedTask({ fin: e.target.value });
                 }}
-                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold"
+                className="w-full px-2.5 py-1.5 rounded-lg border border-zinc-200 bg-white font-semibold tabular-nums"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-slate-500 mb-1">
+              <label className="block text-[10px] font-semibold uppercase text-zinc-500 mb-1">
                 {isEn ? "Manual % (if unlinked)" : "% Manual (si no vincula APU)"}
               </label>
               <input
@@ -2045,28 +2045,29 @@ export default function TabCurvaS({
                     pctManual: Math.min(100, Math.max(0, Number(e.target.value) || 0)),
                   })
                 }
-                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold"
+                className="w-full px-2.5 py-1.5 rounded-lg border border-zinc-200 bg-white font-semibold tabular-nums"
               />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold uppercase text-slate-500 mb-1">
+              <label className="block text-[10px] font-semibold uppercase text-zinc-500 mb-1">
                 {isEn ? "Planned vs. Actual" : "Programado a Corte / Real"}
               </label>
-              <div className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white font-mono text-xs text-slate-700">
+              <div className="px-2.5 py-1.5 rounded-lg border border-zinc-200 bg-white tabular-nums text-xs text-zinc-700 font-medium">
                 {isEn ? "Plan" : "Prog"}: {selectedTask.pctProgramado.toFixed(1)}% ·{" "}
                 {isEn ? "Act" : "Real"}: {selectedTask.pctReal.toFixed(1)}%
               </div>
             </div>
 
             <div className="flex items-end">
-              <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-slate-700 cursor-pointer w-full">
+              <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-zinc-200 bg-white font-semibold text-zinc-700 cursor-pointer w-full">
                 <input
                   type="checkbox"
                   checked={Boolean(selectedTask.rutaCritica)}
                   onChange={(e) =>
                     handleUpdateSelectedTask({ rutaCritica: e.target.checked })
                   }
+                  className="accent-rose-600"
                 />
                 <Flame className="w-3.5 h-3.5 text-rose-500" />
                 <span>{isEn ? "Critical Path" : "Ruta Crítica"}</span>
@@ -2170,18 +2171,18 @@ export default function TabCurvaS({
 
       {/* API & VBA MODAL */}
       {showApiModal && (
-        <div className="fixed inset-0 z-50 bg-[#14191E]/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-[#181E24] text-white">
+        <div className="fixed inset-0 z-50 bg-[#0A0A0A]/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl border border-zinc-200 shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="p-5 border-b border-white/10 flex items-center justify-between bg-[#0A0A0A] text-white">
               <div className="flex items-center gap-3">
-                <Zap className="w-6 h-6 text-amber-400 shrink-0" />
+                <Zap className="w-5 h-5 text-emerald-400 shrink-0" />
                 <div>
-                  <h3 className="text-base font-extrabold tracking-tight">
+                  <h3 className="text-base font-bold tracking-tight">
                     {isEn
                       ? "Real-Time API · Microsoft Project Professional 2021"
                       : "API en Tiempo Real · Microsoft Project Profesional 2021"}
                   </h3>
-                  <p className="text-xs text-slate-300">
+                  <p className="text-xs text-zinc-400">
                     {isEn
                       ? "Instant synchronization between Desktop MS Project and your 4D S-Curve & Gantt."
                       : "Sincronización instantánea de tu cronograma de escritorio con la Curva S y Plazo 4D"}
@@ -2191,7 +2192,7 @@ export default function TabCurvaS({
               <button
                 type="button"
                 onClick={() => setShowApiModal(false)}
-                className="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 flex items-center justify-center text-sm font-bold transition cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-white/10 text-zinc-300 hover:text-white hover:bg-white/20 flex items-center justify-center text-sm font-bold transition cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2263,7 +2264,7 @@ export default function TabCurvaS({
                         setCopiedVba(true);
                         setTimeout(() => setCopiedVba(false), 2500);
                       }}
-                      className="px-3.5 py-1.5 rounded-lg bg-[#181E24] hover:bg-emerald-700 text-white font-bold transition flex items-center gap-1.5 shrink-0 cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-lg bg-[#0A0A0A] hover:bg-emerald-600 text-white font-semibold transition flex items-center gap-1.5 shrink-0 cursor-pointer"
                     >
                       {copiedVba ? (
                         <Check className="w-3.5 h-3.5" />
@@ -2282,7 +2283,7 @@ export default function TabCurvaS({
                     </button>
                   </div>
 
-                  <div className="rounded-xl border border-emerald-400/20 bg-[#14191E] p-4 font-mono text-[11px] text-emerald-300 overflow-x-auto max-h-[380px] shadow-inner">
+                  <div className="rounded-xl border border-white/10 bg-[#0A0A0A] p-4 font-mono text-[11px] text-emerald-400 overflow-x-auto max-h-[380px] shadow-inner">
                     <pre>{VBA_MSPROJECT_SYNC_CODE}</pre>
                   </div>
                 </div>
@@ -2412,7 +2413,7 @@ export default function TabCurvaS({
                       type="button"
                       onClick={handleTestApi}
                       disabled={testingApi}
-                      className="px-4 py-2.5 rounded-xl bg-[#181E24] hover:bg-emerald-700 text-white font-bold transition flex items-center gap-2 disabled:opacity-60 cursor-pointer shadow-sm"
+                      className="px-4 py-2.5 rounded-lg bg-[#0A0A0A] hover:bg-emerald-600 text-white font-semibold transition flex items-center gap-2 disabled:opacity-60 cursor-pointer"
                     >
                       {testingApi ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -2446,7 +2447,7 @@ export default function TabCurvaS({
                   </div>
 
                   {Boolean(testApiResult?.details) && (
-                    <div className="rounded-xl border border-emerald-400/20 bg-[#14191E] text-emerald-300 p-3 font-mono text-[11px] overflow-x-auto">
+                    <div className="rounded-xl border border-white/10 bg-[#0A0A0A] text-emerald-400 p-3 font-mono text-[11px] overflow-x-auto">
                       <pre>{JSON.stringify(testApiResult?.details, null, 2)}</pre>
                     </div>
                   )}
@@ -2472,7 +2473,7 @@ export default function TabCurvaS({
                 <button
                   type="button"
                   onClick={() => setShowApiModal(false)}
-                  className="px-4 py-1.5 rounded-lg bg-[#181E24] hover:bg-emerald-700 text-white font-bold transition cursor-pointer"
+                  className="px-4 py-1.5 rounded-lg bg-[#0A0A0A] hover:bg-emerald-600 text-white font-semibold transition cursor-pointer"
                 >
                   {isEn ? "Close" : "Cerrar"}
                 </button>

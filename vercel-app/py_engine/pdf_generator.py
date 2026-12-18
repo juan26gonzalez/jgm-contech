@@ -57,16 +57,16 @@ class PresupuestoCanvas(canvas.Canvas):
     def draw_page_decorations(self, page_count):
         self.saveState()
         self.setFont("Helvetica", 7.5)
-        self.setFillColor(colors.HexColor("#64748b"))
+        self.setFillColor(colors.HexColor("#71717a"))
 
         if self._pageNumber > 1:
-            self.setStrokeColor(colors.HexColor("#cbd5e1"))
+            self.setStrokeColor(colors.HexColor("#e4e4e7"))
             self.setLineWidth(0.5)
             self.line(36, 756, 576, 756)
             self.drawString(36, 760, f"JGM ConTech • {self.doc_title[:60]}")
             self.drawRightString(576, 760, self.doc_badge)
 
-        self.setStrokeColor(colors.HexColor("#cbd5e1"))
+        self.setStrokeColor(colors.HexColor("#e4e4e7"))
         self.setLineWidth(0.5)
         self.line(36, 36, 576, 36)
         self.drawString(36, 26, self.footer_txt)
@@ -171,7 +171,7 @@ def _resolver_actores_proyecto(proyecto_actual, ctx):
 
 
 def _obtener_logo_jgm_flowable(size=38):
-    """Carga el logo oficial Grafito + Menta de JGM ConTech (embebido para Vercel Serverless y local)."""
+    """Carga el logo oficial Obsidian + Emerald (Cubo Corte) de JGM ConTech (embebido para Vercel Serverless y local)."""
     if JGM_LOGO_PNG_B64:
         try:
             raw = base64.b64decode(JGM_LOGO_PNG_B64)
@@ -366,10 +366,10 @@ def _construir_bloque_honorarios_pdf(
 
     t_hon = Table(rows, colWidths=[280, 100, 160])
     t_style = [
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f2f5f4")),
-        ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor("#181e24")),
-        ("LINEBELOW", (0, 1), (-1, -2), 0.45, colors.HexColor("#e2e8f0")),
-        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#181e24")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f4f4f5")),
+        ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor("#0a0a0a")),
+        ("LINEBELOW", (0, 1), (-1, -2), 0.45, colors.HexColor("#e4e4e7")),
+        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#0a0a0a")),
         ("TOPPADDING", (0, 0), (-1, -1), 4.5),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 4.5),
         ("LEFTPADDING", (0, 0), (-1, -1), 6),
@@ -379,13 +379,13 @@ def _construir_bloque_honorarios_pdf(
     if solo_consultoria:
         t_style.append(("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#ffffff")))
     if desc_row_idx is not None:
-        t_style.append(("BACKGROUND", (0, desc_row_idx), (-1, desc_row_idx), colors.HexColor("#f0fdf4")))
+        t_style.append(("BACKGROUND", (0, desc_row_idx), (-1, desc_row_idx), colors.HexColor("#ecfdf5")))
     t_hon.setStyle(TableStyle(t_style))
 
     if cfg_hon.get("ocultar_condicion_comercial", False):
         return [t_hon]
 
-    note_style = ParagraphStyle("HonNote", parent=c_txt, fontSize=7.4, leading=10.2, alignment=4, textColor=colors.HexColor("#1e293b"))
+    note_style = ParagraphStyle("HonNote", parent=c_txt, fontSize=7.4, leading=10.2, alignment=4, textColor=colors.HexColor("#27272a"))
     notas_html = []
     if cfg_hon.get("bonificable", True):
         if is_en:
@@ -413,9 +413,9 @@ def _construir_bloque_honorarios_pdf(
     )
     nota_box = Table([[Paragraph("<br/>".join(notas_html), note_style)]], colWidths=[540])
     nota_box.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f2f5f4")),
+        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fafafa")),
         ("LINEBEFORE", (0, 0), (0, -1), 2.0, colors.HexColor("#10b981")),
-        ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#dce3e0")),
+        ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#e4e4e7")),
         ("TOPPADDING", (0, 0), (-1, -1), 5),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
         ("LEFTPADDING", (0, 0), (-1, -1), 7),
@@ -467,14 +467,14 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
     )
     styles = getSampleStyleSheet()
 
-    title_style = ParagraphStyle("DocTitle", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=12.5 if is_en else 13.0, leading=15.5, textColor=colors.HexColor("#0f172a"))
-    subtitle_style = ParagraphStyle("DocSub", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.5, leading=10.5, textColor=colors.HexColor("#047857"))
-    sec_heading = ParagraphStyle("SecHead", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.4, leading=11, textColor=colors.HexColor("#047857"))
-    cell_text = ParagraphStyle("CellText", parent=styles["Normal"], fontName="Helvetica", fontSize=7.3, leading=9.5, textColor=colors.HexColor("#334155"))
-    cell_text_bold = ParagraphStyle("CellTextBold", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.3, leading=9.5, textColor=colors.HexColor("#0f172a"))
+    title_style = ParagraphStyle("DocTitle", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=12.5 if is_en else 13.0, leading=15.5, textColor=colors.HexColor("#0a0a0a"))
+    subtitle_style = ParagraphStyle("DocSub", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.5, leading=10.5, textColor=colors.HexColor("#059669"))
+    sec_heading = ParagraphStyle("SecHead", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.4, leading=11, textColor=colors.HexColor("#059669"))
+    cell_text = ParagraphStyle("CellText", parent=styles["Normal"], fontName="Helvetica", fontSize=7.3, leading=9.5, textColor=colors.HexColor("#3f3f46"))
+    cell_text_bold = ParagraphStyle("CellTextBold", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.3, leading=9.5, textColor=colors.HexColor("#0a0a0a"))
     cell_chap = ParagraphStyle("CellChap", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.5, leading=9.5, textColor=colors.HexColor("#047857"))
-    cell_right = ParagraphStyle("CellRight", parent=styles["Normal"], fontName="Helvetica", fontSize=7.3, leading=9.5, alignment=2, textColor=colors.HexColor("#0f172a"))
-    cell_right_bold = ParagraphStyle("CellRightBold", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.3, leading=9.5, alignment=2, textColor=colors.HexColor("#0f172a"))
+    cell_right = ParagraphStyle("CellRight", parent=styles["Normal"], fontName="Helvetica", fontSize=7.3, leading=9.5, alignment=2, textColor=colors.HexColor("#0a0a0a"))
+    cell_right_bold = ParagraphStyle("CellRightBold", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.3, leading=9.5, alignment=2, textColor=colors.HexColor("#0a0a0a"))
 
     story = []
     fecha_actual_str = datetime.now().strftime("%Y-%m-%d" if is_en else "%d/%m/%Y")
@@ -536,7 +536,7 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
         ("LEFTPADDING", (0, 0), (-1, -1), 0),
         ("RIGHTPADDING", (0, 0), (-1, -1), 0),
     ]))
-    story.extend([header_table, Spacer(1, 3), HRFlowable(width="100%", thickness=1.2, color=colors.HexColor("#059669"), spaceAfter=8, spaceBefore=3)])
+    story.extend([header_table, Spacer(1, 3), HRFlowable(width="100%", thickness=1.2, color=colors.HexColor("#10b981"), spaceAfter=8, spaceBefore=3)])
 
     actores = _resolver_actores_proyecto(proyecto_actual, ctx)
     txt_cliente = f"<b>{_esc_xml(actores['contratante_nom'])}</b>"
@@ -573,10 +573,10 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
     ]
     meta_table = Table(meta_data, colWidths=[82, 182, 106, 170])
     meta_table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f8fafc")),
-        ("LINEBEFORE", (0, 0), (0, -1), 2.2, colors.HexColor("#059669")),
-        ("LINEBELOW", (0, 0), (-1, 0), 0.45, colors.HexColor("#e2e8f0")),
-        ("BOX", (0, 0), (-1, -1), 0.45, colors.HexColor("#e2e8f0")),
+        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fafafa")),
+        ("LINEBEFORE", (0, 0), (0, -1), 2.2, colors.HexColor("#10b981")),
+        ("LINEBELOW", (0, 0), (-1, 0), 0.45, colors.HexColor("#e4e4e7")),
+        ("BOX", (0, 0), (-1, -1), 0.45, colors.HexColor("#e4e4e7")),
         ("TOPPADDING", (0, 0), (-1, -1), 4.5),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 4.5),
         ("LEFTPADDING", (0, 0), (-1, -1), 7),
@@ -620,9 +620,9 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
 
     t_caps = Table(tabla_caps_data, colWidths=[290, 155, 95])
     t_caps.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f8fafc")),
-        ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor("#0f172a")),
-        ("LINEBELOW", (0, 1), (-1, -2), 0.45, colors.HexColor("#e2e8f0")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f4f4f5")),
+        ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor("#0a0a0a")),
+        ("LINEBELOW", (0, 1), (-1, -2), 0.45, colors.HexColor("#e4e4e7")),
         ("LINEABOVE", (0, -1), (-1, -1), 0.8, colors.HexColor("#10b981")),
         ("LINEBELOW", (0, -1), (-1, -1), 0.8, colors.HexColor("#10b981")),
         ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#ecfdf5")),
@@ -644,19 +644,20 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
         Spacer(1, 3),
     ])
     matriz_headers = [
-        Paragraph(f"<b>{'Item' if is_en else 'Ítem'}</b>", ParagraphStyle("MTh1", parent=cell_text_bold, alignment=1)),
-        Paragraph(f"<b>{'Description' if is_en else 'Descripción de la Actividad / Material'}</b>", cell_text_bold),
-        Paragraph(f"<b>{'Unit' if is_en else 'Und'}</b>", ParagraphStyle("MTh3", parent=cell_text_bold, alignment=1)),
-        Paragraph(f"<b>{'Qty' if is_en else 'Cant.'}</b>", cell_right_bold),
-        Paragraph(f"<b>{'Unit Rate' if is_en else 'P. Unit.'} ({curr})</b>", cell_right_bold),
-        Paragraph(f"<b>{'Subtotal'} ({curr})</b>", cell_right_bold),
+        Paragraph(f"<b>{'Item' if is_en else 'Ítem'}</b>", ParagraphStyle("MTh1", parent=cell_text_bold, alignment=1, textColor=colors.white)),
+        Paragraph(f"<b>{'Description' if is_en else 'Descripción de la Actividad / Material'}</b>", ParagraphStyle("MTh2", parent=cell_text_bold, textColor=colors.white)),
+        Paragraph(f"<b>{'Unit' if is_en else 'Und'}</b>", ParagraphStyle("MTh3", parent=cell_text_bold, alignment=1, textColor=colors.white)),
+        Paragraph(f"<b>{'Qty' if is_en else 'Cant.'}</b>", ParagraphStyle("MTh4", parent=cell_right_bold, textColor=colors.white)),
+        Paragraph(f"<b>{'Unit Rate' if is_en else 'P. Unit.'} ({curr})</b>", ParagraphStyle("MTh5", parent=cell_right_bold, textColor=colors.white)),
+        Paragraph(f"<b>{'Subtotal'} ({curr})</b>", ParagraphStyle("MTh6", parent=cell_right_bold, textColor=colors.white)),
     ]
     matriz_rows = [matriz_headers]
     cap_actual = None
     table_styles = [
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f8fafc")),
-        ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor("#0f172a")),
-        ("LINEBELOW", (0, 1), (-1, -1), 0.4, colors.HexColor("#e2e8f0")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0a0a0a")),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor("#10b981")),
+        ("LINEBELOW", (0, 1), (-1, -1), 0.4, colors.HexColor("#e4e4e7")),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("TOPPADDING", (0, 0), (-1, -1), 3),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
@@ -782,11 +783,11 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
             ]
         t_liq = Table(liq_data, colWidths=[280, 100, 160])
         t_liq.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f2f5f4")),
-            ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor("#181e24")),
-            ("LINEBELOW", (0, 1), (-1, -2), 0.45, colors.HexColor("#e2e8f0")),
-            ("BACKGROUND", (0, 5), (-1, 5), colors.HexColor("#f8fafc")),
-            ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#181e24")),
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f4f4f5")),
+            ("LINEBELOW", (0, 0), (-1, 0), 1.1, colors.HexColor("#0a0a0a")),
+            ("LINEBELOW", (0, 1), (-1, -2), 0.45, colors.HexColor("#e4e4e7")),
+            ("BACKGROUND", (0, 5), (-1, 5), colors.HexColor("#fafafa")),
+            ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#0a0a0a")),
             ("TOPPADDING", (0, 0), (-1, -1), 3),
             ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
             ("LEFTPADDING", (0, 0), (-1, -1), 6),
@@ -855,12 +856,12 @@ def generar_presupuesto_pdf(df_5d_in, params_liquidacion, proyecto_actual, cfg_h
 
 
 def _construir_membrete_contrato_pdf(titulo_doc, codigo_doc, modalidad_doc, proy_nombre, ubicacion_actual, fecha_str, is_en=False):
-    """Construye el membrete institucional JGM ConTech Grafito + Menta para contratos PDF."""
+    """Construye el membrete institucional JGM ConTech Obsidian + Emerald para contratos PDF."""
     styles = getSampleStyleSheet()
-    title_st = ParagraphStyle("CTitle", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=13.0, leading=16.0, textColor=colors.HexColor("#181e24"))
-    sub_st = ParagraphStyle("CSub", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.5, leading=10.5, textColor=colors.HexColor("#047857"))
-    meta_st = ParagraphStyle("CMeta", parent=styles["Normal"], fontName="Helvetica", fontSize=7.4, leading=9.5, textColor=colors.HexColor("#334155"))
-    right_st = ParagraphStyle("CRight", parent=styles["Normal"], fontName="Helvetica", fontSize=7.4, leading=9.5, alignment=2, textColor=colors.HexColor("#475569"))
+    title_st = ParagraphStyle("CTitle", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=13.0, leading=16.0, textColor=colors.HexColor("#0a0a0a"))
+    sub_st = ParagraphStyle("CSub", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.5, leading=10.5, textColor=colors.HexColor("#059669"))
+    meta_st = ParagraphStyle("CMeta", parent=styles["Normal"], fontName="Helvetica", fontSize=7.4, leading=9.5, textColor=colors.HexColor("#3f3f46"))
+    right_st = ParagraphStyle("CRight", parent=styles["Normal"], fontName="Helvetica", fontSize=7.4, leading=9.5, alignment=2, textColor=colors.HexColor("#52525b"))
 
     logo_fl = _obtener_logo_jgm_flowable(36)
     left_inner = Table(
@@ -903,12 +904,12 @@ def _crear_estilos_legales_pdf():
     """Retorna estilos tipográficos unificados para contratos jurídicos."""
     styles = getSampleStyleSheet()
     return {
-        "legal_body": ParagraphStyle("LegalBody", parent=styles["Normal"], fontName="Helvetica", fontSize=8.4, leading=11.8, alignment=4, textColor=colors.HexColor("#1e293b"), spaceAfter=5),
-        "clause_hdr": ParagraphStyle("ClauseHdr", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.6, leading=11.5, textColor=colors.HexColor("#047857"), spaceBefore=6, spaceAfter=2),
-        "cell_txt": ParagraphStyle("LCell", parent=styles["Normal"], fontName="Helvetica", fontSize=7.4, leading=9.5, textColor=colors.HexColor("#1e293b")),
-        "cell_bold": ParagraphStyle("LCellB", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.4, leading=9.5, textColor=colors.HexColor("#181e24")),
-        "cell_right": ParagraphStyle("LCellR", parent=styles["Normal"], fontName="Helvetica", fontSize=7.4, leading=9.5, alignment=2, textColor=colors.HexColor("#181e24")),
-        "cell_right_bold": ParagraphStyle("LCellRB", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.4, leading=9.5, alignment=2, textColor=colors.HexColor("#181e24")),
+        "legal_body": ParagraphStyle("LegalBody", parent=styles["Normal"], fontName="Helvetica", fontSize=8.4, leading=11.8, alignment=4, textColor=colors.HexColor("#27272a"), spaceAfter=5),
+        "clause_hdr": ParagraphStyle("ClauseHdr", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.6, leading=11.5, textColor=colors.HexColor("#059669"), spaceBefore=6, spaceAfter=2),
+        "cell_txt": ParagraphStyle("LCell", parent=styles["Normal"], fontName="Helvetica", fontSize=7.4, leading=9.5, textColor=colors.HexColor("#27272a")),
+        "cell_bold": ParagraphStyle("LCellB", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.4, leading=9.5, textColor=colors.HexColor("#0a0a0a")),
+        "cell_right": ParagraphStyle("LCellR", parent=styles["Normal"], fontName="Helvetica", fontSize=7.4, leading=9.5, alignment=2, textColor=colors.HexColor("#0a0a0a")),
+        "cell_right_bold": ParagraphStyle("LCellRB", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.4, leading=9.5, alignment=2, textColor=colors.HexColor("#0a0a0a")),
     }
 
 
@@ -1003,9 +1004,9 @@ def generar_contrato_cliente_pdf(df_5d_in, params_liquidacion, proyecto_actual, 
         ])
     t_items = Table(t_rows, colWidths=[34, 240, 34, 54, 83, 95], repeatRows=1)
     t_items.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#181e24")),
-        ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#cbd5e1")),
-        ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#e2e8f0")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0a0a0a")),
+        ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#d4d4d8")),
+        ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#e4e4e7")),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("TOPPADDING", (0, 0), (-1, -1), 2.5),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
@@ -1075,10 +1076,10 @@ def generar_contrato_cliente_pdf(df_5d_in, params_liquidacion, proyecto_actual, 
 
     t_val = Table(liq_rows, colWidths=[300, 100, 140])
     t_val.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f2f5f4")),
-        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#181e24")),
-        ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#cbd5e1")),
-        ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#e2e8f0")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f4f4f5")),
+        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#0a0a0a")),
+        ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#d4d4d8")),
+        ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#e4e4e7")),
         ("TOPPADDING", (0, 0), (-1, -1), 3),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
         ("LEFTPADDING", (0, 0), (-1, -1), 6),
@@ -1345,10 +1346,10 @@ def generar_subcontrato_oficial_pdf(df_items_sub_in, proyecto_actual, cfg, doc_o
 
     t_sub = Table(t_rows, colWidths=[34, 240, 34, 54, 83, 95], repeatRows=1)
     t_sub.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#181e24")),
-        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#181e24")),
-        ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#cbd5e1")),
-        ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#e2e8f0")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0a0a0a")),
+        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#0a0a0a")),
+        ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#d4d4d8")),
+        ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#e4e4e7")),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("TOPPADDING", (0, 0), (-1, -1), 2.5),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
@@ -1513,7 +1514,7 @@ def generar_presupuesto_insumos_pdf(
         fontName="Helvetica-Bold",
         fontSize=12.5 if is_en else 13.0,
         leading=16,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.HexColor("#0a0a0a"),
     )
     subtitle_style = ParagraphStyle(
         "InsDocSub",
@@ -1521,7 +1522,7 @@ def generar_presupuesto_insumos_pdf(
         fontName="Helvetica-Bold",
         fontSize=9,
         leading=12,
-        textColor=colors.HexColor("#047857"),
+        textColor=colors.HexColor("#059669"),
     )
     sec_heading = ParagraphStyle(
         "InsSecHead",
@@ -1529,7 +1530,7 @@ def generar_presupuesto_insumos_pdf(
         fontName="Helvetica-Bold",
         fontSize=9,
         leading=12,
-        textColor=colors.HexColor("#047857"),
+        textColor=colors.HexColor("#059669"),
     )
     cell_txt = ParagraphStyle(
         "InsCellTxt",
@@ -1537,7 +1538,7 @@ def generar_presupuesto_insumos_pdf(
         fontName="Helvetica",
         fontSize=7.2,
         leading=9.2,
-        textColor=colors.HexColor("#1e293b"),
+        textColor=colors.HexColor("#27272a"),
     )
     cell_bold = ParagraphStyle(
         "InsCellBold",
@@ -1545,7 +1546,7 @@ def generar_presupuesto_insumos_pdf(
         fontName="Helvetica-Bold",
         fontSize=7.2,
         leading=9.2,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.HexColor("#0a0a0a"),
     )
     cell_center = ParagraphStyle(
         "InsCellCenter",
@@ -1554,7 +1555,7 @@ def generar_presupuesto_insumos_pdf(
         fontSize=7.2,
         leading=9.2,
         alignment=1,
-        textColor=colors.HexColor("#1e293b"),
+        textColor=colors.HexColor("#27272a"),
     )
     cell_right = ParagraphStyle(
         "InsCellRight",
@@ -1563,7 +1564,7 @@ def generar_presupuesto_insumos_pdf(
         fontSize=7.2,
         leading=9.2,
         alignment=2,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.HexColor("#0a0a0a"),
     )
     cell_rbold = ParagraphStyle(
         "InsCellRBold",
@@ -1572,7 +1573,7 @@ def generar_presupuesto_insumos_pdf(
         fontSize=7.2,
         leading=9.2,
         alignment=2,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.HexColor("#0a0a0a"),
     )
     cell_white = ParagraphStyle(
         "InsCellWhite",
@@ -1706,7 +1707,7 @@ def generar_presupuesto_insumos_pdf(
     if actores["cedula_cliente"]:
         txt_cli += f"<br/><font color='#64748b'>ID / NIT: {_esc_xml(actores['cedula_cliente'])}</font>"
     txt_cli += (
-        f"<br/><font color='#0f766e'><b>{'Scope / Zones' if is_en else 'Zonas / Habitaciones'}:</b> "
+        f"<br/><font color='#047857'><b>{'Scope / Zones' if is_en else 'Zonas / Habitaciones'}:</b> "
         f"{_esc_xml(zonas_label)}</font>"
     )
 
@@ -1739,9 +1740,10 @@ def generar_presupuesto_insumos_pdf(
     info_tbl.setStyle(
         TableStyle(
             [
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f8fafc")),
-                ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#cbd5e1")),
-                ("LINEBEFORE", (1, 0), (1, -1), 0.5, colors.HexColor("#e2e8f0")),
+                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fafafa")),
+                ("LINEBEFORE", (0, 0), (0, -1), 2.2, colors.HexColor("#10b981")),
+                ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#e4e4e7")),
+                ("LINEBEFORE", (1, 0), (1, -1), 0.5, colors.HexColor("#e4e4e7")),
                 ("TOPPADDING", (0, 0), (-1, -1), 4),
                 ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
                 ("LEFTPADDING", (0, 0), (-1, -1), 7),
@@ -1846,24 +1848,24 @@ def generar_presupuesto_insumos_pdf(
 
         t_acts = Table(act_rows, colWidths=[112, 198, 36, 50, 68, 76], repeatRows=1)
         act_style = [
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#181e24")),
-            ("ROWBACKGROUNDS", (0, 1), (-1, len(acts_list)), [colors.white, colors.HexColor("#f8fafc")]),
-            ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#cbd5e1")),
-            ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#e2e8f0")),
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0a0a0a")),
+            ("ROWBACKGROUNDS", (0, 1), (-1, len(acts_list)), [colors.white, colors.HexColor("#fafafa")]),
+            ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#d4d4d8")),
+            ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#e4e4e7")),
             ("TOPPADDING", (0, 0), (-1, -1), 3.2),
             ("BOTTOMPADDING", (0, 0), (-1, -1), 3.2),
             ("LEFTPADDING", (0, 0), (-1, -1), 4.5),
             ("RIGHTPADDING", (0, 0), (-1, -1), 4.5),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
             ("SPAN", (0, len(acts_list) + 1), (4, len(acts_list) + 1)),
-            ("BACKGROUND", (0, len(acts_list) + 1), (-1, len(acts_list) + 1), colors.HexColor("#f1f5f9")),
+            ("BACKGROUND", (0, len(acts_list) + 1), (-1, len(acts_list) + 1), colors.HexColor("#f4f4f5")),
         ]
         if val_aiu > 0:
             act_style.extend(
                 [
                     ("SPAN", (0, len(acts_list) + 2), (4, len(acts_list) + 2)),
                     ("SPAN", (0, len(acts_list) + 3), (4, len(acts_list) + 3)),
-                    ("BACKGROUND", (0, len(acts_list) + 3), (-1, len(acts_list) + 3), colors.HexColor("#181e24")),
+                    ("BACKGROUND", (0, len(acts_list) + 3), (-1, len(acts_list) + 3), colors.HexColor("#0a0a0a")),
                 ]
             )
         t_acts.setStyle(TableStyle(act_style))
@@ -1893,9 +1895,9 @@ def generar_presupuesto_insumos_pdf(
     ]
 
     t_ins_style = [
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0f172a")),
-        ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#cbd5e1")),
-        ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#e2e8f0")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0a0a0a")),
+        ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#d4d4d8")),
+        ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#e4e4e7")),
         ("TOPPADDING", (0, 0), (-1, -1), 2.5),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
         ("LEFTPADDING", (0, 0), (-1, -1), 4.5),
@@ -1926,7 +1928,8 @@ def generar_presupuesto_insumos_pdf(
             t_ins_style.extend(
                 [
                     ("SPAN", (0, row_idx), (-1, row_idx)),
-                    ("BACKGROUND", (0, row_idx), (-1, row_idx), colors.HexColor("#eff6ff")),
+                    ("BACKGROUND", (0, row_idx), (-1, row_idx), colors.HexColor("#ecfdf5")),
+                    ("LINEBELOW", (0, row_idx), (-1, row_idx), 0.6, colors.HexColor("#a7f3d0")),
                     ("TOPPADDING", (0, row_idx), (-1, row_idx), 3.5),
                     ("BOTTOMPADDING", (0, row_idx), (-1, row_idx), 3.5),
                 ]
@@ -1962,7 +1965,7 @@ def generar_presupuesto_insumos_pdf(
             ]
         )
         if idx_counter % 2 == 0:
-            t_ins_style.append(("BACKGROUND", (0, row_idx), (-1, row_idx), colors.HexColor("#f8fafc")))
+            t_ins_style.append(("BACKGROUND", (0, row_idx), (-1, row_idx), colors.HexColor("#fafafa")))
 
     if has_any_price:
         tot_idx = len(ins_table_rows)
@@ -1979,14 +1982,14 @@ def generar_presupuesto_insumos_pdf(
                 Paragraph("", cell_txt),
                 Paragraph(
                     f"<b>{_fmt_money(total_insumos, curr, include_code=True)}</b>",
-                    ParagraphStyle("InsTotR", parent=cell_rbold, textColor=colors.HexColor("#6ee7b7")),
+                    ParagraphStyle("InsTotR", parent=cell_rbold, textColor=colors.HexColor("#34d399")),
                 ),
             ]
         )
         t_ins_style.extend(
             [
                 ("SPAN", (0, tot_idx), (5, tot_idx)),
-                ("BACKGROUND", (0, tot_idx), (-1, tot_idx), colors.HexColor("#0f172a")),
+                ("BACKGROUND", (0, tot_idx), (-1, tot_idx), colors.HexColor("#0a0a0a")),
                 ("TOPPADDING", (0, tot_idx), (-1, tot_idx), 5),
                 ("BOTTOMPADDING", (0, tot_idx), (-1, tot_idx), 5),
             ]
@@ -2003,7 +2006,7 @@ def generar_presupuesto_insumos_pdf(
         fontSize=7.1,
         leading=9.8,
         alignment=4,
-        textColor=colors.HexColor("#1e293b"),
+        textColor=colors.HexColor("#27272a"),
     )
     if is_en:
         notes_html = (
@@ -2027,8 +2030,9 @@ def generar_presupuesto_insumos_pdf(
     nota_box.setStyle(
         TableStyle(
             [
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#eff6ff")),
-                ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#93c5fd")),
+                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fafafa")),
+                ("LINEBEFORE", (0, 0), (0, -1), 2.2, colors.HexColor("#10b981")),
+                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#e4e4e7")),
                 ("TOPPADDING", (0, 0), (-1, -1), 5),
                 ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
                 ("LEFTPADDING", (0, 0), (-1, -1), 7),
@@ -2140,10 +2144,10 @@ def _numero_a_letras_es(n):
 
 
 def _make_bank_badge(banco_txt="Nu Colombia", size=34):
-    """Insignia minimalista para tarjeta de pago (morado Nu #820AD1 o Grafito + Menta genérico)."""
+    """Insignia minimalista para tarjeta de pago (morado Nu #820AD1 o Obsidian + Emerald genérico)."""
     is_nu = "nu" in str(banco_txt or "").lower()
     d = Drawing(size, size)
-    bg = colors.HexColor("#820AD1") if is_nu else colors.HexColor("#181E24")
+    bg = colors.HexColor("#820AD1") if is_nu else colors.HexColor("#0A0A0A")
     fg = colors.white if is_nu else colors.HexColor("#34D399")
     label = "nu" if is_nu else "PAY"
     fsize = size * (0.50 if is_nu else 0.30)
@@ -2171,13 +2175,13 @@ def generar_cuenta_cobro_pdf(proyecto_actual, cfg_cobro=None, doc_opts=None):
     )
     styles = getSampleStyleSheet()
 
-    ink = colors.HexColor("#181E24")
-    emerald = colors.HexColor("#047857")
+    ink = colors.HexColor("#0A0A0A")
+    emerald = colors.HexColor("#059669")
     emerald_line = colors.HexColor("#10B981")
     mint_bright = colors.HexColor("#34D399")
-    slate_700 = colors.HexColor("#334155")
-    slate_500 = colors.HexColor("#64748B")
-    hairline = colors.HexColor("#DCE3E0")
+    slate_700 = colors.HexColor("#3F3F46")
+    slate_500 = colors.HexColor("#71717A")
+    hairline = colors.HexColor("#E4E4E7")
 
     st_brand = ParagraphStyle("CCBrand", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=9, leading=11, textColor=emerald)
     st_title = ParagraphStyle("CCTitle", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=14.5, leading=17.5, textColor=ink)
@@ -2324,7 +2328,7 @@ def generar_cuenta_cobro_pdf(proyecto_actual, cfg_cobro=None, doc_opts=None):
     info_tbl.setStyle(
         TableStyle(
             [
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F2F5F4")),
+                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FAFAFA")),
                 ("LINEBEFORE", (0, 0), (0, -1), 2.2, emerald_line),
                 ("BOX", (0, 0), (-1, -1), 0.45, hairline),
                 ("LINEBEFORE", (1, 0), (1, 0), 0.45, hairline),
@@ -2406,7 +2410,7 @@ def generar_cuenta_cobro_pdf(proyecto_actual, cfg_cobro=None, doc_opts=None):
     ])
 
     t_con_style = [
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F2F5F4")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F4F4F5")),
         ("LINEBELOW", (0, 0), (-1, 0), 1.1, ink),
         ("LINEBELOW", (0, 1), (-1, -2), 0.45, hairline),
         ("BACKGROUND", (0, -1), (-1, -1), ink),
